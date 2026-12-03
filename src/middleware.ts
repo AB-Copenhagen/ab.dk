@@ -116,11 +116,15 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
 
     // Keeps the cookie in sync with whatever locale is actually being served — this
     // is what makes a manual switch via LangSwitch stick, overriding whatever the
-    // stored preference previously was.
-    context.cookies.set(LOCALE_COOKIE, locale, {
-      path: '/',
-      maxAge: ONE_YEAR_SECONDS,
-    });
+    // stored preference previously was. Skipped when it already matches: writing
+    // Set-Cookie on every request defeats CDN caching of the s-maxage headers pages
+    // set below, even on requests where the cookie wouldn't actually change.
+    if (cookieLocale !== locale) {
+      context.cookies.set(LOCALE_COOKIE, locale, {
+        path: '/',
+        maxAge: ONE_YEAR_SECONDS,
+      });
+    }
   }
 
   // Descope session validation for auth-gated routes

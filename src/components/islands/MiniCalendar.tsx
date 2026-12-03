@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-interface EventSlim {
+export interface EventSlim {
   startDate: string;
   homeName: string;
   awayName: string;

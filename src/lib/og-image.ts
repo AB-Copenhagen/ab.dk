@@ -103,7 +103,7 @@ export async function fetchWasabiBytes(key: string): Promise<Uint8Array> {
 }
 
 /** Decodes a data: URI back to raw bytes — Vite's `?inline` uses base64 for binary assets, percent-encoding for SVG/text. */
-function dataUriToBuffer(dataUri: string): Buffer {
+export function dataUriToBuffer(dataUri: string): Buffer {
   const comma = dataUri.indexOf(',');
   const meta = dataUri.slice(5, comma);
   const data = dataUri.slice(comma + 1);

@@ -29,9 +29,23 @@ export interface CachedVariant {
 export function createVariantCache(maxEntries: number) {
   const cache = new Map<string, CachedVariant>();
   return {
-    get: (key: string) => cache.get(key),
+    get: (key: string) => {
+      const value = cache.get(key);
+      // Promote on read — Map iterates in insertion order, so re-inserting a
+      // hit moves it to the end, making the oldest-first eviction below
+      // behave like LRU instead of pure FIFO-by-insertion.
+      if (value !== undefined) {
+        cache.delete(key);
+        cache.set(key, value);
+      }
+      return value;
+    },
     set: (key: string, value: CachedVariant) => {
-      if (cache.size >= maxEntries) {
+      // Captured before the delete below — an overwrite of an existing key
+      // doesn't grow the cache, so it must not evict an unrelated entry.
+      const isOverwrite = cache.has(key);
+      cache.delete(key);
+      if (!isOverwrite && cache.size >= maxEntries) {
         const oldestKey = cache.keys().next().value;
         if (oldestKey !== undefined) cache.delete(oldestKey);
       }

@@ -81,6 +81,7 @@ async function fetchAllSlugs(
       collectionName,
       {
         locale,
+        fields: ['slug', 'updatedAt'],
         pagination: { page, pageSize },
       }
     );
