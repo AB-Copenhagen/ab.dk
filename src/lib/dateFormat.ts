@@ -57,6 +57,29 @@ export function fmtDate(
   return new Date(iso).toLocaleString(locale, { ...options, timeZone });
 }
 
+const ARTICLE_DATE_OPTS: Intl.DateTimeFormatOptions = {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+};
+
+// Module-level singletons, not constructed per call — this formats every
+// article date on the news listing and article detail pages (da + en), and
+// there are only ever these two locale variants.
+const ARTICLE_DATE_FORMATTERS: Record<'da' | 'en', Intl.DateTimeFormat> = {
+  da: new Intl.DateTimeFormat('da-DK', ARTICLE_DATE_OPTS),
+  en: new Intl.DateTimeFormat('en-US', ARTICLE_DATE_OPTS),
+};
+
+/** Formats an article's publish date for display — shared by the news listing and article detail pages. */
+export function formatArticleDate(iso: string, locale: 'da' | 'en'): string {
+  try {
+    return ARTICLE_DATE_FORMATTERS[locale].format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
+
 /** Spread onto an element so dateFormat.client.ts can re-render it in the visitor's local timezone. */
 export function dtAttrs(
   iso: string,

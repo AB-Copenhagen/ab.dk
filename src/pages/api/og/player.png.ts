@@ -3,7 +3,7 @@ import sharp from 'sharp';
 
 import crestDataUri from '../../../../public/images/ab-crest-subtract.svg?inline';
 import monogramDataUri from '../../../../public/images/logo-behind-player.svg?inline';
-import { OG_COLORS, fetchWasabiBytes } from '@/lib/og-image';
+import { OG_COLORS, dataUriToBuffer, fetchWasabiBytes } from '@/lib/og-image';
 
 export const prerender = false;
 
@@ -17,15 +17,6 @@ const CANVAS_H = 630;
 // shape identical regardless of which fetch strategy serves it.
 const SAFE_PHOTO_PATH =
   /^\/api\/media\/players\/[a-z0-9-]+\.(png|jpg|jpeg|webp)$/;
-
-function toBase64(bytes: Uint8Array): string {
-  let binary = '';
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-  }
-  return btoa(binary);
-}
 
 export async function GET({ url }: APIContext) {
   const photoPath = url.searchParams.get('photo');
@@ -55,9 +46,11 @@ export async function GET({ url }: APIContext) {
     const crestX = Math.round(CANVAS_W * 0.99 - crestSize);
     const crestY = Math.round(CANVAS_H / 2 - crestSize / 2);
 
-    const photoDataUri = `data:image/png;base64,${toBase64(photoBuffer)}`;
-
-    const svg = `
+    // Background is just a gradient rect — rasterizing this tiny standalone SVG
+    // is cheap. The photo/monogram/crest are composited as raster layers below
+    // instead of being base64-embedded as <image href="data:..."> into a larger
+    // SVG string that sharp would then have to re-parse in full.
+    const background = `
       <svg width="${CANVAS_W}" height="${CANVAS_H}" viewBox="0 0 ${CANVAS_W} ${CANVAS_H}" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -67,13 +60,54 @@ export async function GET({ url }: APIContext) {
           </linearGradient>
         </defs>
         <rect width="${CANVAS_W}" height="${CANVAS_H}" fill="url(#bg)"/>
-        <image href="${monogramDataUri}" x="${monogramX}" y="${monogramY}" width="${monogramWidth}" height="${monogramHeight}"/>
-        <image href="${crestDataUri}" x="${crestX}" y="${crestY}" width="${crestSize}" height="${crestSize}" opacity="0.45"/>
-        <image href="${photoDataUri}" x="${photoX}" y="0" width="${photoWidth}" height="${photoHeight}"/>
       </svg>
     `;
 
-    const png = await sharp(new TextEncoder().encode(svg)).png().toBuffer();
+    const [rawPhotoLayer, monogramLayer, crestLayer] = await Promise.all([
+      sharp(photoBuffer).resize(photoWidth, photoHeight).png().toBuffer(),
+      sharp(dataUriToBuffer(monogramDataUri))
+        .resize(monogramWidth, monogramHeight)
+        .png()
+        .toBuffer(),
+      // SVG opacity="0.45" has no sharp equivalent on composite() — scaling the
+      // alpha band directly after rasterizing reproduces the same "over"
+      // compositing result without touching the straight (non-premultiplied)
+      // RGB values.
+      sharp(dataUriToBuffer(crestDataUri))
+        .resize(crestSize, crestSize)
+        .ensureAlpha()
+        .linear([1, 1, 1, 0.45], [0, 0, 0, 0])
+        .png()
+        .toBuffer(),
+    ]);
+
+    // sharp's composite() requires an overlay no larger than the base canvas —
+    // unlike the previous <image> embedding, which let the SVG viewBox silently
+    // clip any overflow. A sufficiently wide (landscape) photo would otherwise
+    // throw here, so crop it to the canvas width ourselves first.
+    let photoLayer = rawPhotoLayer;
+    let photoLeft = photoX;
+    if (photoWidth > CANVAS_W) {
+      photoLayer = await sharp(rawPhotoLayer)
+        .extract({
+          left: Math.round((photoWidth - CANVAS_W) / 2),
+          top: 0,
+          width: CANVAS_W,
+          height: CANVAS_H,
+        })
+        .png()
+        .toBuffer();
+      photoLeft = 0;
+    }
+
+    const png = await sharp(Buffer.from(background))
+      .composite([
+        { input: monogramLayer, left: monogramX, top: monogramY },
+        { input: crestLayer, left: crestX, top: crestY },
+        { input: photoLayer, left: photoLeft, top: 0 },
+      ])
+      .png()
+      .toBuffer();
 
     return new Response(new Uint8Array(png), {
       headers: {

@@ -8,6 +8,7 @@ import { fetchCollectionType, strapiMediaUrl } from '@/lib/strapi/client';
 import { truncate, decodeHtml, withImageWidth } from '@/lib/utils';
 import { setCdnCacheHeaders } from '@/lib/http-cache';
 import { breadcrumbSchema } from '@/lib/structured-data';
+import { formatArticleDate } from '@/lib/dateFormat';
 export const prerender = false;
 setCdnCacheHeaders(Astro.response.headers);
 
@@ -101,12 +102,6 @@ const prevArticle = idx < allArticleSlugs.length - 1 ? allArticleSlugs[idx + 1] 
 const nextArticle = idx > 0 ? allArticleSlugs[idx - 1] : null;
 const related = relatedCandidates.filter((a: any) => a.slug !== slug).slice(0, 3);
 
-function formatDate(str: string) {
-  try {
-    return new Date(str).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
-  } catch { return ''; }
-}
-
 const articleDescription = article.description
   ? truncate(decodeHtml(article.description), 160)
   : undefined;
@@ -196,7 +191,7 @@ const articleStructuredData = [articleSchema, articleBreadcrumbs];
           </p>
         )}
         <time class="font-bold text-sm text-[#111]">
-          {formatDate(article.originalPublishedAt ?? article.publishedAt)}
+          {formatArticleDate(article.originalPublishedAt ?? article.publishedAt, locale)}
         </time>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { fetchCollectionType, fetchCollectionTypeWithMeta, strapiMediaUrl } from
 import { truncate, decodeHtml, withImageWidth } from '@/lib/utils';
 import { setCdnCacheHeaders } from '@/lib/http-cache';
 import { translate } from '@/lib/i18n';
+import { formatArticleDate } from '@/lib/dateFormat';
 export const prerender = false;
 setCdnCacheHeaders(Astro.response.headers);
 
@@ -13,14 +14,6 @@ const locale = 'da';
 // Every later page is a plain 12-item grid — no hero to make room for.
 const FIRST_PAGE_SIZE = 13;
 const GRID_PAGE_SIZE = 12;
-
-function formatDate(str: string) {
-  try {
-    return new Date(str).toLocaleDateString('da-DK', { month: 'long', day: 'numeric', year: 'numeric' });
-  } catch {
-    return '';
-  }
-}
 
 const page = Math.max(1, parseInt(Astro.url.searchParams.get('page') ?? '1', 10) || 1);
 
@@ -91,7 +84,7 @@ const [featured, ...rest] = !activeCategory && page === 1 ? pageArticles : [null
       <div class="relative h-full max-w-7xl mx-auto px-5 md:px-12 flex items-end pb-14 md:pb-20">
         <div style="max-width:560px">
           <time class="block text-xs font-bold uppercase mb-3 text-ab-neon tracking-[0.2em]">
-            {formatDate(featured.originalPublishedAt ?? featured.publishedAt)}
+            {formatArticleDate(featured.originalPublishedAt ?? featured.publishedAt, locale)}
           </time>
           <h1 class="font-black text-white mb-4 leading-none tracking-[-0.03em]" style="font-size:clamp(1.9rem,4.5vw,3.4rem)">
             {decodeHtml(featured.title)}
@@ -196,7 +189,7 @@ const [featured, ...rest] = !activeCategory && page === 1 ? pageArticles : [null
                 )}
               </div>
               <time class="block text-xs font-bold uppercase mb-2 text-ab-green tracking-[0.16em]">
-                {formatDate(article.originalPublishedAt ?? article.publishedAt)}
+                {formatArticleDate(article.originalPublishedAt ?? article.publishedAt, locale)}
               </time>
               <h2 class="font-bold text-base leading-snug text-[#111] tracking-[-0.01em]">
                 {decodeHtml(article.title)}

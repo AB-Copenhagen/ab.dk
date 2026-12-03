@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 import { fetchABEvents } from '@/lib/si/client';
 
 export async function GET(context: APIContext) {
@@ -20,7 +21,7 @@ export async function GET(context: APIContext) {
     locale: 'da',
   }).catch(() => []);
 
-  return rss({
+  const response = await rss({
     title: 'AB 1889 · Kampe',
     description: 'Resultater og kommende kampe for Akademisk Boldklub',
     site,
@@ -37,4 +38,6 @@ export async function GET(context: APIContext) {
     }),
     customData: '<language>da-DK</language>',
   });
+  setCdnCacheHeaders(response.headers);
+  return response;
 }
