@@ -261,7 +261,7 @@ export const t: Record<Locale, Record<string, string>> = {
     playSlideshow: 'Afspil slideshow',
     previousSlide: 'Forrige slide',
     nextSlide: 'Næste slide',
-    insideTheClub: 'Inde i klubben',
+    insideTheClub: 'Nyheder',
     homeAboutHeading: 'Akademisk Boldklub',
     homeAboutBody:
       'Stiftet i 1889 er AB en af Danmarks ældste fodboldklubber. Førsteholdet spiller sine hjemmekampe på Gladsaxe Stadion, lige nord for København. Det, der startede som en studenterklub, er gennem mere end 135 år vokset til et fællesskab af spillere, frivillige, partnere og fans.',
