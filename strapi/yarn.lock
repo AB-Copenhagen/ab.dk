@@ -122,19 +122,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/checksums@npm:^3.1002.6":
-  version: 3.1002.6
-  resolution: "@aws-sdk/checksums@npm:3.1002.6"
-  dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/972a6e89b58d3665261c155e8b6e19adb8beb8f76178e0633f04bc5960a4257e26344a86148313ceb2e66aaa4fad7ec3049eccd50feb346a668b2d5c256f46e9
-  languageName: node
-  linkType: hard
-
 "@aws-sdk/checksums@npm:^3.1002.7":
   version: 3.1002.7
   resolution: "@aws-sdk/checksums@npm:3.1002.7"
@@ -145,6 +132,19 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/ec56664c065212d412f4a7ac723755df18e1d3a3303a154deb10509bea48f7d220c5bee804269298be731a4fc6ce4a241760dc80055dac55ea544a02f502def2
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/checksums@npm:^3.1002.8":
+  version: 3.1002.8
+  resolution: "@aws-sdk/checksums@npm:3.1002.8"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/fc3859b6263bad5ec50578f346ac034e744cd066fb9eb8ac5954c469d4a62cdf9626d0988157e6635a8eb9b02830a7229f4912150b9baeaf53f5bcd0cf4de55e
   languageName: node
   linkType: hard
 
@@ -211,22 +211,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:3.1176.0":
-  version: 3.1176.0
-  resolution: "@aws-sdk/client-s3@npm:3.1176.0"
+"@aws-sdk/client-s3@npm:3.1185.0":
+  version: 3.1185.0
+  resolution: "@aws-sdk/client-s3@npm:3.1185.0"
   dependencies:
-    "@aws-sdk/checksums": "npm:^3.1002.6"
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/credential-provider-node": "npm:^3.972.98"
-    "@aws-sdk/middleware-sdk-s3": "npm:^3.972.91"
-    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.52"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
+    "@aws-sdk/checksums": "npm:^3.1002.8"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/credential-provider-node": "npm:^3.972.101"
+    "@aws-sdk/middleware-sdk-s3": "npm:^3.972.93"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
     "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.20.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/81e45afe0ecf06e5252238c54bba3719103f61de907d11a17dc43ef22c6514dfb74e056b4a68baaacf287063619302d3fbc9777c0095ab4c0c69f53f916279cf
+  checksum: 10c0/501c7dd44b4aa62c1c5c9a615eb28bb734a5b83fc8b1c35faf39ab5ba6b432cb930f81a2657ac188ef6644e6d9139b3210ad43697e55463224f9d5dfe7301ea9
   languageName: node
   linkType: hard
 
@@ -246,32 +246,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/core@npm:^3.981.1":
-  version: 3.981.1
-  resolution: "@aws-sdk/core@npm:3.981.1"
+"@aws-sdk/core@npm:^3.981.3":
+  version: 3.981.3
+  resolution: "@aws-sdk/core@npm:3.981.3"
   dependencies:
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@aws-sdk/xml-builder": "npm:^3.972.43"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@aws-sdk/xml-builder": "npm:^3.972.44"
     "@aws/lambda-invoke-store": "npm:^0.3.0"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
-    "@smithy/types": "npm:^4.20.0"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/signature-v4": "npm:^5.7.6"
+    "@smithy/types": "npm:^4.21.0"
     bowser: "npm:^2.11.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/b9f93e1551d754077deb3636a24255c4a78fbeffdf0a77da96f4a848fd64fcb7af519b4ff89c6413c39d1152a3b97b63c6c27d2651f62bf6abad5495c8f22346
-  languageName: node
-  linkType: hard
-
-"@aws-sdk/credential-provider-env@npm:^3.972.85":
-  version: 3.972.85
-  resolution: "@aws-sdk/credential-provider-env@npm:3.972.85"
-  dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/ac581f1132a8c6011623f1cd52c9082fa7de2451f8a88f4c0c3ae16c8e55ac248a47449847180836a37553d642dfb1d99a6f68b653aa55dfef85ce6c6e224c72
+  checksum: 10c0/4eae4a0630c558ff1a2011fd5221b4839ac78295eac6ef67c9ebca0187b795bdc68bcfc9e97ff97df143afbc092ba1f6871345360fed2f743579e13d9a185d26
   languageName: node
   linkType: hard
 
@@ -288,18 +275,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-http@npm:^3.972.87":
+"@aws-sdk/credential-provider-env@npm:^3.972.87":
   version: 3.972.87
-  resolution: "@aws-sdk/credential-provider-http@npm:3.972.87"
+  resolution: "@aws-sdk/credential-provider-env@npm:3.972.87"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/fetch-http-handler": "npm:^5.8.1"
-    "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/4e6f0848bb412583cc73bf1be188701e953bff5d766dd1bf86ddbea562f8d25dda2f6bca4baf8de3c83a1ad0e6fbc42b2b32814c2f3baf77abcf92539b186aea
+  checksum: 10c0/9e91d0f7d55eb881edc8b72c4a854d67d3f7dc6b801e5d0eb0740688baa942d946c109fecd9d3d3f0599a9a7edc18d4b8b8d929ea18a4c8329cc52800563cafa
   languageName: node
   linkType: hard
 
@@ -318,24 +303,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-ini@npm:^3.973.31":
-  version: 3.973.31
-  resolution: "@aws-sdk/credential-provider-ini@npm:3.973.31"
+"@aws-sdk/credential-provider-http@npm:^3.972.90":
+  version: 3.972.90
+  resolution: "@aws-sdk/credential-provider-http@npm:3.972.90"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/credential-provider-env": "npm:^3.972.85"
-    "@aws-sdk/credential-provider-http": "npm:^3.972.87"
-    "@aws-sdk/credential-provider-login": "npm:^3.972.93"
-    "@aws-sdk/credential-provider-process": "npm:^3.972.85"
-    "@aws-sdk/credential-provider-sso": "npm:^3.973.29"
-    "@aws-sdk/credential-provider-web-identity": "npm:^3.972.91"
-    "@aws-sdk/nested-clients": "npm:^3.998.4"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/credential-provider-imds": "npm:^4.5.2"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/90ae68694414d036674279005215139163afe115d52064c8e738992b5246e2e78152f05a223c96f9ef6acf06fff3ecec5567cd7ebe4ad93f9a188a69ab311add
+  checksum: 10c0/16608c3b6910a157c9922f7e2865628f0464c3caed20ffd108071cb49f55f42fcc6fa3fdf9eb2e79301f2de500c283c4dbd7dffa7f13a8d1dd26fb0056314fbd
   languageName: node
   linkType: hard
 
@@ -360,17 +339,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-login@npm:^3.972.93":
-  version: 3.972.93
-  resolution: "@aws-sdk/credential-provider-login@npm:3.972.93"
+"@aws-sdk/credential-provider-ini@npm:^3.973.34":
+  version: 3.973.34
+  resolution: "@aws-sdk/credential-provider-ini@npm:3.973.34"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/nested-clients": "npm:^3.998.4"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/credential-provider-env": "npm:^3.972.87"
+    "@aws-sdk/credential-provider-http": "npm:^3.972.90"
+    "@aws-sdk/credential-provider-login": "npm:^3.972.95"
+    "@aws-sdk/credential-provider-process": "npm:^3.972.87"
+    "@aws-sdk/credential-provider-sso": "npm:^3.973.31"
+    "@aws-sdk/credential-provider-web-identity": "npm:^3.972.93"
+    "@aws-sdk/nested-clients": "npm:^3.998.6"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/credential-provider-imds": "npm:^4.6.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/fab0953dd950cad4defb444b65b4ae776f007f4b0c141bc4895725687c0f4324fe9626d1745ac9ecb0ccf478def6dc3b9e8e8434fb8cf637c634ceef9443ed96
+  checksum: 10c0/bf8e1c89bdd270101c0522b1ea60ad69f0a590701785213df2eaa64cf04d38d5ac471a9a0704a874ceb13c180d6ae3f0417da689d230c829cf68ee1c620ae424
   languageName: node
   linkType: hard
 
@@ -385,6 +371,39 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/80714626167403650037080cdbe7aa151ef8d211814e01f2fb5ac271d28c4bc01ff3a462487b342acf2469fb78fe0c964203e0873514e83b909c1c6037c611a7
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/credential-provider-login@npm:^3.972.95":
+  version: 3.972.95
+  resolution: "@aws-sdk/credential-provider-login@npm:3.972.95"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.6"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/d0d541e9ed7f625a26fa00e26ff9f2fb8186d852eb05de7f3a19d33096527a090956de42f6ce31c96af691e5040bdb523b196b4007dfd0d0c507535fdd833816
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/credential-provider-node@npm:^3.972.101":
+  version: 3.972.101
+  resolution: "@aws-sdk/credential-provider-node@npm:3.972.101"
+  dependencies:
+    "@aws-sdk/credential-provider-env": "npm:^3.972.87"
+    "@aws-sdk/credential-provider-http": "npm:^3.972.90"
+    "@aws-sdk/credential-provider-ini": "npm:^3.973.34"
+    "@aws-sdk/credential-provider-process": "npm:^3.972.87"
+    "@aws-sdk/credential-provider-sso": "npm:^3.973.31"
+    "@aws-sdk/credential-provider-web-identity": "npm:^3.972.93"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/credential-provider-imds": "npm:^4.6.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/328f7a541e995c9f5e6beaf5edd10d47714219b29c62a5e44ef7097faa01bc606c376d3995694665c47462d39d150bb81bddcf54cd4a41504f164beffacfc490
   languageName: node
   linkType: hard
 
@@ -407,38 +426,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-node@npm:^3.972.98":
-  version: 3.972.98
-  resolution: "@aws-sdk/credential-provider-node@npm:3.972.98"
-  dependencies:
-    "@aws-sdk/credential-provider-env": "npm:^3.972.85"
-    "@aws-sdk/credential-provider-http": "npm:^3.972.87"
-    "@aws-sdk/credential-provider-ini": "npm:^3.973.31"
-    "@aws-sdk/credential-provider-process": "npm:^3.972.85"
-    "@aws-sdk/credential-provider-sso": "npm:^3.973.29"
-    "@aws-sdk/credential-provider-web-identity": "npm:^3.972.91"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/credential-provider-imds": "npm:^4.5.2"
-    "@smithy/types": "npm:^4.20.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/afb0d4e06d1c72066a146820136a6aa1e02a314f12c004dcf94743d6e464ba44b72d72c54c500c5f9685e6e59e1ebf3226b7d1fb79b0499aa39a5f39bd8031ef
-  languageName: node
-  linkType: hard
-
-"@aws-sdk/credential-provider-process@npm:^3.972.85":
-  version: 3.972.85
-  resolution: "@aws-sdk/credential-provider-process@npm:3.972.85"
-  dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/129bd31abec6f29305ca9556f22b502bdbbef97d48151c811142152cee3513388317ec6602a6d77bfb5f762caaec582ca14154c595c3daf618dacb4deb5e07c7
-  languageName: node
-  linkType: hard
-
 "@aws-sdk/credential-provider-process@npm:^3.972.86":
   version: 3.972.86
   resolution: "@aws-sdk/credential-provider-process@npm:3.972.86"
@@ -452,18 +439,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-sso@npm:^3.973.29":
-  version: 3.973.29
-  resolution: "@aws-sdk/credential-provider-sso@npm:3.973.29"
+"@aws-sdk/credential-provider-process@npm:^3.972.87":
+  version: 3.972.87
+  resolution: "@aws-sdk/credential-provider-process@npm:3.972.87"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/nested-clients": "npm:^3.998.4"
-    "@aws-sdk/token-providers": "npm:3.1175.0"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/07c62d0395b685db04212bf38c9ea63a555c81ff2ef7b1bc16a4cc9c96f4e68007721c3e53ea3d2558863cdf17ed4072a3b5e768085e6e93dde8bdc2e93dffb1
+  checksum: 10c0/4013aaaa42b1cd10a020a7434b64ff93cb5bb8986175076bc3052ce0200592495f665530444496731190cc261b82ddb3bdbdcf3b1be5ca59832432c24f1412fb
   languageName: node
   linkType: hard
 
@@ -482,17 +467,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/credential-provider-web-identity@npm:^3.972.91":
-  version: 3.972.91
-  resolution: "@aws-sdk/credential-provider-web-identity@npm:3.972.91"
+"@aws-sdk/credential-provider-sso@npm:^3.973.31":
+  version: 3.973.31
+  resolution: "@aws-sdk/credential-provider-sso@npm:3.973.31"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/nested-clients": "npm:^3.998.4"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.6"
+    "@aws-sdk/token-providers": "npm:3.1185.0"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/e853b6c172aae4d2d8fcf4a5f2e3057b418d224f636d9e0083185cbe8ac76abc6253d416cc38ba417f724951e57463d46fe639cfd6c7a33c2eb5fd278f8cd095
+  checksum: 10c0/b5f751dd5988cff31ba8e5f1d293b0a6aace4d49ae2656bd9247517bf8dd45cce638d1ee1573a290cc60072c800e9c1b2d631196ac84d34a6bd04b49d8bac5b1
   languageName: node
   linkType: hard
 
@@ -507,6 +493,20 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/67f990880146ec49cc820bbf1f59dca2d75e45e0e9bdceedc3b3304f504b201a8c8105e4d6f8a0b1e0ac458869337e5515fc6773ea92bf333b90f4fc4659a5c6
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/credential-provider-web-identity@npm:^3.972.93":
+  version: 3.972.93
+  resolution: "@aws-sdk/credential-provider-web-identity@npm:3.972.93"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.6"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/6fb89b64662fd71ce9e1f464b6c40cfb2e2398ac0baa90a7ab0268988b7d01834a734851656b337e20c7156fe35c4dec8258e8062dc81395334b38579be73fdf
   languageName: node
   linkType: hard
 
@@ -612,17 +612,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/middleware-sdk-s3@npm:^3.972.91":
-  version: 3.972.91
-  resolution: "@aws-sdk/middleware-sdk-s3@npm:3.972.91"
+"@aws-sdk/middleware-sdk-s3@npm:^3.972.93":
+  version: 3.972.93
+  resolution: "@aws-sdk/middleware-sdk-s3@npm:3.972.93"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.52"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/34b63a08f0362283832a3d39437a6de78f7f77130301fc737158dc396ad0cf17c6f3dcfb7ea091b4147c4b2cf38a1a98ac234c7aa34901d7f926f75680a8654e
+  checksum: 10c0/d82f2211973d7f8149bbc5c2c157bb08a28326b08198c4fe89bc29b14adf58f37f19b2ca7270a6b3ecccd8dc5081eb34eb4b3deea1277cd1f49487ef39fe0b51
   languageName: node
   linkType: hard
 
@@ -646,22 +646,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/nested-clients@npm:^3.998.4":
-  version: 3.998.4
-  resolution: "@aws-sdk/nested-clients@npm:3.998.4"
-  dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.52"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/fetch-http-handler": "npm:^5.8.1"
-    "@smithy/node-http-handler": "npm:^4.14.2"
-    "@smithy/types": "npm:^4.20.0"
-    tslib: "npm:^2.6.2"
-  checksum: 10c0/d1b05b9ff62c58050c34929e5fead524725d76a312a8ab9849af979fbfd1d5d240a2b8330e6ec379b39266eebab98588f2e4614b8c09b11c5bc2f41fbdf33236
-  languageName: node
-  linkType: hard
-
 "@aws-sdk/nested-clients@npm:^3.998.5":
   version: 3.998.5
   resolution: "@aws-sdk/nested-clients@npm:3.998.5"
@@ -675,6 +659,22 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/fbef4c8d89856f9d64100496d9e6c8102eae3109e3c89a28482207352a089bc4af8cae198c78fe5471ed650f1db3a5c8474ba3d49fa99e32c9072939ca980f6a
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/nested-clients@npm:^3.998.6":
+  version: 3.998.6
+  resolution: "@aws-sdk/nested-clients@npm:3.998.6"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/signature-v4-multi-region": "npm:^3.996.53"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/6db400659c19e008f06f872a8e8c3b76c348eec3ba547f1c9c5f774be259d8e935e1ca5f74eb2417107c23964d969ebbeb3605cdada40853f7b1264cd57d995e
   languageName: node
   linkType: hard
 
@@ -716,17 +716,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/token-providers@npm:3.1175.0":
-  version: 3.1175.0
-  resolution: "@aws-sdk/token-providers@npm:3.1175.0"
+"@aws-sdk/signature-v4-multi-region@npm:^3.996.53":
+  version: 3.996.53
+  resolution: "@aws-sdk/signature-v4-multi-region@npm:3.996.53"
   dependencies:
-    "@aws-sdk/core": "npm:^3.981.1"
-    "@aws-sdk/nested-clients": "npm:^3.998.4"
-    "@aws-sdk/types": "npm:^3.975.1"
-    "@smithy/core": "npm:^3.40.0"
-    "@smithy/types": "npm:^4.20.0"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/signature-v4": "npm:^5.7.6"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/e014b247ee143b10595edc439ace0f5731b77b77187788d72215a85a7c9b7bb2da802955eea0c54a81ab4026d8a0cdd5e81654e5eae5754692ee1534e5247e75
+  checksum: 10c0/6eaae0054dd6b9f171a79f7304eac9d67fbeb3abfd7198b2ed25ce8c35eae90e54773ffa592b57237cba81178db3942e08bc85abe153b5f98bf029ae2b3d27bc
   languageName: node
   linkType: hard
 
@@ -741,6 +739,20 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/46e2a80eaac564fc514a871e6b341f79a960468216d9fdf5eff0fd7a60880d10bb55484afe0f0e08804ebe1e8d1388134d51d89a8c0a2688025fecb28a27291b
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/token-providers@npm:3.1185.0":
+  version: 3.1185.0
+  resolution: "@aws-sdk/token-providers@npm:3.1185.0"
+  dependencies:
+    "@aws-sdk/core": "npm:^3.981.3"
+    "@aws-sdk/nested-clients": "npm:^3.998.6"
+    "@aws-sdk/types": "npm:^3.975.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/823c730d7f6aba0829f048a05ff7490c284fa83ee90cbc72f751e9fb7e3e7e196325b409b28e2aca87be1516415a0bdbe1b1bafd83719df851a2b43f349518c1
   languageName: node
   linkType: hard
 
@@ -761,6 +773,16 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/74075c70c528f64af375e69361bf2b04886e1c23de3fac2be1e15b6fc048f2873c3d8fa00ec01ba0d36210e4db0037ea6feabec641e80377a9741a8118290333
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/types@npm:^3.975.2":
+  version: 3.975.2
+  resolution: "@aws-sdk/types@npm:3.975.2"
+  dependencies:
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/7a4aa35430c90ac8b947a05f8e2df1d1b05c62684719d01c9d594863f4eaacb09426c0c7559bc46b28f509587c64535fe909764120f58cf05e687aebc97ad032
   languageName: node
   linkType: hard
 
@@ -821,6 +843,16 @@ __metadata:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/ed0806481ad42c36003f44de54eea0615020e6640542011b6e4cf46e54976a6f7597df35be3fc3b143a02f5291ca62cb19aaf28ae6b816fda66685ce998a8b44
+  languageName: node
+  linkType: hard
+
+"@aws-sdk/xml-builder@npm:^3.972.44":
+  version: 3.972.44
+  resolution: "@aws-sdk/xml-builder@npm:3.972.44"
+  dependencies:
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/8610d4553fffd039378b6100f07ec97aea931cd101fc57a020bdb7b368c4545edcacd935502a82bd7379653dd21cfdecf32980b8733ee6ec0435a7b736e9a919
   languageName: node
   linkType: hard
 
@@ -4987,13 +5019,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/core@npm:^3.23.13, @smithy/core@npm:^3.33.2, @smithy/core@npm:^3.38.0, @smithy/core@npm:^3.39.0, @smithy/core@npm:^3.40.0, @smithy/core@npm:^3.41.1":
+"@smithy/core@npm:^3.23.13, @smithy/core@npm:^3.33.2, @smithy/core@npm:^3.38.0, @smithy/core@npm:^3.39.0, @smithy/core@npm:^3.41.1":
   version: 3.41.1
   resolution: "@smithy/core@npm:3.41.1"
   dependencies:
     "@smithy/types": "npm:^4.20.0"
     tslib: "npm:^2.6.2"
   checksum: 10c0/27807312f079e353ad50160b1b313728e6d2f0405a6c269337e08b873f2cd83e343a3c212fbc0ff7d79ebc0cdd10a3c40e62b43781ff11d7dac596f61b79f325
+  languageName: node
+  linkType: hard
+
+"@smithy/core@npm:^3.42.0":
+  version: 3.42.0
+  resolution: "@smithy/core@npm:3.42.0"
+  dependencies:
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/040b121f0772110cd6b2937562ac3a8bdce3c76e1efba5c560dc449a6133fd2de430645ee2b0b260afed18624b1e68ba85ef95f2c6cb93c415ee5ba1fe7c4c3a
   languageName: node
   linkType: hard
 
@@ -5005,6 +5047,17 @@ __metadata:
     "@smithy/types": "npm:^4.17.2"
     tslib: "npm:^2.6.2"
   checksum: 10c0/d5481a7797a1f485849d92f6c188cfb9411736ae2469e27394b863e107dd1024266baa8e3a62cfc3f75b3abfd84b3c389955a0e96b64c4ad90462c70bbe66ab0
+  languageName: node
+  linkType: hard
+
+"@smithy/credential-provider-imds@npm:^4.6.0":
+  version: 4.6.0
+  resolution: "@smithy/credential-provider-imds@npm:4.6.0"
+  dependencies:
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/f61438e1caeaabffde366ed869654b9733acf72e13a29309b798bdcd782575d094108dc49c470225df5b12ae17e081d0a6330a6f5e5b269750e7f9a5ee61723d
   languageName: node
   linkType: hard
 
@@ -5200,6 +5253,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@smithy/signature-v4@npm:^5.7.6":
+  version: 5.7.6
+  resolution: "@smithy/signature-v4@npm:5.7.6"
+  dependencies:
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/9ac536589c2593d4e0fc4084921945a40c98e67af29a13cbf968ea34bc9d97d06cdb6b5821b36e166d002f463064761bf340cf19b9018043cfe07fd6def24222
+  languageName: node
+  linkType: hard
+
 "@smithy/smithy-client@npm:^4.12.8":
   version: 4.15.2
   resolution: "@smithy/smithy-client@npm:4.15.2"
@@ -5217,6 +5281,15 @@ __metadata:
   dependencies:
     tslib: "npm:^2.6.2"
   checksum: 10c0/dc105f8ca1c3e1475da470a5b442ab73947144282e5d22c57dad22854983979a23725346d6227686f77c7621690ab5f28b3def286acf839258fb93691f7a02ec
+  languageName: node
+  linkType: hard
+
+"@smithy/types@npm:^4.21.0":
+  version: 4.21.0
+  resolution: "@smithy/types@npm:4.21.0"
+  dependencies:
+    tslib: "npm:^2.6.2"
+  checksum: 10c0/1dc028f8dc8b7b61129b8e51d7558686d74191938ebea47964c7d50bcb493362af666fd1fdcd9deb285e4d1d603cc38f1e62f7134a93c65a86fc7876d4607c72
   languageName: node
   linkType: hard
 
@@ -5377,9 +5450,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/admin@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/admin@npm:5.64.0"
+"@strapi/admin@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/admin@npm:5.65.0"
   dependencies:
     "@casl/ability": "npm:6.7.5"
     "@internationalized/date": "npm:3.12.1"
@@ -5388,10 +5461,10 @@ __metadata:
     "@reduxjs/toolkit": "npm:1.9.7"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/permissions": "npm:5.64.0"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/typescript-utils": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/permissions": "npm:5.65.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/typescript-utils": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     "@testing-library/dom": "npm:10.4.1"
     "@testing-library/react": "npm:16.3.2"
     "@testing-library/user-event": "npm:14.6.1"
@@ -5447,15 +5520,15 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/0fad03de86c9815a19b541fa67ab8214feb1dca840a801c8566dcb0b0f9e68fa096a28dade863c4875d1ea1fe60a736b4afbffd311c7d7f2450b595ae708e167
+  checksum: 10c0/b4817fe9846476dc2384d21556a13880159246641cd803e0848ae7c057f6fbcf3a474bae45df41e639328f40cc92f0754b88c9fad5eded8f229c214a9532423b
   languageName: node
   linkType: hard
 
-"@strapi/cloud-cli@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/cloud-cli@npm:5.64.0"
+"@strapi/cloud-cli@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/cloud-cli@npm:5.65.0"
   dependencies:
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     axios: "npm:1.20.0"
     boxen: "npm:5.1.2"
     chalk: "npm:4.1.2"
@@ -5477,13 +5550,13 @@ __metadata:
     yup: "npm:0.32.9"
   bin:
     cloud-cli: bin/index.js
-  checksum: 10c0/e1f550c2db42eda1417afc1c46215a39dc33f981b46ad8025b2afe34fa5c116a32014ddc58c09d1757cccbf6f8420316e96f3667110b97626de1e3021ea8bc12
+  checksum: 10c0/13825e0f9350305016a2e1827e3479a4c1bc59ed8fadf042cf48873d3d3dc6b3b56eea27f026bb93774b912ec0fe88ed7f4494949049b638704ea034a47c41f9
   languageName: node
   linkType: hard
 
-"@strapi/content-manager@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/content-manager@npm:5.64.0"
+"@strapi/content-manager@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/content-manager@npm:5.65.0"
   dependencies:
     "@casl/ability": "npm:6.7.5"
     "@dnd-kit/core": "npm:6.3.1"
@@ -5494,8 +5567,8 @@ __metadata:
     "@sindresorhus/slugify": "npm:1.1.0"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     codemirror5: "npm:codemirror@^5.65.11"
     date-fns: "npm:2.30.0"
     dompurify: "npm:3.4.17"
@@ -5534,20 +5607,20 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/2856b1656ade158d4e97b30a5cca932df049e9029e146ec5d662b2c6c89d6d1fc43e2f2cc212fb7faba7c35f08650ba7a50c3c233cc846189deb001b4adac6b6
+  checksum: 10c0/58d096c398edb6cc0b4d2d1ad7205b565947c613bb2ec5a261f64ccf0aa59b845d46c1c34ecc94afc18ef0b31703e27f0699f0c8cc223cd6ed9ea5114a609a0b
   languageName: node
   linkType: hard
 
-"@strapi/content-releases@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/content-releases@npm:5.64.0"
+"@strapi/content-releases@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/content-releases@npm:5.65.0"
   dependencies:
     "@reduxjs/toolkit": "npm:1.9.7"
-    "@strapi/database": "npm:5.64.0"
+    "@strapi/database": "npm:5.65.0"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     date-fns: "npm:2.30.0"
     date-fns-tz: "npm:2.0.1"
     formik: "npm:2.4.9"
@@ -5563,13 +5636,13 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/e8c5dbf9a05d1127ba7bdebcf6968ef0a1f834bf5d29a97ba02a9c1ddd8c529b1864bfbc51ffba9d265d98a907c0c67d11d77af3f56940839abc40613c0cead3
+  checksum: 10c0/40da93397ea07aefaca8f36c715bf1e0e12cd60673b79ff4c3bfc30214566fb611a5515f3c7b97f4cd7e07e56de1782d73d695167849384370a94063a32ed8bb
   languageName: node
   linkType: hard
 
-"@strapi/content-type-builder@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/content-type-builder@npm:5.64.0"
+"@strapi/content-type-builder@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/content-type-builder@npm:5.65.0"
   dependencies:
     "@ai-sdk/react": "npm:3.0.280"
     "@dnd-kit/core": "npm:6.3.1"
@@ -5579,9 +5652,9 @@ __metadata:
     "@reduxjs/toolkit": "npm:1.9.7"
     "@sindresorhus/slugify": "npm:1.1.0"
     "@strapi/design-system": "npm:2.3.1"
-    "@strapi/generators": "npm:5.64.0"
+    "@strapi/generators": "npm:5.65.0"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     ai: "npm:6.0.277"
     date-fns: "npm:2.30.0"
     fs-extra: "npm:11.3.4"
@@ -5603,13 +5676,13 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/cee49b78973f8cc74daeda4a23a7ae35ec6a1007b6897e414fa8cbbb801bae47148d39723d4c2a8d754c06633aa2e311be25e6fb81a4ff7a636c24dd828e9fe6
+  checksum: 10c0/3dadd61ff9c925f271fd1c8a51901250d11e461e49ee5a1eff07745c2f50293bc308a5913a6c52b153ae4e5fd037cc918fa425b98945aada600fc8f3eff2db7e
   languageName: node
   linkType: hard
 
-"@strapi/core@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/core@npm:5.64.0"
+"@strapi/core@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/core@npm:5.65.0"
   dependencies:
     "@casl/ability": "npm:6.7.5"
     "@koa/cors": "npm:5.0.0"
@@ -5617,15 +5690,15 @@ __metadata:
     "@modelcontextprotocol/node": "npm:2.1.1"
     "@modelcontextprotocol/server": "npm:2.3.1"
     "@paralleldrive/cuid2": "npm:2.2.2"
-    "@strapi/admin": "npm:5.64.0"
-    "@strapi/database": "npm:5.64.0"
-    "@strapi/generators": "npm:5.64.0"
-    "@strapi/logger": "npm:5.64.0"
-    "@strapi/openapi": "npm:5.64.0"
-    "@strapi/permissions": "npm:5.64.0"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/typescript-utils": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/admin": "npm:5.65.0"
+    "@strapi/database": "npm:5.65.0"
+    "@strapi/generators": "npm:5.65.0"
+    "@strapi/logger": "npm:5.65.0"
+    "@strapi/openapi": "npm:5.65.0"
+    "@strapi/permissions": "npm:5.65.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/typescript-utils": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     "@vercel/stega": "npm:0.1.2"
     bcryptjs: "npm:2.4.3"
     boxen: "npm:5.1.2"
@@ -5670,17 +5743,17 @@ __metadata:
     undici: "npm:8.12.4"
     yup: "npm:0.32.9"
     zod: "npm:4.6.7"
-  checksum: 10c0/ab4d240699045a746545a4d8d8feab37bdeee7a862433c7507535d9fd7f41bdea690f2c098dffd89a85dd4a0aa7d2efe2e05f82022d0e0f886779d90d2be9a1b
+  checksum: 10c0/fc89212a55faa36b0ec468e0cbf00fc7024f8f42775ed5dc62c0ee2fd76b17202d48836024b6a3e76198f884a3c16970e37e47670302de302b7528af0998242c
   languageName: node
   linkType: hard
 
-"@strapi/data-transfer@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/data-transfer@npm:5.64.0"
+"@strapi/data-transfer@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/data-transfer@npm:5.65.0"
   dependencies:
-    "@strapi/logger": "npm:5.64.0"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/logger": "npm:5.65.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     chalk: "npm:4.1.2"
     cli-table3: "npm:0.6.5"
     commander: "npm:8.3.0"
@@ -5695,16 +5768,16 @@ __metadata:
     tar: "npm:7.5.22"
     tar-stream: "npm:2.2.0"
     ws: "npm:8.21.2"
-  checksum: 10c0/174c866313f575b76fb1e0cc9c95ad80f3b5040133d75d29fbde64c5d2d148494b33cf61887ed0770d6ea17ef69ec5e73bdf117264972bcb3d78cc9070a3590a
+  checksum: 10c0/90149a3aa53f54ba88bfb9ca41d6a5a185846f4c5cd5f693c8ff55f379b7c6a9405095c28eb46cc5ab98c244d949586e7d8d5f13a035aa37fc04d8f6bcee07fc
   languageName: node
   linkType: hard
 
-"@strapi/database@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/database@npm:5.64.0"
+"@strapi/database@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/database@npm:5.65.0"
   dependencies:
     "@paralleldrive/cuid2": "npm:2.2.2"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     ajv: "npm:8.20.0"
     date-fns: "npm:2.30.0"
     debug: "npm:4.3.4"
@@ -5712,7 +5785,7 @@ __metadata:
     knex: "npm:3.3.0"
     lodash: "npm:4.18.1"
     semver: "npm:7.7.4"
-  checksum: 10c0/3fc1a7fec490becb1506a70cd9c3a534f6f992e289242dbc28733ae06b7e53545086d32624eb956c6de8cbd910eedc8a95f9f79c46be7813a35d26a8a3629fd9
+  checksum: 10c0/2d9991e66a52e791fd73a43a2db7e4f9c9639cc7ccb6ebc5d83a96fed038047390d36943c4f75d5023e1c2a2e96a5a173623decc69eaed0d638c82effc8ac4cb
   languageName: node
   linkType: hard
 
@@ -5767,15 +5840,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/email@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/email@npm:5.64.0"
+"@strapi/email@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/email@npm:5.65.0"
   dependencies:
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/provider-email-sendmail": "npm:5.64.0"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/provider-email-sendmail": "npm:5.65.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     koa2-ratelimit: "npm:^1.1.3"
     lodash: "npm:4.18.1"
     react-intl: "npm:6.6.2"
@@ -5793,17 +5866,17 @@ __metadata:
   peerDependenciesMeta:
     "@types/koa":
       optional: true
-  checksum: 10c0/d95b3dcb89b177747d4e7b355de32ccbcd167430170f93d4e875a1e43e7b9ecb997f11de0f9b2d78ef6d452a5528b34284ac39ac47604c6c3d6ad43fd2f8dfbb
+  checksum: 10c0/cbcd2928928a8035991dd8cbd48a8bde706e01fcbd0322127c457959b1b2342ce21e382dba0f3e1a2a806cdba27fb14c665adf14fad0dc9b94898c0a86cb5b4f
   languageName: node
   linkType: hard
 
-"@strapi/generators@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/generators@npm:5.64.0"
+"@strapi/generators@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/generators@npm:5.65.0"
   dependencies:
     "@sindresorhus/slugify": "npm:1.1.0"
-    "@strapi/typescript-utils": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/typescript-utils": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     chalk: "npm:4.1.2"
     fs-extra: "npm:11.3.4"
     handlebars: "npm:4.7.10"
@@ -5811,18 +5884,18 @@ __metadata:
     lodash: "npm:4.18.1"
     plop: "npm:4.0.5"
     pluralize: "npm:8.0.0"
-  checksum: 10c0/1a55f22855b7bd828e29366a8a9458e42be39febbf476778d0a9cd12b3b0c0cfdeda7842df731e8a4854f845237cd134ec23c1a788a82f0806486f563a618761
+  checksum: 10c0/074fa6af02e42b13a6382faf451df6ac35840f1d117f8ea3528ee77c0e2fe55c5c812aa7cd2a64969ec3b58c873dd5db1887cb7f8345114a4ff70dc0ed99f741
   languageName: node
   linkType: hard
 
-"@strapi/i18n@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/i18n@npm:5.64.0"
+"@strapi/i18n@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/i18n@npm:5.65.0"
   dependencies:
     "@reduxjs/toolkit": "npm:1.9.7"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     lodash: "npm:4.18.1"
     qs: "npm:6.17.0"
     react-intl: "npm:6.6.2"
@@ -5836,7 +5909,7 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/9a591c84e09f28715ec956bb96bbc26045b46a440d96b0f6fff03ff54689f897c230fc7ba81465af61b00655e57331bc577552a795cc178bf3de8a2c0276fd8a
+  checksum: 10c0/48077bf196af6656e58a9ed2c9608dc166904d22f7521047211b88ebf166ee08c587ecf3372e9538ea9b917f04c7085b06111e7c5539c30d4d98ccccb3a285ba
   languageName: node
   linkType: hard
 
@@ -5855,43 +5928,43 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/logger@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/logger@npm:5.64.0"
+"@strapi/logger@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/logger@npm:5.65.0"
   dependencies:
     lodash: "npm:4.18.1"
     winston: "npm:3.10.0"
-  checksum: 10c0/144f60cf631cc4ff659b75aa30201dc5a450f69dcccaa3d12017d50d146fad5cdd62a5268b17ac0f0afdc74e9b2570baf665726bdf2fc7923dffc0279f640f19
+  checksum: 10c0/c9da0dcd9772f413e912c7daaab58cd82ca2dafe9ca397f9b1f619dd5e2f1724e3ba894ab39f8be1b334cec479274ed037ac3ece5b760776e05b005cc3735510
   languageName: node
   linkType: hard
 
-"@strapi/openapi@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/openapi@npm:5.64.0"
+"@strapi/openapi@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/openapi@npm:5.65.0"
   dependencies:
     debug: "npm:4.3.4"
     openapi-types: "npm:12.1.3"
     zod: "npm:4.6.7"
-  checksum: 10c0/f2206f95badeb9176e8ff03105bb0331e37979193f55d7c8f59a3e2fe25638c578ef4aadcdf0fcd6134df4f27f4f00eedcde459617f5eb8f00c111bb74af9a11
+  checksum: 10c0/50adcb4a681c4d786db1538919817f9c8a231ee040f029cacfae9d78adf994a2a1cc6967fe1186f5e20b40183c7c97397a9870e138dba614fbbfd6f5d5e4ff81
   languageName: node
   linkType: hard
 
-"@strapi/permissions@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/permissions@npm:5.64.0"
+"@strapi/permissions@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/permissions@npm:5.65.0"
   dependencies:
     "@casl/ability": "npm:6.7.5"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     lodash: "npm:4.18.1"
     qs: "npm:6.17.0"
     sift: "npm:16.0.1"
-  checksum: 10c0/f2914027035b44c4ad8f09867307fa19d3b6a7b8009fa30588fe13f5c55fab5a06a36c4fa3e77bac476c8597441c4465011b9bb04799f48899273692309bb46f
+  checksum: 10c0/214fdfa6d616cd5dd8197e368572b9a48ec1420efd0edd95e1430cbeed5c551080670e9ba7b2722d369b94502f234a88ac1ef310194b3f04dd86adc82d26397b
   languageName: node
   linkType: hard
 
-"@strapi/plugin-cloud@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/plugin-cloud@npm:5.64.0"
+"@strapi/plugin-cloud@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/plugin-cloud@npm:5.65.0"
   dependencies:
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
@@ -5903,7 +5976,7 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/a8c220c7df5c2d3e6ddd5674af1ea41d795326f9d5d327874061e3aaa7c1da3bfcd8dc4886f039f411c1c50dbcf148e18d97dfeea1a690d7746e4f1a053142dd
+  checksum: 10c0/55bdd7c21e4264b9e08add9307d1ee27d7f56a53eca40860b59d8ad2177fccd2421330fc9cd5d6fcf19e355e823187b33dbe39e91346277ddc6dded58cb421e7
   languageName: node
   linkType: hard
 
@@ -5928,13 +6001,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/plugin-users-permissions@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/plugin-users-permissions@npm:5.64.0"
+"@strapi/plugin-users-permissions@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/plugin-users-permissions@npm:5.65.0"
   dependencies:
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     bcryptjs: "npm:2.4.3"
     formik: "npm:2.4.9"
     immer: "npm:9.0.21"
@@ -5956,61 +6029,61 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/9caa9d785ba89c5f74bcf70bde695968fcb9fbc484c6e1884f9a8dce15c74326b1f6ebb4fb781b36674ca5ac889b1b1c7a89aab6884644cb94421c2a7666639f
+  checksum: 10c0/46e089ca8663dcf3b4b50c477f0406f38a8eca62a8b6e1c805bc9ce8d459ac8c8a4950c1713dbe44bcd38dde01cf3670a388f80c4b0ee71b76135bc4781d261d
   languageName: node
   linkType: hard
 
-"@strapi/provider-email-mailgun@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/provider-email-mailgun@npm:5.64.0"
+"@strapi/provider-email-mailgun@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/provider-email-mailgun@npm:5.65.0"
   dependencies:
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     form-data: "npm:4.0.6"
     mailgun.js: "npm:10.2.1"
-  checksum: 10c0/93c6ee3cf6bb76c1d2418983366eb5efa3459d3ed363561c46c86d48c01f699d8d4affbf9684b54226c7ca3a23aa1b27146e47d33990366c540047f9f29f5b14
+  checksum: 10c0/967c04ddf47db7609a23138bd8cbcec04767bbe673b5a6cdaf9271c22f524e3e87890d243d1c88bd3986b985290d420aac87ad20e1c60bad2090fd0b01b2599b
   languageName: node
   linkType: hard
 
-"@strapi/provider-email-sendmail@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/provider-email-sendmail@npm:5.64.0"
+"@strapi/provider-email-sendmail@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/provider-email-sendmail@npm:5.65.0"
   dependencies:
     nodemailer: "npm:10.1.4"
-  checksum: 10c0/46373211e0831bc86cfd9a4797f7d62d7b4a856d0364899c195b863e06dca9510cebbe614ec6f5e7429b874e0c8312f893fb20e6331f009f2e88356e858e82c4
+  checksum: 10c0/a0ee5dfefa397f2080ed7221850e2afbec8972d17b3283b3566b37afcc3f8273626d04765dfbbb022abf18dd36fc7c03caa9e603f83afa34085844eab44fb029
   languageName: node
   linkType: hard
 
-"@strapi/provider-upload-aws-s3@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/provider-upload-aws-s3@npm:5.64.0"
+"@strapi/provider-upload-aws-s3@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/provider-upload-aws-s3@npm:5.65.0"
   dependencies:
     "@aws-sdk/client-s3": "npm:3.1023.0"
     "@aws-sdk/lib-storage": "npm:3.1023.0"
     "@aws-sdk/s3-request-presigner": "npm:3.1023.0"
     "@aws-sdk/types": "npm:3.973.6"
     lodash: "npm:4.18.1"
-  checksum: 10c0/fc092aa29f17452667367d10da3961d9bd8efb575c64477056cb0a65017280240943bf700bdae587b3fbec8dbf868dc02f496c108aa3d90898e3f0ca975a72f5
+  checksum: 10c0/04a38233af9c148b85fe313b9d944667e4db7f4bbffc1a1301bca5690011bcf085c3e1ba8b7669edcb7106a5a6fa07f58c030f6110d308d4dac90fd5868b2d6f
   languageName: node
   linkType: hard
 
-"@strapi/provider-upload-local@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/provider-upload-local@npm:5.64.0"
+"@strapi/provider-upload-local@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/provider-upload-local@npm:5.65.0"
   dependencies:
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     fs-extra: "npm:11.3.4"
-  checksum: 10c0/eeb0e363f505efc72aeb23fbc9f7dde4c9fa9d9ee34df9a2ba5a254aedca8b36b31f9f93acaaab00842f4f6a2651e52d3ab682884fc3af7e589322c977891499
+  checksum: 10c0/22da75db15dee400d79bcec385e1649f9147558178759adb4d143dd09c3f82c87c714ab3a5f4e611d8d5f1cb1837d1fd6339e0d6964cb9051b0dfea5f64b78b7
   languageName: node
   linkType: hard
 
-"@strapi/review-workflows@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/review-workflows@npm:5.64.0"
+"@strapi/review-workflows@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/review-workflows@npm:5.65.0"
   dependencies:
     "@reduxjs/toolkit": "npm:1.9.7"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/utils": "npm:5.65.0"
     date-fns: "npm:2.30.0"
     fractional-indexing: "npm:3.2.0"
     koa: "npm:2.16.4"
@@ -6030,34 +6103,34 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/c855e547ea1a510f1b3637c8361d665f3ae5f2e02aa1371c62767aa5b363f9cd7159345acfa43ec3473e7050384aab50eb1b848b347103a7195c164e92ec1872
+  checksum: 10c0/492b9610519eb0f2b54760cfb4c82db3aa79d2182b612da72d194d5c063d5309ac74ce0c88678870d5a221bf1c7fabd8444b6c111887c2660de4dcc1fac4e73a
   languageName: node
   linkType: hard
 
-"@strapi/strapi@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/strapi@npm:5.64.0"
+"@strapi/strapi@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/strapi@npm:5.65.0"
   dependencies:
     "@pmmmwh/react-refresh-webpack-plugin": "npm:0.5.17"
-    "@strapi/admin": "npm:5.64.0"
-    "@strapi/cloud-cli": "npm:5.64.0"
-    "@strapi/content-manager": "npm:5.64.0"
-    "@strapi/content-releases": "npm:5.64.0"
-    "@strapi/content-type-builder": "npm:5.64.0"
-    "@strapi/core": "npm:5.64.0"
-    "@strapi/data-transfer": "npm:5.64.0"
-    "@strapi/database": "npm:5.64.0"
-    "@strapi/email": "npm:5.64.0"
-    "@strapi/generators": "npm:5.64.0"
-    "@strapi/i18n": "npm:5.64.0"
-    "@strapi/logger": "npm:5.64.0"
-    "@strapi/openapi": "npm:5.64.0"
-    "@strapi/permissions": "npm:5.64.0"
-    "@strapi/review-workflows": "npm:5.64.0"
-    "@strapi/types": "npm:5.64.0"
-    "@strapi/typescript-utils": "npm:5.64.0"
-    "@strapi/upload": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/admin": "npm:5.65.0"
+    "@strapi/cloud-cli": "npm:5.65.0"
+    "@strapi/content-manager": "npm:5.65.0"
+    "@strapi/content-releases": "npm:5.65.0"
+    "@strapi/content-type-builder": "npm:5.65.0"
+    "@strapi/core": "npm:5.65.0"
+    "@strapi/data-transfer": "npm:5.65.0"
+    "@strapi/database": "npm:5.65.0"
+    "@strapi/email": "npm:5.65.0"
+    "@strapi/generators": "npm:5.65.0"
+    "@strapi/i18n": "npm:5.65.0"
+    "@strapi/logger": "npm:5.65.0"
+    "@strapi/openapi": "npm:5.65.0"
+    "@strapi/permissions": "npm:5.65.0"
+    "@strapi/review-workflows": "npm:5.65.0"
+    "@strapi/types": "npm:5.65.0"
+    "@strapi/typescript-utils": "npm:5.65.0"
+    "@strapi/upload": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     "@tailwindcss/postcss": "npm:4.3.3"
     "@tailwindcss/vite": "npm:4.3.3"
     "@vitejs/plugin-react-swc": "npm:3.11.0"
@@ -6110,21 +6183,21 @@ __metadata:
     styled-components: ^6.0.0
   bin:
     strapi: bin/strapi.js
-  checksum: 10c0/1231e2a70223fd1668efbf6884ea30f4b5d34d1a11fdf55d2428f009d4e78dd1c02627db631bd6a31a7e8122e60b4c24bfd44b775a486024b0c6dfe730e95d45
+  checksum: 10c0/5c5540b7cec2dbda529b8bef18efc9876ef3384eeee4d765f1b1eeca71a9192592fb4ca06e581d9ff4859b70ccfad545ffa6bf71ab53ffaf9832490c3041565a
   languageName: node
   linkType: hard
 
-"@strapi/types@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/types@npm:5.64.0"
+"@strapi/types@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/types@npm:5.65.0"
   dependencies:
     "@casl/ability": "npm:6.7.5"
     "@koa/cors": "npm:5.0.0"
     "@koa/router": "npm:12.0.2"
-    "@strapi/database": "npm:5.64.0"
-    "@strapi/logger": "npm:5.64.0"
-    "@strapi/permissions": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/database": "npm:5.65.0"
+    "@strapi/logger": "npm:5.65.0"
+    "@strapi/permissions": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     "@types/json-logic-js": "npm:2.0.8"
     "@types/lodash": "npm:^4.14.191"
     commander: "npm:8.3.0"
@@ -6138,13 +6211,13 @@ __metadata:
   peerDependenciesMeta:
     "@types/koa":
       optional: true
-  checksum: 10c0/42d6ca0027674d3b281be221501087ef9628b273c06032e42570b8b098f34c44e1dba710ea2c85443897d1975918d37197cf0508322a68ca16904f6108d08a0f
+  checksum: 10c0/861869f18efdbbf40fe1b8d8d11d5a48ab7c595843824a36daf66c3fe1efc1be98933be2efc4d9f4946d3177e91a18d7f8f6a1652191ec59f44c10334e75d664
   languageName: node
   linkType: hard
 
-"@strapi/typescript-utils@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/typescript-utils@npm:5.64.0"
+"@strapi/typescript-utils@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/typescript-utils@npm:5.65.0"
   dependencies:
     chalk: "npm:4.1.2"
     cli-table3: "npm:0.6.5"
@@ -6152,7 +6225,7 @@ __metadata:
     lodash: "npm:4.18.1"
     prettier: "npm:3.9.9"
     typescript: "npm:5.9.3"
-  checksum: 10c0/ba0546e9d65657475e1bfd28b375e8fde3a162e4f57ae40fd274ba31d2b0a6550976d046afb25024c335c562362ce0542b2cba6f22d71d87a8b70aaf76765b5f
+  checksum: 10c0/6af3376c8b213e2c0d794a90abc0afe7dd0d0c9a4e5afc160e713ffc525b2251b678c0a88492f153c569ce9be8d573ceac97d03e8c9d08b4030eb0409ab65c77
   languageName: node
   linkType: hard
 
@@ -6191,9 +6264,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@strapi/upload@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/upload@npm:5.64.0"
+"@strapi/upload@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/upload@npm:5.65.0"
   dependencies:
     "@dnd-kit/core": "npm:6.3.1"
     "@dnd-kit/modifiers": "npm:9.0.0"
@@ -6203,11 +6276,11 @@ __metadata:
     "@radix-ui/react-dialog": "npm:1.1.5"
     "@radix-ui/react-toggle-group": "npm:1.1.11"
     "@reduxjs/toolkit": "npm:1.9.7"
-    "@strapi/database": "npm:5.64.0"
+    "@strapi/database": "npm:5.65.0"
     "@strapi/design-system": "npm:2.3.1"
     "@strapi/icons": "npm:2.3.1"
-    "@strapi/provider-upload-local": "npm:5.64.0"
-    "@strapi/utils": "npm:5.64.0"
+    "@strapi/provider-upload-local": "npm:5.65.0"
+    "@strapi/utils": "npm:5.65.0"
     byte-size: "npm:8.1.1"
     cropperjs: "npm:1.6.2"
     date-fns: "npm:2.30.0"
@@ -6234,13 +6307,13 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.30.3
     styled-components: ^6.0.0
-  checksum: 10c0/848ca7fc307eccee59a8fe62bb3274e74ea28ec4d5d7d48e564b80b293df14535036a0f60250b2fa309d809365657c8c6401ce21698aaf9c82461025e55b99f5
+  checksum: 10c0/05ac10416b9c2d92acb2c2fb1f8c39d70e721cb9d4fcf2eeaacb7cbea812fe7fdc05d441ac5c17ed93b354d20cbbae5f5a3a86a75acc1b9c610dba4cc508f9ef
   languageName: node
   linkType: hard
 
-"@strapi/utils@npm:5.64.0":
-  version: 5.64.0
-  resolution: "@strapi/utils@npm:5.64.0"
+"@strapi/utils@npm:5.65.0":
+  version: 5.65.0
+  resolution: "@strapi/utils@npm:5.65.0"
   dependencies:
     "@sindresorhus/slugify": "npm:1.1.0"
     date-fns: "npm:2.30.0"
@@ -6252,7 +6325,7 @@ __metadata:
     preferred-pm: "npm:5.0.0"
     yup: "npm:0.32.9"
     zod: "npm:4.6.7"
-  checksum: 10c0/0ecef2c333f6d1be3a3176cd6ea69d1127a37ba75a4b3d7cb3009f74e103505b4e3d4567eff1fc98aee7b9d776097aa40930e2b6a9f2499414fba51071c2b086
+  checksum: 10c0/8b3b5470ab98623450163f1ad4b1dd3812132059cecf4957b4e592ba61c691aef1c8fc7350bb8735f15602ab5f74b947c11239750c25c6f8d2b634d50593530b
   languageName: node
   linkType: hard
 
@@ -7004,21 +7077,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*":
-  version: 26.6.10
-  resolution: "@types/node@npm:26.6.10"
+"@types/node@npm:*, @types/node@npm:^26":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10c0/d249c40c72ee1e61aeb9633263e5ebf428359206926a2ca12435cf7112e09a49aa5ef7a787e413fdf66b9ad8f41fb474eeb4e18e31e9b49a64033393e888ce56
-  languageName: node
-  linkType: hard
-
-"@types/node@npm:^26":
-  version: 26.6.6
-  resolution: "@types/node@npm:26.6.6"
-  dependencies:
-    undici-types: "npm:~8.9.0"
-  checksum: 10c0/5cb63f644f6e85a257a9cd2403cbcbe196760e2a35fd3ec9fb8b5cff663e14cc832b198cc17b53f870a2e30900ed45a1fb3f53e6589aba26b8e8c484aa672053
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
   languageName: node
   linkType: hard
 
@@ -15897,14 +15961,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "strapi@workspace:."
   dependencies:
-    "@aws-sdk/client-s3": "npm:3.1176.0"
+    "@aws-sdk/client-s3": "npm:3.1185.0"
     "@sensinum/strapi-plugin-mcp": "npm:^1.1.4"
-    "@strapi/plugin-cloud": "npm:5.64.0"
+    "@strapi/plugin-cloud": "npm:5.65.0"
     "@strapi/plugin-seo": "npm:^2.0.9"
-    "@strapi/plugin-users-permissions": "npm:5.64.0"
-    "@strapi/provider-email-mailgun": "npm:5.64.0"
-    "@strapi/provider-upload-aws-s3": "npm:5.64.0"
-    "@strapi/strapi": "npm:5.64.0"
+    "@strapi/plugin-users-permissions": "npm:5.65.0"
+    "@strapi/provider-email-mailgun": "npm:5.65.0"
+    "@strapi/provider-upload-aws-s3": "npm:5.65.0"
+    "@strapi/strapi": "npm:5.65.0"
     "@types/node": "npm:^26"
     "@types/react": "npm:^18"
     "@types/react-dom": "npm:^18"
