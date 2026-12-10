@@ -7,7 +7,7 @@ export default () => ({
   mcp: {
     enabled: true,
     config: {
-      allowedIPs: ['147.185.158.143'],
+      allowedIPs: ['206.252.223.222', '2001:458:2:0:d5fb:6349:4309:704e'],
       session: {
         type: 'memory',
       },
