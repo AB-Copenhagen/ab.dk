@@ -131,22 +131,31 @@ async function findExistingFaqEntryId(category, question) {
 async function upsertLocalized(existingId, daData, enData) {
   let documentId;
   if (existingId) {
-    await strapiJson(`/api/faq-entries/${existingId}?locale=da&status=published`, {
-      method: 'PUT',
-      body: JSON.stringify({ data: daData }),
-    });
+    await strapiJson(
+      `/api/faq-entries/${existingId}?locale=da&status=published`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({ data: daData }),
+      }
+    );
     documentId = existingId;
   } else {
-    const created = await strapiJson('/api/faq-entries?locale=da&status=published', {
-      method: 'POST',
-      body: JSON.stringify({ data: daData }),
-    });
+    const created = await strapiJson(
+      '/api/faq-entries?locale=da&status=published',
+      {
+        method: 'POST',
+        body: JSON.stringify({ data: daData }),
+      }
+    );
     documentId = created.data.documentId;
   }
-  await strapiJson(`/api/faq-entries/${documentId}?locale=en&status=published`, {
-    method: 'PUT',
-    body: JSON.stringify({ data: enData }),
-  });
+  await strapiJson(
+    `/api/faq-entries/${documentId}?locale=en&status=published`,
+    {
+      method: 'PUT',
+      body: JSON.stringify({ data: enData }),
+    }
+  );
   return documentId;
 }
 
@@ -156,7 +165,10 @@ async function seedOne(entry, sortOrder) {
   const daData = { category: entry.category, sortOrder, ...entry.da };
   const enData = { category: entry.category, sortOrder, ...entry.en };
 
-  const existingId = await findExistingFaqEntryId(entry.category, entry.da.question);
+  const existingId = await findExistingFaqEntryId(
+    entry.category,
+    entry.da.question
+  );
   const documentId = await upsertLocalized(existingId, daData, enData);
   console.log(`  ${existingId ? 'updated' : 'created'} entry (${documentId})`);
 }
