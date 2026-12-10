@@ -11,6 +11,7 @@ export interface PlanPitch {
   highlights: string[];
   ctaLabel: string;
   ctaUrl: string;
+  ctaTarget?: '_blank' | '_self' | '_parent' | '_top';
 }
 
 interface StrapiPlan {
@@ -19,7 +20,11 @@ interface StrapiPlan {
   price?: number;
   sub_text?: string;
   perks?: { text?: string }[];
-  CTA?: { text?: string; URL?: string };
+  CTA?: {
+    text?: string;
+    URL?: string;
+    target?: '_blank' | '_self' | '_parent' | '_top';
+  };
 }
 
 function formatPrice(
@@ -78,6 +83,7 @@ export async function withPlanOverrides(
       highlights: highlights.length > 0 ? highlights : fallback.highlights,
       ctaLabel: cms.CTA?.text ?? fallback.ctaLabel,
       ctaUrl: cms.CTA?.URL ?? fallback.ctaUrl,
+      ctaTarget: cms.CTA?.target ?? fallback.ctaTarget,
     };
   });
 }
