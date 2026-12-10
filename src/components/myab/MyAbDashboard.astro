@@ -44,10 +44,11 @@ const activeSubscription = subscriptions.find((s) => s.status === 'ACTIVE');
 const accountHref = locale === 'en' ? '/en/account/profile' : '/konto/profil';
 const ticketsHref = locale === 'en' ? '/en/myab/tickets' : '/myab/billetter';
 const ordersHref = locale === 'en' ? '/en/myab/orders' : '/myab/ordrer';
-// Per the /myab-new draft's own FAQ copy, membership is purchased and managed
-// entirely in-app (App Store / Google Play in-app purchase) — there is no web
-// checkout or self-service portal. EventBilletten is the subscription-of-record
-// behind that IAP, not a separate billing destination of its own.
+// An *existing* member manages their subscription (upgrade/downgrade/cancel)
+// through whichever store originated it (App Store / Google Play in-app
+// purchase), per /myab's own FAQ copy — there's no separate self-service
+// portal for that. This is distinct from a *new* signup's CTA on /myab, which
+// can point at a configurable EventBilletten web checkout URL instead.
 const manageMembershipHref = '/api/app';
 
 const T = {

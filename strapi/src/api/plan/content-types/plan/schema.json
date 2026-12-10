@@ -16,6 +16,15 @@
     }
   },
   "attributes": {
+    "tier": {
+      "type": "enumeration",
+      "enum": ["free", "plus", "premium"],
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "name": {
       "type": "string",
       "pluginOptions": {
