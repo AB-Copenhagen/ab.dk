@@ -421,10 +421,12 @@ overrides). A tier with no row yet, or Strapi being unreachable, keeps the fallb
 the page never goes blank waiting on CMS content.
 
 **The CTA is the configurable EventBilletten signup link.** Every tier's button defaults
-to `/api/app` (app download) until `CTA.URL` is filled in — don't paste a guessed
-billet.ab.dk URL; leave it unset until AB's team has the real per-tier checkout link to
-hand. The `free` tier's CTA realistically stays pointed at the app download indefinitely,
-since there's nothing to check out for a free membership.
+to `/konto` (da) / `/en/account` (en) — the real web sign-up flow, not the app — until
+`CTA.URL` is filled in; don't paste a guessed billet.ab.dk URL, leave it unset until AB's
+team has the real per-tier checkout link to hand. `CTA.target` is read too (e.g. set it
+to `_blank` so a checkout link opens in a new tab instead of navigating away from
+ab.dk). The `free` tier's CTA realistically stays pointed at the web signup flow
+indefinitely, since there's nothing to check out for a free membership.
 
 **The grouped comparison table (Content Access / Match Access / Food and Beverage /
 Exclusive Rights) is static markup in the two page files, not CMS-driven** — it's a
@@ -433,3 +435,50 @@ Update it directly in `myab.astro`/`en/myab.astro` when the benefit matrix chang
 keep both locale files' rows in sync.
 
 > Restart Strapi after the first deploy so it picks up the new `tier` field.
+
+## Managing FAQ / knowledge base entries (Strapi)
+
+The **FAQ Entry** content type (`api::faq-entry.faq-entry`, REST plural
+`faq-entries`) drives the "Ofte stillede spørgsmål"/FAQ section on `/myab` and
+`/en/myab` (filtered to `category: myab`), and is built as a general knowledge base
+so other pages can read their own category later without a schema change —
+`category` already includes `tickets`, `stadium`, and `merchandise` options, they're
+just not wired into a page yet. Localized (da/en) like Partner/Hero Slide —
+`category` and `sortOrder` are shared across locales; `question` and `answer` need
+separate DA/EN text.
+
+**Deliberately not the same as Strapi's pre-existing `api::faq.faq`** — that one is
+an unrelated generic page-builder block (`strapi/src/components/dynamic-zone/faq.json`,
+rendered by `/[slug].astro`'s `dynamic-zone.faq` block for arbitrary CMS "Page"
+entries), with a plain `question`/`answer` shape, no `category`, and
+`draftAndPublish` off. Reusing it for MyAB's FAQ would have meant adding a
+required `category` field and turning on draft/publish under content a generic
+page might already depend on — a new, separate content type avoided that risk.
+
+| Field       | Localized | Description                                                                                    |
+| ----------- | :-------: | ---------------------------------------------------------------------------------------------- |
+| `category`  |    no     | Which page/section reads this row: `myab` / `tickets` / `stadium` / `merchandise`              |
+| `question`  |    yes    | The question, shown as the collapsed summary                                                   |
+| `answer`    |    yes    | Plain text only — no HTML/markdown — it also feeds the page's FAQPage structured data verbatim |
+| `sortOrder` |    no     | Ascending display order within the category                                                    |
+
+**Important:** like Hero Slide/Partner/Popup, Strapi requires a separate row per
+locale for an entry to appear in that locale's page at all — after saving one locale,
+use **"Fill in from another locale"** to create the other, then fill in its own
+`question`/`answer`, and publish both.
+
+**Precedence is whole-list, not per-item.** Unlike Plan (joined by `tier`), there's no
+stable key to join FAQ rows to a specific hardcoded entry — so each page checks whether
+_any_ published row exists for its category in that locale: if so, it renders the CMS
+list in full (ordered by `sortOrder`) instead of the hardcoded fallback array in
+`myab.astro`/`en/myab.astro`; if none (not yet migrated, or Strapi unreachable), it
+keeps the hardcoded fallback untouched. Publishing a single `myab`-category row
+therefore replaces the _entire_ fallback list on that page, not just adds to it.
+
+New FAQ entries going forward are entered directly in Strapi admin — there's no seed
+script, since this content type didn't exist when `/myab`'s FAQ copy was first written.
+
+> Restart Strapi after the first deploy so it picks up the new content type, and grant
+> the Public role `find`/`findOne` permissions for FAQ Entry in Strapi admin (Settings →
+> Users & Permissions → Roles → Public) — new content types aren't auto-granted public
+> read access.

@@ -63,6 +63,7 @@ const TAG_MAP: Record<string, string[]> = {
   'api::abtv-video.abtv-video': ['abtv-videos'],
   'api::popup.popup': ['popups'],
   'api::plan.plan': ['plans'],
+  'api::faq-entry.faq-entry': ['faq-entries'],
 };
 
 // Webhook handler — wired up but optional. Configure a Strapi webhook entry

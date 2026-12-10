@@ -917,6 +917,37 @@ export async function fetchActivePopups(locale: string): Promise<StrapiPopup[]> 
   }).catch(() => []);
 }
 
+// ── FAQ / knowledge base ─────────────────────────────────────────────────────────
+
+export interface StrapiFaqEntry {
+  category: 'myab' | 'tickets' | 'stadium' | 'merchandise';
+  question: string;
+  answer: string;
+  sortOrder: number;
+}
+
+/**
+ * Fetch all published FAQ entries in `category`, ordered by sortOrder, resolved
+ * to `locale`. A single `faq-entry` content type backs every category — pages
+ * filter to their own slice (e.g. `/myab` reads only `category: 'myab'`) rather
+ * than each page having its own content type. Deliberately a distinct content
+ * type from the pre-existing `api::faq.faq` (a generic, unrelated page-builder
+ * block relation used by `/[slug].astro`'s `dynamic-zone.faq` block) — reusing
+ * that one would have meant adding a required `category` field and turning on
+ * draftAndPublish under content someone else may already be relying on.
+ */
+export async function fetchFaqEntries(
+  locale: string,
+  category: StrapiFaqEntry['category']
+): Promise<StrapiFaqEntry[]> {
+  return fetchCollectionType<StrapiFaqEntry[]>('faq-entries', {
+    locale,
+    filters: { category: { $eq: category } },
+    sort: ['sortOrder:asc'],
+    pagination: { pageSize: 100 },
+  }).catch(() => []);
+}
+
 // ── Leadership ─────────────────────────────────────────────────────────────────
 
 export interface StrapiLeadershipMemberPhoto {
