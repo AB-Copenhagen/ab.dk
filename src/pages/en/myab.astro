@@ -174,7 +174,7 @@ const membershipStructuredData = user
   {!user && (
   <Fragment>
   <!-- Hero -->
-  <div class="relative overflow-hidden h-[clamp(560px,62vw,720px)]">
+  <div class="relative overflow-hidden h-[clamp(420px,46vw,560px)] min-h-[440px]">
     <Img
       src={heroImage}
       alt="AB fans with green and white scarves in the stands"
@@ -185,36 +185,35 @@ const membershipStructuredData = user
       fetchpriority="high"
     />
     <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.25)_55%,rgba(0,0,0,0.35)_100%)]"></div>
-    <div class="relative h-full flex flex-col justify-end px-8 lg:px-16 pb-14 max-w-7xl mx-auto w-full">
-      <div class="inline-flex items-center mb-6 bg-ab-beige rounded-full py-[7px] px-[18px] w-fit">
-        <span class="font-black text-[0.75rem] text-[#111] tracking-[0.1em] uppercase">MyAB Membership</span>
+    <div class="relative h-full flex flex-col justify-end px-8 lg:px-16 pb-8 max-w-7xl mx-auto w-full">
+      <div class="inline-flex items-center mb-3 bg-ab-beige rounded-full py-[6px] px-[16px] w-fit">
+        <span class="font-black text-[0.7rem] text-[#111] tracking-[0.1em] uppercase">MyAB Membership</span>
       </div>
-      <h1 class="font-black text-white leading-[0.95] tracking-[-0.03em] max-w-[18ch]" style="font-size:clamp(2.75rem,7vw,5.5rem)">
+      <h1 class="font-black text-white leading-[0.95] tracking-[-0.03em] max-w-[20ch]" style="font-size:clamp(2rem,5vw,3.75rem)">
         Become part of <span class="text-ab-gold">Team AB</span>
       </h1>
-      <p class="text-white/90 mt-6 max-w-[55ch]" style="font-size:clamp(1rem,1.6vw,1.1875rem);line-height:1.6">
-        MyAB is your membership with AB. Choose Basic, Plus or Premium, and get
-        match tickets, exclusive content and member perks all season long.
+      <p class="text-white/90 mt-3 max-w-[55ch]" style="font-size:clamp(0.9rem,1.3vw,1rem);line-height:1.5">
+        MyAB is your membership with AB — match tickets, exclusive content and member perks all season long.
       </p>
 
       <!-- Immediate top benefits -->
-      <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-7">
-        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
-          <svg width="20" height="20" viewBox="0 0 24 16" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4">
+        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
+          <svg width="16" height="16" viewBox="0 0 24 16" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
             <rect x="1" y="1" width="22" height="14" rx="3" stroke="currentColor" stroke-width="1.5" />
             <line x1="15" y1="1" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
           </svg>
           Match ticket included
         </div>
-        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
             <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
             <polygon points="10,8 10,16 17,12" fill="currentColor" />
           </svg>
           Exclusive content
         </div>
-        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
             <path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.5" />
             <rect x="4" y="10" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
             <path d="M5 16v3M19 16v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
@@ -223,15 +222,15 @@ const membershipStructuredData = user
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-4 mt-8">
-        <a href={signupHref} class="inline-flex items-center px-7 py-3.5 font-bold rounded-full bg-white text-[#111] text-[0.95rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
+      <div class="flex flex-wrap items-center gap-3 mt-5">
+        <a href={signupHref} class="inline-flex items-center px-6 py-2.5 font-bold rounded-full bg-white text-[#111] text-[0.875rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
           Sign up now
         </a>
-        <a href="#tiers" class="inline-flex items-center px-7 py-3.5 font-bold rounded-full border border-white/70 text-white text-[0.95rem] tracking-[-0.01em] hover:bg-white/10 transition-colors">
+        <a href="#tiers" class="inline-flex items-center px-6 py-2.5 font-bold rounded-full border border-white/70 text-white text-[0.875rem] tracking-[-0.01em] hover:bg-white/10 transition-colors">
           See memberships
         </a>
       </div>
-      <p class="text-white/60 text-[0.8rem] font-bold mt-4">No commitment — cancel any time.</p>
+      <p class="text-white/60 text-[0.75rem] font-bold mt-2.5">No commitment — cancel any time.</p>
     </div>
   </div>
 
@@ -249,15 +248,9 @@ const membershipStructuredData = user
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-3 gap-6 items-stretch">
+      <div class="grid lg:grid-cols-3 gap-6 items-stretch pt-10">
         {tiers.map((tier) => (
-          <div
-            class:list={[
-              'relative flex flex-col rounded-lg overflow-hidden border',
-              tier.id === 'free' && 'bg-white border-[#E5E7EB]',
-              tier.id === 'plus' && 'bg-white border-2 border-ab-green lg:scale-105 lg:shadow-2xl lg:z-10',
-              tier.id === 'premium' && 'bg-[#0A0A0A] border-[#0A0A0A]',
-            ]}>
+          <div class:list={['relative flex flex-col', tier.id === 'plus' && 'lg:scale-105 lg:origin-top lg:z-10']}>
             {tier.id === 'plus' && (
               <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 bg-ab-gold text-[#111] text-[0.65rem] font-black uppercase tracking-[0.1em] px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
                 Most Popular
@@ -265,67 +258,75 @@ const membershipStructuredData = user
             )}
             <div
               class:list={[
-                'px-7 py-7',
-                tier.id === 'free' && 'bg-[#F2F2F0]',
-                tier.id === 'plus' && 'bg-ab-green',
-                tier.id === 'premium' && 'bg-[#0A0A0A]',
+                'flex flex-col flex-1 rounded-lg overflow-hidden border',
+                tier.id === 'free' && 'bg-white border-[#E5E7EB]',
+                tier.id === 'plus' && 'bg-white border-2 border-ab-green lg:shadow-2xl',
+                tier.id === 'premium' && 'bg-[#0A0A0A] border-[#0A0A0A]',
               ]}>
-              <p
+              <div
                 class:list={[
-                  'font-black text-[0.7rem] uppercase tracking-[0.14em] mb-3',
-                  tier.id === 'free' ? 'text-[#666]' : tier.id === 'plus' ? 'text-white/70' : 'text-ab-gold',
+                  'px-7 py-7',
+                  tier.id === 'free' && 'bg-[#F2F2F0]',
+                  tier.id === 'plus' && 'bg-ab-green',
+                  tier.id === 'premium' && 'bg-[#0A0A0A]',
                 ]}>
-                {tierEyebrow[tier.id]}
-              </p>
-              <h3
-                class:list={[
-                  'font-black text-[1.75rem] tracking-[-0.03em] mb-1',
-                  tier.id === 'free' ? 'text-[#111]' : 'text-white',
-                ]}>
-                {tier.name}
-              </h3>
-              <p class:list={['flex items-baseline gap-1.5', tier.id === 'free' ? 'text-[#111]' : 'text-white']}>
-                <span class="font-black text-[2rem] tracking-[-0.02em]">{tier.price}</span>
-                {tier.priceSuffix && <span class="text-sm font-bold opacity-70">{tier.priceSuffix}</span>}
-              </p>
-            </div>
-            <div class="flex flex-col flex-1 px-7 py-7">
-              <p
-                class:list={[
-                  'text-[0.9rem] leading-relaxed mb-6',
-                  tier.id === 'premium' ? 'text-white/70' : 'text-[#666]',
-                ]}>
-                {tier.pitch}
-              </p>
-              <ul class="space-y-2.5 mb-8">
-                {tier.highlights.map((item) => (
-                  <li class="flex items-start gap-2.5 text-[0.9rem] leading-snug">
-                    <svg class="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                      <path
-                        d="M13.5 4.5 6.5 12 2.5 8"
-                        stroke={tier.id === 'premium' ? 'var(--ab-gold)' : 'var(--ab-green)'}
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span class={tier.id === 'premium' ? 'text-white/90' : 'text-[#333]'}>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={tier.ctaUrl}
-                class:list={[
-                  'mt-auto inline-flex items-center justify-center px-6 py-3.5 font-bold rounded-full text-[0.9rem] tracking-[-0.01em] transition-opacity hover:opacity-85',
-                  tier.id === 'free' && 'bg-[#111] text-white',
-                  tier.id === 'plus' && 'bg-ab-green text-white',
-                  tier.id === 'premium' && 'bg-ab-gold text-[#111]',
-                ]}>
-                {tier.ctaLabel}
-              </a>
-              <p class:list={['mt-3 text-center text-[0.75rem] font-bold', tier.id === 'premium' ? 'text-white/50' : 'text-[#999]']}>
-                No commitment — cancel any time
-              </p>
+                <p
+                  class:list={[
+                    'font-black text-[0.7rem] uppercase tracking-[0.14em] mb-3',
+                    tier.id === 'free' ? 'text-[#666]' : tier.id === 'plus' ? 'text-white/70' : 'text-ab-gold',
+                  ]}>
+                  {tierEyebrow[tier.id]}
+                </p>
+                <h3
+                  class:list={[
+                    'font-black text-[1.75rem] tracking-[-0.03em] mb-1',
+                    tier.id === 'free' ? 'text-[#111]' : 'text-white',
+                  ]}>
+                  {tier.name}
+                </h3>
+                <p class:list={['flex items-baseline gap-1.5', tier.id === 'free' ? 'text-[#111]' : 'text-white']}>
+                  <span class="font-black text-[2rem] tracking-[-0.02em]">{tier.price}</span>
+                  {tier.priceSuffix && <span class="text-sm font-bold opacity-70">{tier.priceSuffix}</span>}
+                </p>
+              </div>
+              <div class="flex flex-col flex-1 px-7 py-7">
+                <p
+                  class:list={[
+                    'text-[0.9rem] leading-relaxed mb-6',
+                    tier.id === 'premium' ? 'text-white/70' : 'text-[#666]',
+                  ]}>
+                  {tier.pitch}
+                </p>
+                <ul class="space-y-2.5 mb-8">
+                  {tier.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5 text-[0.9rem] leading-snug">
+                      <svg class="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path
+                          d="M13.5 4.5 6.5 12 2.5 8"
+                          stroke={tier.id === 'premium' ? 'var(--ab-gold)' : 'var(--ab-green)'}
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span class={tier.id === 'premium' ? 'text-white/90' : 'text-[#333]'}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={tier.ctaUrl}
+                  class:list={[
+                    'mt-auto inline-flex items-center justify-center px-6 py-3.5 font-bold rounded-full text-[0.9rem] tracking-[-0.01em] transition-opacity hover:opacity-85',
+                    tier.id === 'free' && 'bg-[#111] text-white',
+                    tier.id === 'plus' && 'bg-ab-green text-white',
+                    tier.id === 'premium' && 'bg-ab-gold text-[#111]',
+                  ]}>
+                  {tier.ctaLabel}
+                </a>
+                <p class:list={['mt-3 text-center text-[0.75rem] font-bold', tier.id === 'premium' ? 'text-white/50' : 'text-[#999]']}>
+                  No commitment — cancel any time
+                </p>
+              </div>
             </div>
           </div>
         ))}
