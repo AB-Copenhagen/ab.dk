@@ -7,6 +7,7 @@ import Base from '@/layouts/Base.astro';
 import heroImage from '@/assets/images/pro-OPKh7A3o.webp';
 import { withPlanOverrides, type PlanPitch } from '@/lib/myab-plans';
 import { faqPageSchema, type FaqItem } from '@/lib/structured-data';
+import { fetchFaqEntries } from '@/lib/strapi/client';
 
 export const prerender = false;
 
@@ -112,7 +113,11 @@ const tableGroups: TableGroup[] = [
   },
 ];
 
-const faqItems: FaqItem[] = [
+// Fallback copy, used until a "myab"-category FAQ is published in Strapi (or
+// if Strapi is unreachable) — same "CMS collection, else static fallback"
+// precedence as Hero Slide's FALLBACK_HERO_SLIDES, not a per-item join since
+// a FAQ list has no stable key to join on.
+const FALLBACK_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do I set up a membership?',
     answer:
@@ -135,6 +140,12 @@ const faqItems: FaqItem[] = [
     answer: "As a Premium member, you'll receive your Memorial Membership Card by post once your first payment has gone through.",
   },
 ];
+
+const cmsFaqs = user ? [] : await fetchFaqEntries('en', 'myab');
+const faqItems: FaqItem[] =
+  cmsFaqs.length > 0
+    ? cmsFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))
+    : FALLBACK_FAQ_ITEMS;
 
 const appShots = [
   { src: '/images/myab-app-shot-1-home.jpg', alt: 'MyAB app home screen with upcoming match and news' },
