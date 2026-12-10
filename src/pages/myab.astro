@@ -26,15 +26,28 @@ interface TableGroup {
   rows: TableRow[];
 }
 
+// Good / Better / Best framing — Plus is the recommended middle tier, called
+// out below with its own "Mest populær" badge.
+const tierEyebrow: Record<PlanPitch['id'], string> = {
+  free: 'God',
+  plus: 'Bedre',
+  premium: 'Bedst',
+};
+
+// `/konto` is the real web sign-up/login entry point (a Descope-hosted flow,
+// see src/pages/konto.astro) — not the app. The app is one place a member can
+// manage their membership, not how membership itself is created.
+const signupHref = '/konto?redirect=/myab';
+
 const defaultTiers: PlanPitch[] = [
   {
     id: 'free',
     name: 'Basic',
     price: 'Gratis',
-    pitch: 'Download appen og følg AB tæt — mobil-app og fan-nyhedsbrev, helt uden beregning.',
-    highlights: ['Mobil-app og profil', 'Fan-nyhedsbrev', 'Nyheder og kampresultater'],
-    ctaLabel: 'Kom i gang gratis',
-    ctaUrl: '/api/app',
+    pitch: 'Følg AB tæt med nyheder, kampresultater og et gratis fan-nyhedsbrev.',
+    highlights: ['Profil og fan-nyhedsbrev', 'Nyheder og kampresultater', 'Adgang til MyAB-appen'],
+    ctaLabel: 'Tilmeld dig gratis',
+    ctaUrl: signupHref,
   },
   {
     id: 'plus',
@@ -44,7 +57,7 @@ const defaultTiers: PlanPitch[] = [
     pitch: 'Din faste kampbillet til hver hjemmekamp, plus eksklusive videoer, kampreplays og medlemsplads.',
     highlights: ['Billet til hjemmekampe', 'Eksklusive videoer og kampreplays', 'Medlemsplads og forplejning'],
     ctaLabel: 'Vælg Plus',
-    ctaUrl: '/api/app',
+    ctaUrl: signupHref,
   },
   {
     id: 'premium',
@@ -54,7 +67,7 @@ const defaultTiers: PlanPitch[] = [
     pitch: 'Den fulde oplevelse — billet til alle kampe, gratis mad, VIP-adgang og eksklusive medlemsfordele.',
     highlights: ['Billet til hjemme- og pokalkampe', 'Gratis AB-tallerken til hver kamp', 'VIP fast-track og Memorial-medlemskort'],
     ctaLabel: 'Vælg Premium',
-    ctaUrl: '/api/app',
+    ctaUrl: signupHref,
   },
 ];
 
@@ -103,15 +116,15 @@ const faqItems: FaqItem[] = [
   {
     question: 'Hvordan opretter jeg et medlemskab?',
     answer:
-      "Download MyAB-appen, opret en profil, og vælg det niveau, der passer til dig — Basic, Plus eller Premium. Betaling foregår direkte i appen via App Store eller Google Play.",
+      'Opret en profil her på ab.dk eller i MyAB-appen, og vælg det niveau, der passer til dig — Basic, Plus eller Premium. Appen følger med som en del af medlemskabet, uanset hvor du starter.',
   },
   {
     question: 'Kan jeg skifte niveau senere?',
-    answer: 'Ja. Du kan til enhver tid opgradere eller nedgradere dit medlemskab inde i appen — ændringen gælder fra din næste betalingsperiode.',
+    answer: 'Ja. Du kan til enhver tid opgradere eller nedgradere dit medlemskab på din konto — ændringen gælder fra din næste betalingsperiode.',
   },
   {
     question: 'Er der binding?',
-    answer: 'Nej, der er ingen binding. Du opsiger via dine App Store- eller Google Play-kontoindstillinger, og medlemskabet fortsætter frem til udgangen af den betalte periode.',
+    answer: 'Nej, der er ingen binding. Du kan opsige dit medlemskab når som helst, og det fortsætter frem til udgangen af den betalte periode.',
   },
   {
     question: 'Gælder min kampbillet til pokalkampe?',
@@ -161,7 +174,7 @@ const membershipStructuredData = user
   {!user && (
   <Fragment>
   <!-- Hero -->
-  <div class="relative overflow-hidden h-[clamp(480px,58vw,680px)]">
+  <div class="relative overflow-hidden h-[clamp(560px,62vw,720px)]">
     <Img
       src={heroImage}
       alt="AB-fans med grøn/hvide tørklæder på lægterne"
@@ -180,17 +193,45 @@ const membershipStructuredData = user
         Bliv en del af <span class="text-ab-gold">Team AB</span>
       </h1>
       <p class="text-white/90 mt-6 max-w-[55ch]" style="font-size:clamp(1rem,1.6vw,1.1875rem);line-height:1.6">
-        MyAB er dit medlemskab i AB's officielle fan-app. Vælg Basic, Plus eller
-        Premium, og få kampbilletter, eksklusivt indhold og medlemsfordele hele sæsonen.
+        MyAB er dit medlemskab hos AB. Vælg Basic, Plus eller Premium, og få
+        kampbilletter, eksklusivt indhold og medlemsfordele hele sæsonen.
       </p>
-      <div class="flex flex-wrap items-center gap-4 mt-9">
-        <a href="#tiers" class="inline-flex items-center px-7 py-3.5 font-bold rounded-full bg-white text-[#111] text-[0.95rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
+
+      <!-- Immediate top benefits -->
+      <div class="flex flex-wrap items-center gap-x-7 gap-y-3 mt-7">
+        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
+          <svg width="20" height="20" viewBox="0 0 24 16" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+            <rect x="1" y="1" width="22" height="14" rx="3" stroke="currentColor" stroke-width="1.5" />
+            <line x1="15" y1="1" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+          </svg>
+          Kampbillet inkluderet
+        </div>
+        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="10,8 10,16 17,12" fill="currentColor" />
+          </svg>
+          Eksklusivt indhold
+        </div>
+        <div class="flex items-center gap-2.5 text-white/95 font-bold text-[0.9rem]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
+            <path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.5" />
+            <rect x="4" y="10" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="M5 16v3M19 16v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          Premium-pladser
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 mt-8">
+        <a href={signupHref} class="inline-flex items-center px-7 py-3.5 font-bold rounded-full bg-white text-[#111] text-[0.95rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
+          Tilmeld dig nu
+        </a>
+        <a href="#tiers" class="inline-flex items-center px-7 py-3.5 font-bold rounded-full border border-white/70 text-white text-[0.95rem] tracking-[-0.01em] hover:bg-white/10 transition-colors">
           Se medlemskaber
         </a>
-        <a href="/api/app" class="inline-flex items-center px-7 py-3.5 font-bold rounded-full border border-white/70 text-white text-[0.95rem] tracking-[-0.01em] hover:bg-white/10 transition-colors">
-          Download MyAB
-        </a>
       </div>
+      <p class="text-white/60 text-[0.8rem] font-bold mt-4">Ingen binding — opsig når som helst.</p>
     </div>
   </div>
 
@@ -212,9 +253,16 @@ const membershipStructuredData = user
         {tiers.map((tier) => (
           <div
             class:list={[
-              'flex flex-col rounded-lg overflow-hidden border',
-              tier.id === 'premium' ? 'bg-[#0A0A0A] border-[#0A0A0A] lg:scale-105 lg:shadow-2xl' : 'bg-white border-[#E5E7EB]',
+              'relative flex flex-col rounded-lg overflow-hidden border',
+              tier.id === 'free' && 'bg-white border-[#E5E7EB]',
+              tier.id === 'plus' && 'bg-white border-2 border-ab-green lg:scale-105 lg:shadow-2xl lg:z-10',
+              tier.id === 'premium' && 'bg-[#0A0A0A] border-[#0A0A0A]',
             ]}>
+            {tier.id === 'plus' && (
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 bg-ab-gold text-[#111] text-[0.65rem] font-black uppercase tracking-[0.1em] px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
+                Mest populær
+              </div>
+            )}
             <div
               class:list={[
                 'px-7 py-7',
@@ -227,7 +275,7 @@ const membershipStructuredData = user
                   'font-black text-[0.7rem] uppercase tracking-[0.14em] mb-3',
                   tier.id === 'free' ? 'text-[#666]' : tier.id === 'plus' ? 'text-white/70' : 'text-ab-gold',
                 ]}>
-                MyAB
+                {tierEyebrow[tier.id]} valg
               </p>
               <h3
                 class:list={[
@@ -275,6 +323,9 @@ const membershipStructuredData = user
                 ]}>
                 {tier.ctaLabel}
               </a>
+              <p class:list={['mt-3 text-center text-[0.75rem] font-bold', tier.id === 'premium' ? 'text-white/50' : 'text-[#999]']}>
+                Ingen binding — opsig når som helst
+              </p>
             </div>
           </div>
         ))}
@@ -308,6 +359,9 @@ const membershipStructuredData = user
                       ]}>
                       {tier.name}
                     </span>
+                    {tier.id === 'plus' && (
+                      <span class="block text-[0.65rem] font-black uppercase tracking-[0.08em] text-white/80 mt-0.5">Mest populær</span>
+                    )}
                   </th>
                 ))}
               </tr>
@@ -356,7 +410,7 @@ const membershipStructuredData = user
           </table>
         </div>
         <p class="mt-5 text-[0.8rem] font-bold text-[#333] leading-relaxed">
-          Ingen binding — skift eller opsig til enhver tid i appen.
+          Ingen binding — skift eller opsig til enhver tid.
         </p>
       </div>
     </div>
@@ -386,47 +440,42 @@ const membershipStructuredData = user
   <section class="bg-white py-[clamp(48px,7vw,80px)]">
     <div class="max-w-4xl mx-auto px-8 text-center">
       <h2 class="font-black text-[#111] mb-4" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
-        Se MyAB i aktion
+        MyAB-appen følger med
       </h2>
       <p class="text-[#666] max-w-[50ch] mx-auto mb-10" style="font-size:1rem;line-height:1.6">
-        Billetter, nyheder, livestream og dit medlemskab — samlet ét sted.
+        En del af dit medlemskab, ikke en forudsætning for det — billetter, nyheder,
+        livestream og dit medlemskort, samlet ét sted.
       </p>
       <AppScreenshotCarousel shots={appShots} />
     </div>
   </section>
 
-  <!-- Final CTA / download -->
+  <!-- Final CTA -->
   <section class="bg-[#0A0A0A] py-[clamp(48px,7vw,80px)]">
     <div class="max-w-4xl mx-auto px-8 text-center">
-      <h2 class="font-black text-white max-w-[28ch] mx-auto mb-10" style="font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.2;letter-spacing:-0.02em">
+      <h2 class="font-black text-white max-w-[28ch] mx-auto mb-6" style="font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.2;letter-spacing:-0.02em">
         Klar til at blive en del af holdet?
       </h2>
+      <p class="text-white/70 max-w-[50ch] mx-auto mb-9" style="font-size:1rem;line-height:1.6">
+        Vælg Basic, Plus eller Premium og kom i gang på få minutter — ingen
+        binding, opsig når som helst.
+      </p>
 
       <a
-        href="/api/app"
-        aria-label="Download MyAB-appen"
-        class="inline-flex p-4 border border-white/20 bg-white/5 hover:border-ab-gold transition-colors"
-      >
-        <img
-          src="/api/qr/app.svg"
-          alt="QR-kode til download af MyAB-appen"
-          width="150"
-          height="150"
-          class="w-[150px] h-[150px]"
-          loading="lazy"
-        />
+        href={signupHref}
+        class="inline-flex items-center px-8 py-4 font-bold rounded-full bg-ab-gold text-[#111] text-[1rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
+        Vælg dit medlemskab
       </a>
-      <p class="text-white/70 mt-6 mb-4" style="font-size:1rem;line-height:1.6">
-        Hent appen ved at åbne kameraet på din mobil. Ret det mod QR-koden, så
-        er du klar — eller hent den direkte via{' '}
+
+      <p class="text-white/40 text-[0.85rem] mt-9 max-w-[48ch] mx-auto" style="line-height:1.7">
+        MyAB-appen følger med dit medlemskab — billetter, medlemskort og wallet
+        samlet ét sted. Download den fra{' '}
         <a
           href="https://play.google.com/store/apps/details?id=dk.ab.club&hl=en_US&pli=1"
           target="_blank"
           rel="noreferrer noopener"
-          aria-label="Google Play"
-          class="inline-flex items-center gap-1 underline hover:text-ab-gold transition-colors text-white/90"
+          class="underline hover:text-ab-gold transition-colors text-white/60"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.344-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>
           Google Play
         </a>{' '}
         eller{' '}
@@ -434,16 +483,10 @@ const membershipStructuredData = user
           href="https://apps.apple.com/id/app/ab1889/id6760774439"
           target="_blank"
           rel="noreferrer noopener"
-          aria-label="Apple App Store"
-          class="inline-flex items-center gap-1 underline hover:text-ab-gold transition-colors text-white/90"
+          class="underline hover:text-ab-gold transition-colors text-white/60"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.63 0 2.89.06 4.383 2.19-.116.074-2.618 1.524-2.618 4.66 0 3.71 3.256 5.02 3.29 5.03z"/></svg>
           Apple App Store
-        </a>.
-      </p>
-
-      <p class="text-white/40 text-[0.9rem] mt-8 max-w-[48ch] mx-auto" style="line-height:1.7">
-        MyAB findes udelukkende i AB's officielle fan-app.
+        </a>, når du er blevet medlem.
       </p>
     </div>
   </section>
