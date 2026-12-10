@@ -315,6 +315,8 @@ const membershipStructuredData = user
                 </ul>
                 <a
                   href={tier.ctaUrl}
+                  target={tier.ctaTarget}
+                  rel={tier.ctaTarget === '_blank' ? 'noopener noreferrer' : undefined}
                   class:list={[
                     'mt-auto inline-flex items-center justify-center px-6 py-3.5 font-bold rounded-full text-[0.9rem] tracking-[-0.01em] transition-opacity hover:opacity-85',
                     tier.id === 'free' && 'bg-[#111] text-white',
