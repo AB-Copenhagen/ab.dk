@@ -397,3 +397,39 @@ migrate, so no seed script.
 > Restart Strapi after the first deploy so it picks up the new content type, and grant the
 > Public role `find`/`findOne` permissions for Popup in Strapi admin (Settings → Users &
 > Permissions → Roles → Public) — new content types aren't auto-granted public read access.
+
+## Managing MyAB membership plans (Strapi)
+
+The **Plan** content type (`api::plan.plan`) drives pricing, perks and the signup CTA
+on `/myab` and `/en/myab`'s three membership-tier cards and comparison table. Localized
+(da/en) like Hero Slide/Partner — `tier` is the one non-localized field (shared across
+locales) that tells the page which card/table column a row fills; everything else
+(`name`, `price`, `sub_text`, `perks`, `CTA`) needs separate DA/EN text.
+
+| Field      | Localized | Description                                                                                                                                                                   |
+| ---------- | :-------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tier`     |    no     | Which tier this row overrides: `free` / `plus` / `premium`                                                                                                                    |
+| `name`     |    yes    | Tier name shown on the card and table header, e.g. "Plus"                                                                                                                     |
+| `price`    |    yes    | Monthly price in whole kroner, e.g. `118` — rendered as "118 kr./md." (da) / "DKK 118/mo" (en). Leave unset on the `free` row; it always shows as "Gratis"/"Free" regardless. |
+| `sub_text` |    yes    | One-line pitch shown under the price on the card                                                                                                                              |
+| `perks`    |    yes    | Repeatable — the 3 bullet highlights shown on the card (not the full comparison table, which is static page copy)                                                             |
+| `CTA`      |    yes    | Button text + URL — set `URL` to the tier's EventBilletten (billet.ab.dk) signup/checkout page once one exists                                                                |
+
+**Precedence**: a published Strapi row for a given `tier` → the hardcoded fallback copy
+in `myab.astro`/`en/myab.astro` (same "CMS row, else static fallback" pattern as player
+overrides). A tier with no row yet, or Strapi being unreachable, keeps the fallback —
+the page never goes blank waiting on CMS content.
+
+**The CTA is the configurable EventBilletten signup link.** Every tier's button defaults
+to `/api/app` (app download) until `CTA.URL` is filled in — don't paste a guessed
+billet.ab.dk URL; leave it unset until AB's team has the real per-tier checkout link to
+hand. The `free` tier's CTA realistically stays pointed at the app download indefinitely,
+since there's nothing to check out for a free membership.
+
+**The grouped comparison table (Content Access / Match Access / Food and Beverage /
+Exclusive Rights) is static markup in the two page files, not CMS-driven** — it's a
+fixed 3-column feature matrix, which the generic per-tier `perks` shape doesn't model.
+Update it directly in `myab.astro`/`en/myab.astro` when the benefit matrix changes, and
+keep both locale files' rows in sync.
+
+> Restart Strapi after the first deploy so it picks up the new `tier` field.
