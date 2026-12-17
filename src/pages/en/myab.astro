@@ -196,7 +196,7 @@ const membershipStructuredData = user
   <!-- Tier cards -->
   <section id="tiers" class="bg-white pt-[clamp(48px,7vw,88px)] pb-[clamp(56px,8vw,96px)]">
     <div class="max-w-7xl mx-auto px-8 lg:px-20">
-      <div class="max-w-[60ch] mb-6">
+      <div class="mb-6">
         <h1 class="font-black text-[#111] mb-3" style="font-size:clamp(1.75rem,4vw,3rem);letter-spacing:-0.03em">
           Join the Club with MyAB
         </h1>
@@ -384,19 +384,16 @@ const membershipStructuredData = user
 
   <!-- FAQ -->
   <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
-    <div class="max-w-3xl mx-auto px-8">
+    <div class="max-w-5xl mx-auto px-8">
       <h2 class="font-black mb-8 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.25rem);letter-spacing:-0.03em">
         Frequently asked questions
       </h2>
-      <div class="divide-y divide-gray-200 bg-white rounded-lg border border-[#E5E7EB] px-6">
+      <div class="grid gap-4 md:grid-cols-2">
         {faqItems.map((item) => (
-          <details class="py-5 group">
-            <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm font-bold text-[#111]" style="letter-spacing:-0.01em">
-              {item.question}
-              <span class="shrink-0 text-lg transition-transform group-open:rotate-45 text-ab-green">+</span>
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-[#374151]">{item.answer}</p>
-          </details>
+          <div class="bg-white rounded-lg border border-[#E5E7EB] p-6">
+            <h3 class="text-sm font-bold text-[#111] mb-2" style="letter-spacing:-0.01em">{item.question}</h3>
+            <p class="text-sm leading-relaxed text-[#374151]">{item.answer}</p>
+          </div>
         ))}
       </div>
     </div>
