@@ -42,11 +42,11 @@ const signupHref = '/en/account?redirect=/en/myab';
 const defaultTiers: PlanPitch[] = [
   {
     id: 'free',
-    name: 'Basic',
+    name: 'Starter',
     price: 'Free',
     pitch: "Follow AB closely with news, match results and a free fan newsletter.",
     highlights: ['Profile and fan newsletter', 'News and match results', 'Access to the MyAB app'],
-    ctaLabel: 'Choose Basic',
+    ctaLabel: 'Choose Starter',
     ctaUrl: signupHref,
   },
   {
@@ -131,7 +131,7 @@ const FALLBACK_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How do I set up a membership?',
     answer:
-      "Create a profile here on ab.dk or in the MyAB app, and choose the tier that's right for you — Basic, Plus or Premium. The app comes as part of the membership either way.",
+      "Create a profile here on ab.dk or in the MyAB app, and choose the tier that's right for you — Starter, Plus or Premium. The app comes as part of the membership either way.",
   },
   {
     question: 'Can I change tiers later?',
@@ -187,7 +187,7 @@ const membershipStructuredData = user
 <Base
   locale="en"
   title="MyAB | AB 1889"
-  description="Become an AB Insider with MyAB — choose Basic, Plus or Premium and get match tickets, exclusive content and member perks in AB's fan app."
+  description="Become an AB Insider with MyAB — choose Starter, Plus or Premium and get match tickets, exclusive content and member perks in AB's fan app."
   structuredData={membershipStructuredData ? [membershipStructuredData, faqPageSchema(faqItems)] : undefined}>
 
   {user && <MyAbDashboard locale="en" />}

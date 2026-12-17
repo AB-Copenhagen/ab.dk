@@ -42,11 +42,11 @@ const signupHref = '/konto?redirect=/myab';
 const defaultTiers: PlanPitch[] = [
   {
     id: 'free',
-    name: 'Basic',
+    name: 'Starter',
     price: 'Gratis',
     pitch: 'Følg AB tæt med nyheder, kampresultater og et gratis fan-nyhedsbrev.',
     highlights: ['Profil og fan-nyhedsbrev', 'Nyheder og kampresultater', 'Adgang til MyAB-appen'],
-    ctaLabel: 'Vælg Basic',
+    ctaLabel: 'Vælg Starter',
     ctaUrl: signupHref,
   },
   {
@@ -131,7 +131,7 @@ const FALLBACK_FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Hvordan opretter jeg et medlemskab?',
     answer:
-      'Opret en profil her på ab.dk eller i MyAB-appen, og vælg det niveau, der passer til dig — Basic, Plus eller Premium. Appen følger med som en del af medlemskabet, uanset hvor du starter.',
+      'Opret en profil her på ab.dk eller i MyAB-appen, og vælg det niveau, der passer til dig — Starter, Plus eller Premium. Appen følger med som en del af medlemskabet, uanset hvor du starter.',
   },
   {
     question: 'Kan jeg skifte niveau senere?',
@@ -187,7 +187,7 @@ const membershipStructuredData = user
 <Base
   locale="da"
   title="MyAB | AB 1889"
-  description="Bliv AB Insider med MyAB — vælg Basic, Plus eller Premium og få kampbilletter, eksklusivt indhold og medlemsfordele i AB's fan-app."
+  description="Bliv AB Insider med MyAB — vælg Starter, Plus eller Premium og få kampbilletter, eksklusivt indhold og medlemsfordele i AB's fan-app."
   structuredData={membershipStructuredData ? [membershipStructuredData, faqPageSchema(faqItems)] : undefined}>
 
   {user && <MyAbDashboard locale="da" />}
