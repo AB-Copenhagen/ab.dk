@@ -30,12 +30,12 @@ const FAQ_ENTRIES = [
     da: {
       question: 'Hvordan opretter jeg et medlemskab?',
       answer:
-        'Opret en profil her på ab.dk eller i MyAB-appen, og vælg det niveau, der passer til dig — Basic, Plus eller Premium. Appen følger med som en del af medlemskabet, uanset hvor du starter.',
+        'Opret en profil her på ab.dk eller i MyAB-appen, og vælg det niveau, der passer til dig — Starter, Plus eller Premium. Appen følger med som en del af medlemskabet, uanset hvor du starter.',
     },
     en: {
       question: 'How do I set up a membership?',
       answer:
-        "Create a profile here on ab.dk or in the MyAB app, and choose the tier that's right for you — Basic, Plus or Premium. The app comes as part of the membership either way.",
+        "Create a profile here on ab.dk or in the MyAB app, and choose the tier that's right for you — Starter, Plus or Premium. The app comes as part of the membership either way.",
     },
   },
   {
