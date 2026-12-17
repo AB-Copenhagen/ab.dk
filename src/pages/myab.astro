@@ -2,9 +2,7 @@
 import AppScreenshotCarousel from '@/components/AppScreenshotCarousel.astro';
 import MyAbDashboard from '@/components/myab/MyAbDashboard.astro';
 import TierTableCell from '@/components/myab/TierTableCell.astro';
-import Img from '@/components/Img.astro';
 import Base from '@/layouts/Base.astro';
-import heroImage from '@/assets/images/pro-OPKh7A3o.webp';
 import { withPlanOverrides, type PlanPitch } from '@/lib/myab-plans';
 import { faqPageSchema, type FaqItem } from '@/lib/structured-data';
 import { fetchFaqEntries } from '@/lib/strapi/client';
@@ -30,9 +28,9 @@ interface TableGroup {
 // Good / Better / Best framing — Plus is the recommended middle tier, called
 // out below with its own "Mest populær" badge.
 const tierEyebrow: Record<PlanPitch['id'], string> = {
-  free: 'God',
-  plus: 'Bedre',
-  premium: 'Bedst',
+  free: 'Standard valg',
+  plus: 'Bedre valg',
+  premium: 'Bedste valg',
 };
 
 // `/konto` is the real web sign-up/login entry point (a Descope-hosted flow,
@@ -47,7 +45,7 @@ const defaultTiers: PlanPitch[] = [
     price: 'Gratis',
     pitch: 'Følg AB tæt med nyheder, kampresultater og et gratis fan-nyhedsbrev.',
     highlights: ['Profil og fan-nyhedsbrev', 'Nyheder og kampresultater', 'Adgang til MyAB-appen'],
-    ctaLabel: 'Tilmeld dig gratis',
+    ctaLabel: 'Vælg Basic',
     ctaUrl: signupHref,
   },
   {
@@ -55,8 +53,13 @@ const defaultTiers: PlanPitch[] = [
     name: 'Plus',
     price: '118 kr.',
     priceSuffix: '/md.',
-    pitch: 'Din faste kampbillet til hver hjemmekamp, plus eksklusive videoer, kampreplays og medlemsplads.',
-    highlights: ['Billet til hjemmekampe', 'Eksklusive videoer og kampreplays', 'Medlemsplads og forplejning'],
+    pitch: 'Billet til alle hjemmekampe samt eksklusive videoer, genudsendelser af kampe og medlemspladser.',
+    highlights: [
+      'Billet til hjemmekampe',
+      'Gense kampe og eksklusive videoer',
+      'Reserveret plads i vores VIP sektion',
+      'Spar op til 576 kr. (29%) ift. køb af enkeltbilletter',
+    ],
     ctaLabel: 'Vælg Plus',
     ctaUrl: signupHref,
   },
@@ -65,8 +68,14 @@ const defaultTiers: PlanPitch[] = [
     name: 'Premium',
     price: '188 kr.',
     priceSuffix: '/md.',
-    pitch: 'Den fulde oplevelse — billet til alle kampe, gratis mad, VIP-adgang og eksklusive medlemsfordele.',
-    highlights: ['Billet til hjemme- og pokalkampe', 'Gratis AB-tallerken til hver kamp', 'VIP fast-track og Memorial-medlemskort'],
+    pitch: 'Den fulde oplevelse – en billet til hver eneste kamp, gratis mad, VIP-adgang og eksklusive medlemsfordele.',
+    highlights: [
+      'Billet til hjemme- og pokalkampe',
+      'Gratis mad og drikke til hver kamp',
+      'VIP fast-track og reserveret plads i vores VIP sektion',
+      'Fordelsprogram og eksklusive tilbud fra AB og Partnere',
+      'Spar over 2.000 kr ift. køb af mad og enkeltbilletter',
+    ],
     ctaLabel: 'Vælg Premium',
     ctaUrl: signupHref,
   },
@@ -84,7 +93,7 @@ const tableGroups: TableGroup[] = [
       { label: 'Mobil-app', free: true, plus: true, premium: true },
       { label: 'Fan-nyhedsbrev', free: true, plus: true, premium: true },
       { label: 'Eksklusive videoer', free: false, plus: true, premium: true },
-      { label: 'Kampreplays', free: false, plus: true, premium: true },
+      { label: 'Gense kampe', free: false, plus: true, premium: true },
     ],
   },
   {
@@ -99,16 +108,16 @@ const tableGroups: TableGroup[] = [
   {
     title: 'Mad og drikke',
     rows: [
-      { label: 'Medlemsplads og forplejning', free: false, plus: true, premium: true },
-      { label: 'Gratis AB-tallerken og drik til hver kamp', free: false, plus: false, premium: true },
+      { label: 'Reserveret plads i vores VIP sektion', free: false, plus: true, premium: true },
+      { label: 'Gratis mad og drikkevare kuponner til hver kamp', free: false, plus: false, premium: true },
     ],
   },
   {
     title: 'Eksklusive fordele',
     rows: [
       { label: 'Gratis adgang til sociale arrangementer', free: false, plus: false, premium: true },
-      { label: 'Memorial-medlemskort', free: false, plus: false, premium: true },
-      { label: 'Eksklusive partnertilbud', free: false, plus: false, premium: true },
+      { label: 'Særligt medlemskort', free: false, plus: false, premium: true },
+      { label: 'Fordelsprogram og eksklusive tilbud fra AB og vores partnere', free: false, plus: false, premium: true },
     ],
   },
 ];
@@ -184,97 +193,25 @@ const membershipStructuredData = user
 
   {!user && (
   <Fragment>
-  <!-- Hero -->
-  <div class="relative overflow-hidden h-[clamp(420px,46vw,560px)] min-h-[440px]">
-    <Img
-      src={heroImage}
-      alt="AB-fans med grøn/hvide tørklæder på lægterne"
-      widths={[640, 1024, 1600, 2400]}
-      sizes="100vw"
-      class="absolute inset-0 w-full h-full object-cover object-center brightness-[0.45] saturate-[0.85]"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.25)_55%,rgba(0,0,0,0.35)_100%)]"></div>
-    <div class="relative h-full flex flex-col justify-end px-8 lg:px-16 pb-8 max-w-7xl mx-auto w-full">
-      <div class="inline-flex items-center mb-3 bg-ab-beige rounded-full py-[6px] px-[16px] w-fit">
-        <span class="font-black text-[0.7rem] text-[#111] tracking-[0.1em] uppercase">MyAB Medlemskab</span>
-      </div>
-      <h1 class="font-black text-white leading-[0.95] tracking-[-0.03em] max-w-[20ch]" style="font-size:clamp(2rem,5vw,3.75rem)">
-        Bliv en del af <span class="text-ab-gold">Team AB</span>
-      </h1>
-      <p class="text-white/90 mt-3 max-w-[55ch]" style="font-size:clamp(0.9rem,1.3vw,1rem);line-height:1.5">
-        MyAB er dit medlemskab hos AB — kampbilletter, eksklusivt indhold og medlemsfordele hele sæsonen.
-      </p>
-
-      <!-- Immediate top benefits -->
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4">
-        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
-          <svg width="16" height="16" viewBox="0 0 24 16" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
-            <rect x="1" y="1" width="22" height="14" rx="3" stroke="currentColor" stroke-width="1.5" />
-            <line x1="15" y1="1" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
-          </svg>
-          Kampbillet inkluderet
-        </div>
-        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
-            <polygon points="10,8 10,16 17,12" fill="currentColor" />
-          </svg>
-          Eksklusivt indhold
-        </div>
-        <div class="flex items-center gap-2 text-white/95 font-bold text-[0.8rem]">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0 text-ab-gold">
-            <path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.5" />
-            <rect x="4" y="10" width="16" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5" />
-            <path d="M5 16v3M19 16v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-          Premium-pladser
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 mt-5">
-        {tiers.map((tier) => (
-          <a
-            href={tier.ctaUrl}
-            target={tier.ctaTarget}
-            rel={tier.ctaTarget === '_blank' ? 'noopener noreferrer' : undefined}
-            class:list={[
-              'inline-flex items-center px-5 py-2.5 font-bold rounded-full text-[0.85rem] tracking-[-0.01em]',
-              tier.id === 'free' && 'border border-white/70 text-white transition-colors hover:bg-white/10',
-              tier.id === 'plus' && 'bg-ab-gold text-[#111] transition-opacity hover:opacity-85',
-              tier.id === 'premium' && 'bg-white text-[#111] transition-opacity hover:opacity-85',
-            ]}>
-            {tier.name}
-          </a>
-        ))}
-      </div>
-      <p class="text-white/60 text-[0.75rem] font-bold mt-2.5">
-        Ingen binding — opsig når som helst ·{' '}
-        <a href="#tiers" class="underline underline-offset-2 hover:text-white transition-colors">
-          sammenlign alle fordele
-        </a>
-      </p>
-    </div>
-  </div>
-
   <!-- Tier cards -->
-  <section id="tiers" class="bg-white pt-[clamp(24px,3vw,40px)] pb-[clamp(56px,8vw,96px)] scroll-mt-[calc(var(--nav-height,92px)+24px)]">
+  <section id="tiers" class="bg-white pt-[clamp(48px,7vw,88px)] pb-[clamp(56px,8vw,96px)]">
     <div class="max-w-7xl mx-auto px-8 lg:px-20">
       <div class="max-w-[60ch] mb-6">
-        <p class="font-black text-[0.75rem] uppercase tracking-[0.14em] text-ab-green mb-2">Medlemskaber</p>
-        <h2 class="font-black text-[#111] mb-3" style="font-size:clamp(1.75rem,4vw,3rem);letter-spacing:-0.03em">
-          Vælg dit niveau
-        </h2>
+        <h1 class="font-black text-[#111] mb-3" style="font-size:clamp(1.75rem,4vw,3rem);letter-spacing:-0.03em">
+          Bliv en del af klubben med MyAB
+        </h1>
         <p class="text-[#444] text-[1.0625rem] leading-[1.5]">
-          Tre måder at støtte AB på — fra gratis adgang til nyheder, til den
-          fulde oplevelse med kampbillet, mad og VIP-fordele.
+          Bliv medlem af MyAB og få eksklusivt indhold, kampbilletter, gratis
+          forplejning, VIP-pladser og eksklusive medlemsrabatter og tilbud.
+          Et MyAB-medlemskab giver ikke kun fantastiske fordele – hvert
+          medlemskab hjælper AB med at bygge en bedre klub for DIG. Støt
+          klubben ved at blive medlem i dag.
         </p>
       </div>
 
       <div class="grid lg:grid-cols-3 gap-6 items-stretch pt-10">
         {tiers.map((tier) => (
-          <div class:list={['relative flex flex-col', tier.id === 'plus' && 'lg:scale-105 lg:origin-top lg:z-10']}>
+          <div class="relative flex flex-col">
             {tier.id === 'plus' && (
               <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 bg-ab-gold text-[#111] text-[0.65rem] font-black uppercase tracking-[0.1em] px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
                 Mest populær
@@ -299,7 +236,7 @@ const membershipStructuredData = user
                     'font-black text-[0.7rem] uppercase tracking-[0.14em] mb-3',
                     tier.id === 'free' ? 'text-[#666]' : tier.id === 'plus' ? 'text-white/70' : 'text-ab-gold',
                   ]}>
-                  {tierEyebrow[tier.id]} valg
+                  {tierEyebrow[tier.id]}
                 </p>
                 <h3
                   class:list={[
@@ -341,13 +278,15 @@ const membershipStructuredData = user
                   href={tier.ctaUrl}
                   target={tier.ctaTarget}
                   rel={tier.ctaTarget === '_blank' ? 'noopener noreferrer' : undefined}
+                  aria-label={tier.ctaLabel}
                   class:list={[
-                    'mt-auto inline-flex items-center justify-center px-6 py-3.5 font-bold rounded-full text-[0.9rem] tracking-[-0.01em] transition-opacity hover:opacity-85',
+                    'mt-auto inline-flex items-center justify-center gap-1.5 px-6 py-3.5 font-bold rounded-full text-[0.9rem] tracking-[-0.01em] transition-opacity hover:opacity-85',
                     tier.id === 'free' && 'bg-[#111] text-white',
                     tier.id === 'plus' && 'bg-ab-green text-white',
                     tier.id === 'premium' && 'bg-ab-gold text-[#111]',
                   ]}>
                   {tier.ctaLabel}
+                  <span aria-hidden="true">↗</span>
                 </a>
                 <p class:list={['mt-3 text-center text-[0.75rem] font-bold', tier.id === 'premium' ? 'text-white/50' : 'text-[#999]']}>
                   Ingen binding — opsig når som helst
