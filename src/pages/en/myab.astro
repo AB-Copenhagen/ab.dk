@@ -1,5 +1,6 @@
 ---
 import AppScreenshotCarousel from '@/components/AppScreenshotCarousel.astro';
+import AppStoreBadges from '@/components/myab/AppStoreBadges.astro';
 import MyAbDashboard from '@/components/myab/MyAbDashboard.astro';
 import TierTableCell from '@/components/myab/TierTableCell.astro';
 import Base from '@/layouts/Base.astro';
@@ -410,47 +411,9 @@ const membershipStructuredData = user
         livestream and your membership card, all in one place.
       </p>
       <AppScreenshotCarousel shots={appShots} />
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="bg-[#0A0A0A] py-[clamp(48px,7vw,80px)]">
-    <div class="max-w-4xl mx-auto px-8 text-center">
-      <h2 class="font-black text-white max-w-[28ch] mx-auto mb-6" style="font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.2;letter-spacing:-0.02em">
-        Ready to join the team?
-      </h2>
-      <p class="text-white/70 max-w-[50ch] mx-auto mb-9" style="font-size:1rem;line-height:1.6">
-        Choose Basic, Plus or Premium and get started in minutes — no
-        commitment, cancel any time.
-      </p>
-
-      <a
-        href={signupHref}
-        class="inline-flex items-center px-8 py-4 font-bold rounded-full bg-ab-gold text-[#111] text-[1rem] tracking-[-0.01em] hover:opacity-90 transition-opacity">
-        Choose your membership
-      </a>
-
-      <p class="text-white/40 text-[0.85rem] mt-9 max-w-[48ch] mx-auto" style="line-height:1.7">
-        The MyAB app comes with your membership — tickets, membership card and
-        wallet all in one place. Download it from{' '}
-        <a
-          href="https://play.google.com/store/apps/details?id=dk.ab.club&hl=en_US&pli=1"
-          target="_blank"
-          rel="noreferrer noopener"
-          class="underline hover:text-ab-gold transition-colors text-white/60"
-        >
-          Google Play
-        </a>{' '}
-        or{' '}
-        <a
-          href="https://apps.apple.com/id/app/ab1889/id6760774439"
-          target="_blank"
-          rel="noreferrer noopener"
-          class="underline hover:text-ab-gold transition-colors text-white/60"
-        >
-          Apple App Store
-        </a>, once you're a member.
-      </p>
+      <div class="mt-10">
+        <AppStoreBadges locale="en" />
+      </div>
     </div>
   </section>
   </Fragment>
