@@ -166,29 +166,16 @@ const appShots = [
   { src: '/images/myab-app-shot-6-matchday.jpg', alt: 'Detaljeret kampinfo og stilling på kampdag' },
 ];
 
-const membershipStructuredData = user
-  ? null
-  : {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: 'MyAB Medlemskab',
-      brand: { '@type': 'Organization', name: 'Akademisk Boldklub' },
-      description: "MyAB medlemskab giver adgang til kampbilletter, eksklusivt indhold og medlemsfordele i AB's officielle fan-app.",
-      offers: tiers.map((tier) => ({
-        '@type': 'Offer',
-        name: tier.name,
-        price: tier.id === 'free' ? '0' : tier.price.replace(/\D/g, ''),
-        priceCurrency: 'DKK',
-        url: 'https://ab.dk/myab',
-      })),
-    };
+// FAQPage schema only matches visible content when the FAQ section itself renders
+// (logged-out marketing view) — omit it for the logged-in dashboard view below.
+const structuredData = user ? undefined : [faqPageSchema(faqItems)];
 ---
 
 <Base
   locale="da"
   title="MyAB | AB 1889"
   description="Bliv AB Insider med MyAB — vælg Starter, Plus eller Premium og få kampbilletter, eksklusivt indhold og medlemsfordele i AB's fan-app."
-  structuredData={membershipStructuredData ? [membershipStructuredData, faqPageSchema(faqItems)] : undefined}>
+  structuredData={structuredData}>
 
   {user && <MyAbDashboard locale="da" />}
 
