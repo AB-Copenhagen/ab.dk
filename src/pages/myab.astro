@@ -44,7 +44,7 @@ const defaultTiers: PlanPitch[] = [
     id: 'free',
     name: 'Starter',
     price: 'Gratis',
-    pitch: 'Følg AB tæt med nyheder, kampresultater og et gratis fan-nyhedsbrev.',
+    pitch: 'Følg AB tæt med nyheder, kampresultater og et gratis nyhedsbrev til fans.',
     highlights: ['Profil og fan-nyhedsbrev', 'Nyheder og kampresultater', 'Adgang til MyAB-appen'],
     ctaLabel: 'Vælg Starter',
     ctaUrl: signupHref,
@@ -58,7 +58,7 @@ const defaultTiers: PlanPitch[] = [
     highlights: [
       'Billet til hjemmekampe',
       'Gense kampe og eksklusive videoer',
-      'Reserveret plads i vores VIP sektion',
+      'Reserveret plads i vores Club Seats sektion',
       'Spar op til 576 kr. (29%) ift. køb af enkeltbilletter',
     ],
     ctaLabel: 'Vælg Plus',
@@ -69,11 +69,11 @@ const defaultTiers: PlanPitch[] = [
     name: 'Premium',
     price: '188 kr.',
     priceSuffix: '/md.',
-    pitch: 'Den fulde oplevelse – en billet til hver eneste kamp, gratis mad, VIP-adgang og eksklusive medlemsfordele.',
+    pitch: 'Den fulde oplevelse – en billet til hver eneste kamp, gratis mad, Premium-adgang og eksklusive medlemsfordele.',
     highlights: [
       'Billet til hjemme- og pokalkampe',
-      'Mad og drikke til hver kamp',
-      'Hurtig adgang og siddepladser i vores VIP-afdeling',
+      'Inkluderet mad og drikke til hver kamp',
+      'Premium fast-track og reserveret plads i vores Club Seats sektion',
       'Fordelsprogram og eksklusive tilbud fra AB og Partnere',
       'Spar over 2.000 kr ift. køb af mad og enkeltbilletter',
     ],
@@ -101,7 +101,7 @@ const tableGroups: TableGroup[] = [
     title: 'Kampadgang',
     rows: [
       { label: 'Billet til hjemmekampe', free: false, plus: true, premium: true },
-      { label: 'VIP fast-track-indgang', free: false, plus: false, premium: true },
+      { label: 'Premium fast-track-indgang', free: false, plus: false, premium: true },
       { label: 'Overfør billet til en ven', free: false, plus: false, premium: true },
       { label: 'Billet til pokalkampe', free: false, plus: false, premium: true },
     ],
@@ -109,7 +109,7 @@ const tableGroups: TableGroup[] = [
   {
     title: 'Mad og drikke',
     rows: [
-      { label: 'Reserveret plads i vores VIP sektion', free: false, plus: true, premium: true },
+      { label: 'Reserveret plads i vores Club Seats sektion', free: false, plus: true, premium: true },
       { label: 'Gratis mad og drikkevare kuponner til hver kamp', free: false, plus: false, premium: true },
     ],
   },
@@ -190,7 +190,7 @@ const structuredData = user ? undefined : [faqPageSchema(faqItems)];
         </h1>
         <p class="text-[#444] text-[1.0625rem] leading-[1.5]">
           Bliv medlem af MyAB og få eksklusivt indhold, kampbilletter, gratis
-          forplejning, VIP-pladser og eksklusive medlemsrabatter og tilbud.
+          forplejning, Club Seats og eksklusive medlemsrabatter og tilbud.
           Et MyAB-medlemskab giver ikke kun fantastiske fordele – hvert
           medlemskab hjælper AB med at bygge en bedre klub for DIG. Støt
           klubben ved at blive medlem i dag.
