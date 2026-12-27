@@ -41,7 +41,8 @@
   "overrides": {
     "qs": "^6.17.1",
     "path-to-regexp": "6.3.0",
-    "postcss-selector-parser": "^7.1.6"
+    "postcss-selector-parser": "^7.1.6",
+    "tar": "^8.2.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
