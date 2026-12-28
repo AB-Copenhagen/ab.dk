@@ -58,7 +58,7 @@ const defaultTiers: PlanPitch[] = [
     highlights: [
       'Ticket to home matches',
       'Rewatch matches and exclusive videos',
-      'Reserved seat in our VIP section',
+      'Reserved seat in our Club Seats section',
       'Save up to DKK 576 (29%) vs. buying individual tickets',
     ],
     ctaLabel: 'Choose Plus',
@@ -69,11 +69,11 @@ const defaultTiers: PlanPitch[] = [
     name: 'Premium',
     price: 'DKK 188',
     priceSuffix: '/mo',
-    pitch: "The full experience – a ticket to every single match, free food, VIP access and exclusive member perks.",
+    pitch: "The full experience – a ticket to every single match, free food, Premium access and exclusive member perks.",
     highlights: [
       'Ticket to home and cup matches',
-      'Free food and drinks at every match',
-      'VIP fast track and reserved seat in our VIP section',
+      'Included food and drinks at every match',
+      'Premium fast track and reserved seat in our Club Seats section',
       'Rewards program and exclusive offers from AB and partners',
       'Save over DKK 2,000 vs. buying food and individual tickets',
     ],
@@ -101,7 +101,7 @@ const tableGroups: TableGroup[] = [
     title: 'Match Access',
     rows: [
       { label: 'Ticket to Home Matches', free: false, plus: true, premium: true },
-      { label: 'VIP Fast Track Entrance', free: false, plus: false, premium: true },
+      { label: 'Premium Fast Track Entrance', free: false, plus: false, premium: true },
       { label: 'Ticket Transfer to a Friend', free: false, plus: false, premium: true },
       { label: 'Ticket to Cup Matches', free: false, plus: false, premium: true },
     ],
@@ -109,7 +109,7 @@ const tableGroups: TableGroup[] = [
   {
     title: 'Food and Beverage',
     rows: [
-      { label: 'Reserved Seat in Our VIP Section', free: false, plus: true, premium: true },
+      { label: 'Reserved Seat in Our Club Seats Section', free: false, plus: true, premium: true },
       { label: 'Free Food and Drink Vouchers at Every Match', free: false, plus: false, premium: true },
     ],
   },
@@ -190,7 +190,7 @@ const structuredData = user ? undefined : [faqPageSchema(faqItems)];
         </h1>
         <p class="text-[#444] text-[1.0625rem] leading-[1.5]">
           Join the MyAB membership program for exclusive content, match
-          tickets, free concessions, VIP seating and members-only discounts
+          tickets, free concessions, Club Seats and members-only discounts
           and offers. Joining MyAB not only offers incredible benefits - each
           membership helps AB build a better club for YOU. Support the club
           by joining today.
