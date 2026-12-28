@@ -21,7 +21,7 @@
     "typescript": "^7"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1189.0",
+    "@aws-sdk/client-s3": "3.1194.0",
     "@sensinum/strapi-plugin-mcp": "^1.1.4",
     "@strapi/plugin-cloud": "5.67.0",
     "@strapi/plugin-seo": "^2.0.9",
