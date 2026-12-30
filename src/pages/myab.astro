@@ -69,7 +69,7 @@ const defaultTiers: PlanPitch[] = [
     name: 'Premium',
     price: '188 kr.',
     priceSuffix: '/md.',
-    pitch: 'Den fulde oplevelse – en billet til hver eneste kamp, gratis mad, Premium-adgang og eksklusive medlemsfordele.',
+    pitch: 'Den fulde oplevelse – en billet til hver eneste kamp, mad inkluderet, Premium-adgang og eksklusive medlemsfordele.',
     highlights: [
       'Billet til hjemme- og pokalkampe',
       'Inkluderet mad og drikke til hver kamp',
@@ -110,13 +110,13 @@ const tableGroups: TableGroup[] = [
     title: 'Mad og drikke',
     rows: [
       { label: 'Reserveret plads i vores Club Seats sektion', free: false, plus: true, premium: true },
-      { label: 'Gratis mad og drikkevare kuponner til hver kamp', free: false, plus: false, premium: true },
+      { label: 'Kuponer til mad og drikke inkluderet til hver kamp', free: false, plus: false, premium: true },
     ],
   },
   {
     title: 'Eksklusive fordele',
     rows: [
-      { label: 'Gratis adgang til sociale arrangementer', free: false, plus: false, premium: true },
+      { label: 'Adgang til sociale arrangementer inkluderet', free: false, plus: false, premium: true },
       { label: 'Særligt medlemskort', free: false, plus: false, premium: true },
       { label: 'Fordelsprogram og eksklusive tilbud fra AB og vores partnere', free: false, plus: false, premium: true },
     ],
@@ -189,11 +189,11 @@ const structuredData = user ? undefined : [faqPageSchema(faqItems)];
           Bliv en del af klubben med MyAB
         </h1>
         <p class="text-[#444] text-[1.0625rem] leading-[1.5]">
-          Bliv medlem af MyAB og få eksklusivt indhold, kampbilletter, gratis
-          forplejning, Club Seats og eksklusive medlemsrabatter og tilbud.
-          Et MyAB-medlemskab giver ikke kun fantastiske fordele – hvert
-          medlemskab hjælper AB med at bygge en bedre klub for DIG. Støt
-          klubben ved at blive medlem i dag.
+          Bliv medlem af MyAB og få eksklusivt indhold, kampbilletter,
+          forplejning, Club seats-pladser og eksklusive medlemsrabatter og
+          tilbud. Et MyAB-medlemskab giver ikke kun fantastiske fordele –
+          hvert medlemskab hjælper AB med at bygge en bedre klub for DIG.
+          Støt klubben ved at blive medlem i dag.
         </p>
       </div>
 
