@@ -188,12 +188,26 @@ async function resolveCustomerId(
   return listItems(result)[0]?._id ?? null;
 }
 
+// An event's name/date is effectively static once scheduled (unlike a fan's
+// own ticket ownership, which needs the short TTL below) and is the same
+// for every fan who holds a ticket to it — caching per event ID rather than
+// folding this into the per-fan member-data cache means the first page load
+// for a given match populates it for every other fan, turning what would
+// otherwise be a repeat per-event API call into a cache hit.
+const EVENT_CACHE_TTL = 60 * 60;
+
 async function fetchEventNamesByIds(
   eventIds: string[]
 ): Promise<Map<string, VivenuEvent>> {
   const uniqueIds = [...new Set(eventIds)];
   const events = await Promise.all(
-    uniqueIds.map((id) => vivenuGet<VivenuEvent>(`/events/${id}`))
+    uniqueIds.map((id) =>
+      cache.getWithFallback<VivenuEvent>(
+        `eventbilletten-admin-event-${id}`,
+        () => vivenuGet<VivenuEvent>(`/events/${id}`),
+        { ttl: EVENT_CACHE_TTL, tags: ['eventbilletten-admin-event'] }
+      )
+    )
   );
   const byId = new Map<string, VivenuEvent>();
   events.forEach((event, i) => {
@@ -209,6 +223,12 @@ function nextBillingDate(sub: VivenuSubscription): string | null {
   return upcoming?.due ?? null;
 }
 
+// A subscription plan's name changes even less often than an event's
+// date/name, and is shared across every subscriber on that plan — same
+// shared-by-ID caching rationale as EVENT_CACHE_TTL above, with a longer TTL
+// since plans are more static still.
+const PLAN_CACHE_TTL = 60 * 60 * 4;
+
 async function fetchPlanNamesByIds(
   planIds: string[]
 ): Promise<Map<string, string>> {
@@ -220,7 +240,11 @@ async function fetchPlanNamesByIds(
   const uniqueIds = [...new Set(planIds)];
   const plans = await Promise.all(
     uniqueIds.map((id) =>
-      vivenuGet<VivenuSubscriptionPlan>(`/subscriptions/plans/${id}`)
+      cache.getWithFallback<VivenuSubscriptionPlan>(
+        `eventbilletten-admin-plan-${id}`,
+        () => vivenuGet<VivenuSubscriptionPlan>(`/subscriptions/plans/${id}`),
+        { ttl: PLAN_CACHE_TTL, tags: ['eventbilletten-admin-plan'] }
+      )
     )
   );
   const byId = new Map<string, string>();
