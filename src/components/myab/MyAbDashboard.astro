@@ -1,5 +1,5 @@
 ---
-import { loadUserProfile } from '@/lib/descope-server';
+import { loadUserProfile, type DescopeUserProfile } from '@/lib/descope-server';
 import { fetchOrdersByEmail, shopifyOrdersConfigured as ordersConfigured } from '@/lib/shopify-admin';
 import { fetchMemberDataByEmail, groupTicketsByEvent } from '@/lib/eventbilletten-admin';
 import { normalizeTier } from '@/lib/membership';
@@ -13,15 +13,21 @@ const { locale } = Astro.props;
 const user = Astro.locals.user;
 const tier = normalizeTier(user?.currentTier);
 
-const orders = user?.email ? await fetchOrdersByEmail(user.email).catch(() => []) : [];
-const { tickets, subscriptions } = user?.email
-  ? await fetchMemberDataByEmail(user.email, user.eventbillettenUuid).catch(() => ({ tickets: [], subscriptions: [] }))
-  : { tickets: [], subscriptions: [] };
-
-// A single Management API lookup for the profile fields the session JWT doesn't
-// carry (first/full name, account creation time) — scoped to this one
-// dashboard view, not every page.
-const profile = user?.userId ? await loadUserProfile(user.userId) : {};
+// Three independent external lookups (Shopify, EventBilletten/vivenu, Descope
+// Management API) — run concurrently rather than one after another, since
+// each can easily take several hundred ms and none depends on another's
+// result. Sequential awaits here were adding up to the sum of all three
+// round trips on every dashboard load instead of just the slowest one.
+const [orders, { tickets, subscriptions }, profile] = await Promise.all([
+  user?.email ? fetchOrdersByEmail(user.email).catch(() => []) : [],
+  user?.email
+    ? fetchMemberDataByEmail(user.email, user.eventbillettenUuid).catch(() => ({ tickets: [], subscriptions: [] }))
+    : { tickets: [], subscriptions: [] },
+  // A single Management API lookup for the profile fields the session JWT doesn't
+  // carry (first/full name, account creation time) — scoped to this one
+  // dashboard view, not every page.
+  user?.userId ? loadUserProfile(user.userId) : ({} as DescopeUserProfile),
+]);
 const fullName = profile.name ?? user?.name;
 const firstName = profile.givenName ?? fullName?.trim().split(/\s+/)[0];
 const memberSinceYear = profile.createdAt?.getFullYear();
