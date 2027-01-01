@@ -3,9 +3,12 @@ import type { APIRoute } from 'astro';
 import {
   REFRESH_COOKIE_MAX_AGE,
   SESSION_COOKIE_MAX_AGE,
+  UI_TIER_COOKIE,
   descope,
   sessionCookieOptions,
+  uiTierCookieOptions,
 } from '@/lib/descope-server';
+import { normalizeTier } from '@/lib/membership';
 
 export const prerender = false;
 
@@ -36,8 +39,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     );
   }
 
+  let tier: string | undefined;
   try {
-    await descope.validateSession(sessionToken);
+    const { token } = await descope.validateSession(sessionToken);
+    tier =
+      typeof token.currentTier === 'string' ? token.currentTier : undefined;
   } catch {
     return new Response(
       JSON.stringify({ success: false, error: 'Invalid session' }),
@@ -49,6 +55,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   }
 
   cookies.set('DS', sessionToken, sessionCookieOptions(SESSION_COOKIE_MAX_AGE));
+  cookies.set(
+    UI_TIER_COOKIE,
+    normalizeTier(tier),
+    uiTierCookieOptions(SESSION_COOKIE_MAX_AGE)
+  );
   // Without the refresh token, there's nothing to renew the session with once
   // the short-lived session JWT above expires — the visitor gets bounced back
   // to login on their next visit even though they never explicitly signed out.
@@ -69,6 +80,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 export const DELETE: APIRoute = async ({ cookies }) => {
   cookies.delete('DS', { path: '/' });
   cookies.delete('DSR', { path: '/' });
+  cookies.delete(UI_TIER_COOKIE, { path: '/' });
   return new Response(JSON.stringify({ success: true }), {
     status: 200,
     headers: jsonHeaders,

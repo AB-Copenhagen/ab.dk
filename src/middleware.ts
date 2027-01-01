@@ -5,13 +5,16 @@ import { isSearchIndexingBlocked } from '@/lib/config/seo';
 import {
   REFRESH_COOKIE_MAX_AGE,
   SESSION_COOKIE_MAX_AGE,
+  UI_TIER_COOKIE,
   descope,
   sessionCookieOptions,
+  uiTierCookieOptions,
 } from '@/lib/descope-server';
 import {
   htmlPageToMarkdown,
   prefersMarkdown,
 } from '@/lib/markdown-negotiation';
+import { normalizeTier } from '@/lib/membership';
 import { PREVIEW_COOKIE, runWithPreview } from '@/lib/preview-context';
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -62,6 +65,7 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
   const redirectToLogin = () => {
     context.cookies.delete('DS', { path: '/' });
     context.cookies.delete('DSR', { path: '/' });
+    context.cookies.delete(UI_TIER_COOKIE, { path: '/' });
     return context.redirect(
       `${loginUrl}?redirect=${encodeURIComponent(context.url.pathname)}`
     );
@@ -74,16 +78,22 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
 
   if (!sessionToken || !descope) {
     // No session at all is the normal anonymous-visitor case everywhere except
-    // GATED_PATHS, which require one to render at all.
+    // GATED_PATHS, which require one to render at all. A stray UI_TIER_COOKIE
+    // here (e.g. DS was cleared some other way) would otherwise keep showing
+    // a logged-in nav with no real session behind it.
     if (isGated) return redirectToLogin();
+    if (context.cookies.has(UI_TIER_COOKIE)) {
+      context.cookies.delete(UI_TIER_COOKIE, { path: '/' });
+    }
   } else {
     try {
       // The session JWT is short-lived by design — validateAndRefreshSession
       // transparently mints a new one from the refresh token once it expires,
       // instead of forcing a fresh login on every visit past that window. Run
-      // on every page (not just GATED_PATHS) so the nav's account dropdown,
-      // tier badge, and <MemberGate> content checks work site-wide, not just
-      // on the pages that require a session to render at all.
+      // on every page (not just GATED_PATHS) so <MemberGate> content checks
+      // work site-wide, not just on the pages that require a session to
+      // render at all. The nav's account dropdown/tier badge used to read
+      // this too, but no longer do — see UI_TIER_COOKIE's doc comment.
       const authInfo = await descope.validateAndRefreshSession(
         sessionToken,
         refreshToken
@@ -121,6 +131,17 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
           sessionCookieOptions(REFRESH_COOKIE_MAX_AGE)
         );
       }
+      // Only on an actual JWT rotation (already-guarded, infrequent) or a
+      // gated page (never CDN-cached anyway) — not on every authenticated
+      // request, which would add a Set-Cookie to cacheable pages and defeat
+      // their CDN caching.
+      if (authInfo.jwt !== sessionToken || isGated) {
+        context.cookies.set(
+          UI_TIER_COOKIE,
+          normalizeTier(context.locals.user.currentTier),
+          uiTierCookieOptions(SESSION_COOKIE_MAX_AGE)
+        );
+      }
     } catch {
       // Invalid or expired session with no usable refresh token. On a gated
       // path this must force re-authentication; elsewhere, fall through as
@@ -128,6 +149,7 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
       if (isGated) return redirectToLogin();
       context.cookies.delete('DS', { path: '/' });
       context.cookies.delete('DSR', { path: '/' });
+      context.cookies.delete(UI_TIER_COOKIE, { path: '/' });
     }
   }
 
