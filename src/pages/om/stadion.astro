@@ -3,7 +3,9 @@ import Base from '@/layouts/Base.astro';
 import heroImage from '@/assets/images/gladsaxe-stadion-aerial.webp';
 import stadiumImage from '@/assets/images/pro-OPKh7A3o.webp';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 
 const facilities = [
   { label: 'Samlet kapacitet', value: '13.507' },

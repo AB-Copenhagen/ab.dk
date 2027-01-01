@@ -1,6 +1,8 @@
 ---
 import Base from '@/layouts/Base.astro';
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 ---
 
 <Base locale="da" title="Brand Guidelines | AB 1889" description="Logo, farver og retningslinjer for brug af Akademisk Boldklubs (AB 1889) brand.">

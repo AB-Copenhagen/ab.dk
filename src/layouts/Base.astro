@@ -123,6 +123,18 @@ const popups = await fetchActivePopups(locale);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The "Heavy" (700-900) ABC Camera Plain weight is what font-black — the
+         site's near-universal heading/button weight — resolves to, so it's
+         very likely what the LCP text element on any given page uses.
+         Preloaded sitewide rather than guessing a specific hero image per
+         page (see the PERF-5 audit issue). -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/api/media/fonts/ABCCameraPlain-Heavy.woff2"
+      crossorigin
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     {
@@ -222,11 +234,6 @@ const popups = await fetchActivePopups(locale);
     </script>
     <script>
       import { onConsentChange } from '@/lib/consent-gate-client';
-      import {
-        initPostHog,
-        enablePostHogCapturing,
-        disablePostHogCapturing,
-      } from '@/lib/posthog-client';
 
       onConsentChange('functional', () => {
         if (document.getElementById('vivenu-embed-script')) return;
@@ -260,11 +267,24 @@ const popups = await fetchActivePopups(locale);
 
       onConsentChange(
         'statistics',
-        () => {
+        // Dynamically imported — posthog-js (PostHog's bundle alone is ~358 KB
+        // uncompressed) is otherwise pulled into this script's chunk and
+        // downloaded on every page view whether or not the visitor ever
+        // consents (see the PERF-4 audit issue). This keeps it out of that
+        // chunk entirely: it's only fetched once consent is actually granted.
+        async () => {
+          const { initPostHog, enablePostHogCapturing } = await import(
+            '@/lib/posthog-client'
+          );
           initPostHog();
           enablePostHogCapturing();
         },
-        () => disablePostHogCapturing()
+        async () => {
+          const { disablePostHogCapturing } = await import(
+            '@/lib/posthog-client'
+          );
+          disablePostHogCapturing();
+        }
       );
 
       onConsentChange(
