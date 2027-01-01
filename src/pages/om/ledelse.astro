@@ -5,7 +5,9 @@ import BioLightbox from '@/components/leadership/BioLightbox.astro';
 import { fetchLeadership, fetchInvestors, strapiMediaUrl } from '@/lib/strapi/client';
 import { slugify, withImageWidth } from '@/lib/utils';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 
 interface Person {
   name: string;

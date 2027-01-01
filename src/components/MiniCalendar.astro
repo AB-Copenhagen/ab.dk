@@ -14,7 +14,7 @@ const dayLabels = translate(locale, 'calendarDayLabels').split(',');
 
 // The island only reads these 4 fields — trim the full SI event (13 fields,
 // including a `detailedScore: unknown` blob) before it's serialized into the
-// page's hydration payload for this client:load island.
+// page's hydration payload for this client:visible island.
 const eventsSlim: EventSlim[] = events.map(({ startDate, homeName, awayName, homeId }) => ({
   startDate,
   homeName,
@@ -24,7 +24,7 @@ const eventsSlim: EventSlim[] = events.map(({ startDate, homeName, awayName, hom
 ---
 
 <MiniCalendarIsland
-  client:load
+  client:visible
   events={eventsSlim}
   locale={locale}
   kampeHref={localePath(locale, '/kampe')}

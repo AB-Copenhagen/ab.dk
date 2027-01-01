@@ -1,5 +1,7 @@
 ---
 // /blog → /nyheder (Danish canonical route for articles)
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 return Astro.redirect('/nyheder', 301);
 ---

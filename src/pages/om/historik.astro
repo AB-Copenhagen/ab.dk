@@ -5,7 +5,9 @@ import TimelineSidebar from '@/components/history/TimelineSidebar.astro';
 import PlaceholderImage from '@/components/history/PlaceholderImage.astro';
 import Img from '@/components/Img.astro';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 
 const olympiskeLondon1948 = [
   'Knud Lundberg',
@@ -137,6 +139,8 @@ const trenerregnskab = [
           <Img
             src="/images/about-board-of-directors.png"
             alt="AB hold 1887"
+            width={1026}
+            height={687}
             class="w-full h-auto block"
           />
         </div>
@@ -209,6 +213,8 @@ const trenerregnskab = [
           <Img
             src="/images/about-board-of-directors.png"
             alt="AB bestyrelse 1889"
+            width={1026}
+            height={687}
             class="w-full h-auto block"
           />
         </div>
@@ -966,6 +972,8 @@ const trenerregnskab = [
           <Img
             src="/images/about-crest-original.png"
             alt="AB 1889 crest"
+            width={924}
+            height={924}
             class="w-[min(280px,70%)]"
           />
           <p

@@ -5,7 +5,9 @@ import TimelineSidebar from '@/components/history/TimelineSidebar.astro';
 import PlaceholderImage from '@/components/history/PlaceholderImage.astro';
 import Img from '@/components/Img.astro';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 
 const london1948Squad = [
   'Knud Lundberg',
@@ -117,7 +119,7 @@ const coachRecords = [
     <div class="max-w-7xl mx-auto px-8 lg:px-20">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center">
         <div class="overflow-hidden order-2 lg:order-1 rounded-md">
-          <Img src="/images/about-board-of-directors.png" alt="AB team 1887" class="w-full h-auto block" />
+          <Img src="/images/about-board-of-directors.png" alt="AB team 1887" width={1026} height={687} class="w-full h-auto block" />
         </div>
         <div class="order-1 lg:order-2">
           <div class="inline-flex items-center mb-7 bg-ab-neon rounded-full py-[9px] px-[22px]">
@@ -160,7 +162,7 @@ const coachRecords = [
     <div class="max-w-7xl mx-auto px-8 lg:px-20">
       <div class="grid lg:grid-cols-2 gap-16 lg:gap-28 items-center">
         <div class="overflow-hidden rounded-md">
-          <Img src="/images/about-board-of-directors.png" alt="AB board of directors 1889" class="w-full h-auto block" />
+          <Img src="/images/about-board-of-directors.png" alt="AB board of directors 1889" width={1026} height={687} class="w-full h-auto block" />
         </div>
         <div>
           <div class="inline-flex items-center mb-7 bg-ab-green rounded-full py-[9px] px-[22px]">
@@ -588,7 +590,7 @@ const coachRecords = [
           </p>
         </div>
         <div class="flex flex-col items-center text-center gap-6">
-          <Img src="/images/about-crest-original.png" alt="AB 1889 crest" class="w-[min(280px,70%)]" />
+          <Img src="/images/about-crest-original.png" alt="AB 1889 crest" width={924} height={924} class="w-[min(280px,70%)]" />
           <p class="font-black text-[clamp(1.4rem,2.6vw,1.9rem)] tracking-[-0.03em] leading-[1.2] text-white">
             For the first time in 10 years, AB has returned to the 2nd tier (Betinia Liga, 1. Division) — a feat achieved in only 3 full seasons under Five Castles' ownership.
           </p>
