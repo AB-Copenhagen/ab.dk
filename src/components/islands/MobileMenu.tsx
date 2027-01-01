@@ -10,9 +10,12 @@ interface Props {
   enPrefix: string;
   currentPath?: string;
   switchedLocalePath?: string;
-  loginHref?: string;
-  loginLabel?: string;
-  isLoggedIn?: boolean;
+  /** Shown/used until (if ever) the client-side cookie check below says otherwise. */
+  signedOutHref: string;
+  signedOutLabel: string;
+  /** Shown/used once UI_TIER_COOKIE says the visitor has a session. */
+  signedInHref: string;
+  signedInLabel: string;
   logoutLabel?: string;
   logoutRedirectHref?: string;
   toggleId?: string;
@@ -24,9 +27,10 @@ export default function MobileMenu({
   enPrefix,
   currentPath = '',
   switchedLocalePath,
-  loginHref,
-  loginLabel,
-  isLoggedIn = false,
+  signedOutHref,
+  signedOutLabel,
+  signedInHref,
+  signedInLabel,
   logoutLabel,
   logoutRedirectHref,
   toggleId = 'mobile-menu-open-btn',
@@ -38,6 +42,17 @@ export default function MobileMenu({
     );
     return activeParent?.href ?? null;
   });
+
+  // Always starts signed-out (matching server-rendered markup exactly, for a
+  // clean hydration) and flips after mount if UI_TIER_COOKIE says there's a
+  // session — see the note in Navbar.astro on why login state isn't decided
+  // server-side here.
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    if (/(?:^|; )ab_ui_tier=/.test(document.cookie)) setIsLoggedIn(true);
+  }, []);
+  const loginHref = isLoggedIn ? signedInHref : signedOutHref;
+  const loginLabel = isLoggedIn ? signedInLabel : signedOutLabel;
 
   useEffect(() => {
     const toggle = document.getElementById(toggleId);

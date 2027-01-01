@@ -3,7 +3,6 @@ import MobileMenu from './islands/MobileMenu';
 import SearchModal from './islands/SearchModal';
 import { getNavConfig, isNavItemActive, isNavLeafActive } from '@/lib/nav-config';
 import { translate, switchLocalePath, type Locale } from '@/lib/i18n';
-import { normalizeTier } from '@/lib/membership';
 
 interface Props {
   locale?: Locale;
@@ -21,17 +20,17 @@ const currentPath = Astro.url.pathname;
 const daPath = locale === 'en' && alternateLocalePath ? alternateLocalePath : switchLocalePath(currentPath, 'da');
 const enPath = locale === 'da' && alternateLocalePath ? alternateLocalePath : switchLocalePath(currentPath, 'en');
 
-// Astro.locals.user is populated by middleware.ts for every request with a valid
-// session (not just GATED_PATHS) — real session state, not just cookie presence.
-const user = Astro.locals.user;
-const isLoggedIn = Boolean(user);
-const tier = normalizeTier(user?.currentTier);
-const tierBadge = tier === 'premium' ? 'Premium' : tier === 'plus' ? 'Plus' : null;
+// Login state/tier is NOT read from Astro.locals.user here — this component
+// renders on every page, including ones cached at the CDN via
+// setCdnCacheHeaders(), and that cache doesn't vary by cookie. Baking one
+// visitor's login state/tier into the HTML would serve it to every other
+// visitor hitting the same cached URL for the rest of the cache window. The
+// markup below always server-renders the signed-out state (safe to share)
+// and a small inline script swaps in the signed-in one client-side, reading
+// it from UI_TIER_COOKIE (see src/lib/descope-server.ts) instead.
 const accountHref = enPrefix + (locale === 'en' ? '/account/profile' : '/konto/profil');
 const loginHref = enPrefix + (locale === 'en' ? '/account' : '/konto');
 const myabHref = enPrefix + '/myab';
-const authHref = isLoggedIn ? myabHref : loginHref;
-const authLabel = isLoggedIn ? nav.myAccount : nav.login;
 
 const accountMenuItems =
   locale === 'en'
@@ -92,18 +91,16 @@ const accountMenuItems =
         </a>
       </div>
       <div class="w-px h-4 bg-white/20 shrink-0"></div>
-      <!-- Login / My account -->
-      {isLoggedIn ? (
-        <div class="relative group">
+      <!-- Login / My account — both rendered server-side (the signed-out one
+           visible by default); a small inline script further down swaps in
+           the signed-in one client-side, reading UI_TIER_COOKIE. See the
+           frontmatter note above for why this isn't decided server-side. -->
+      <div id="nav-auth-loggedin" class="relative group hidden">
           <a
-            href={authHref}
+            href={myabHref}
             class="flex items-center gap-2 text-white text-[15px] font-medium tracking-normal no-underline hover:opacity-70 transition-opacity">
-            {authLabel}
-            {tierBadge && (
-              <span class="rounded-full bg-ab-gold px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-black">
-                {tierBadge}
-              </span>
-            )}
+            {nav.myAccount}
+            <span id="nav-tier-badge" class="hidden rounded-full bg-ab-gold px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-black"></span>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="16"
@@ -148,12 +145,12 @@ const accountMenuItems =
               </button>
             </div>
           </div>
-        </div>
-      ) : (
+      </div>
         <a
-          href={authHref}
+          id="nav-auth-anon"
+          href={loginHref}
           class="flex items-center gap-2 text-white text-[15px] font-medium tracking-normal no-underline hover:opacity-70 transition-opacity">
-          {authLabel}
+          {nav.login}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -166,7 +163,6 @@ const accountMenuItems =
             ></path>
           </svg>
         </a>
-      )}
       <div class="w-px h-4 bg-white/20 shrink-0"></div>
       <!-- Language selector -->
       <div class="flex items-center gap-4">
@@ -373,9 +369,10 @@ const accountMenuItems =
         enPrefix={enPrefix}
         currentPath={currentPath}
         switchedLocalePath={locale === 'da' ? enPath : daPath}
-        loginHref={authHref}
-        loginLabel={authLabel}
-        isLoggedIn={isLoggedIn}
+        signedOutHref={loginHref}
+        signedOutLabel={nav.login}
+        signedInHref={myabHref}
+        signedInLabel={nav.myAccount}
         logoutLabel={nav.logout}
         logoutRedirectHref={loginHref}
         toggleId="mobile-menu-open-btn"
@@ -387,6 +384,23 @@ const accountMenuItems =
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var match = document.cookie.match(/(?:^|; )ab_ui_tier=([^;]*)/);
+    var tier = match ? decodeURIComponent(match[1]) : null;
+    if (!tier) return;
+    document.getElementById('nav-auth-anon')?.classList.add('hidden');
+    document.getElementById('nav-auth-loggedin')?.classList.remove('hidden');
+    if (tier === 'plus' || tier === 'premium') {
+      var badge = document.getElementById('nav-tier-badge');
+      if (badge) {
+        badge.textContent = tier === 'premium' ? 'Premium' : 'Plus';
+        badge.classList.remove('hidden');
+      }
+    }
+  })();
+</script>
 
 <script is:inline define:vars={{ loginHref }}>
   document.getElementById('nav-logout-btn')?.addEventListener('click', async () => {

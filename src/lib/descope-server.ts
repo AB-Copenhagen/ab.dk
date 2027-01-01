@@ -34,6 +34,31 @@ export function sessionCookieOptions(maxAgeSeconds: number) {
   };
 }
 
+/**
+ * Non-httpOnly companion to DS — holds only the visitor's membership tier
+ * (never a token), readable by client JS. Login state/tier used to be read
+ * server-side (`Astro.locals.user`, from DS) and baked into the shared
+ * Navbar/MobileMenu on every page, including ones cached at the CDN via
+ * setCdnCacheHeaders() — since that cache doesn't vary by cookie, whoever
+ * triggered the cache-refill had their login state and tier badge served to
+ * every other visitor hitting that URL for the rest of the cache window. The
+ * nav now always server-renders its anonymous state (safe to cache/share)
+ * and reads this cookie client-side to show the real state instead. On its
+ * own this cookie grants no access — it's a display hint, not a credential;
+ * actual authorization still goes entirely through the real DS/DSR cookies.
+ */
+export const UI_TIER_COOKIE = 'ab_ui_tier';
+
+export function uiTierCookieOptions(maxAgeSeconds: number) {
+  return {
+    path: '/',
+    httpOnly: false,
+    secure: import.meta.env.PROD,
+    sameSite: 'lax' as const,
+    maxAge: maxAgeSeconds,
+  };
+}
+
 export interface DescopeUserProfile {
   name?: string;
   givenName?: string;
