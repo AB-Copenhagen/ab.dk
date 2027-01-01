@@ -217,3 +217,16 @@ export const legacyRedirects = {
   // the same self-redirect bug documented above for /nyheder.
   '/en/history-of-our-products': toTemp('/en/products'),
 };
+
+/**
+ * Not legacy-WordPress — the on-site `/products` catalog (`products.astro`,
+ * now deleted) depended on a Strapi `products` collection that was never
+ * populated, so it always rendered "No products" while still being listed
+ * in the sitemap with a description promising a new collection (see the
+ * BUG-5 audit issue). Sends shoppers straight to the real storefront instead
+ * of fixing a feed with no real content behind it.
+ */
+export const brokenPageRedirects = {
+  '/products': to('https://shop.ab.dk'),
+  '/en/products': to('https://shop.ab.dk'),
+};

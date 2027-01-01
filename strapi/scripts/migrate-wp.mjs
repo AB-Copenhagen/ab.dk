@@ -224,10 +224,25 @@ function htmlToBlocks(html) {
 
 function htmlToPlain(html, max = 300) {
   if (!html) return '';
+  // Every tag (not just <br>) becomes a space, not nothing — stripping a
+  // block boundary like `</p><p>` to '' joined adjacent paragraphs with no
+  // space at all (e.g. "kl. 19.00.Efter at have...", see the BUG-9 audit
+  // issue). Collapses the whitespace that introduces around tags that were
+  // already next to a real space (e.g. "<p>foo</p> <p>bar</p>").
   const plain = decodeEntities(
-    html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\[&hellip;\]/g, '…').trim()
+    html
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\[&hellip;\]/g, '…')
+      .replace(/\s+/g, ' ')
+      .trim()
   );
-  return plain.length > max ? plain.slice(0, max - 1) + '…' : plain;
+  if (plain.length <= max) return plain;
+  // Cuts at the last whole word before `max` rather than a blind substring,
+  // so the excerpt never ends mid-word (matches src/lib/utils.ts's truncate()).
+  const cut = plain.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd();
+  return `${trimmed}…`;
 }
 
 // ── Locale setup ──────────────────────────────────────────────────────────────

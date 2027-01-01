@@ -20,7 +20,10 @@ const t = {
   },
 }[locale];
 
-const APPLE_APP_STORE_URL = 'https://apps.apple.com/id/app/ab1889/id6760774439';
+// No storefront-country segment resolves to the visitor's own App Store
+// storefront automatically — the `/id/` previously here was Indonesia, not a
+// placeholder (see the BUG-7 audit issue).
+const APPLE_APP_STORE_URL = 'https://apps.apple.com/app/id6760774439';
 const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=dk.ab.club&hl=en_US&pli=1';
 ---
 

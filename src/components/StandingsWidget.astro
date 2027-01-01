@@ -28,7 +28,7 @@ const headers =
 
 ---
 
-<div class="standings-widget">
+<div class="standings-widget" data-locale={locale}>
   {
     showHeader && (
       <div class="widget-header">
@@ -62,7 +62,18 @@ const headers =
           <colgroup>
             <col class="standings-col standings-col--pos" />
             <col class="standings-col standings-col--team" />
-            <col span="8" class="standings-col standings-col--stat" />
+            {/* P, W, D, L, F, A, GD, Pts — W/D/L/F/A (indices 1-5 here) are
+                dropped on small screens (see the media query below) so the
+                most important column, points, is never scrolled out of view
+                with no hint to scroll (see the BUG-4 audit issue). */}
+            {Array.from({ length: 8 }).map((_, i) => (
+              <col
+                class:list={[
+                  'standings-col standings-col--stat',
+                  i >= 1 && i <= 5 && 'standings-col--drop',
+                ]}
+              />
+            ))}
           </colgroup>
           <thead>
             <tr class="standings-col-head">
@@ -73,6 +84,7 @@ const headers =
                     i === 0 && 'standings-th--pos',
                     i === 1 && 'standings-th--team',
                     i >= 2 && 'standings-th--stat',
+                    i >= 3 && i <= 7 && 'standings-th--drop',
                   ]}
                 >
                   {h}
@@ -114,19 +126,19 @@ const headers =
                   <td class="widget-td standings-td standings-td--stat">
                     {row.matchesPlayed}
                   </td>
-                  <td class="widget-td standings-td standings-td--stat">
+                  <td class="widget-td standings-td standings-td--stat standings-td--drop">
                     {row.matchesWon}
                   </td>
-                  <td class="widget-td standings-td standings-td--stat">
+                  <td class="widget-td standings-td standings-td--stat standings-td--drop">
                     {row.matchesDraw}
                   </td>
-                  <td class="widget-td standings-td standings-td--stat">
+                  <td class="widget-td standings-td standings-td--stat standings-td--drop">
                     {row.matchesLost}
                   </td>
-                  <td class="widget-td standings-td standings-td--stat">
+                  <td class="widget-td standings-td standings-td--stat standings-td--drop">
                     {row.goalsScored}
                   </td>
-                  <td class="widget-td standings-td standings-td--stat">
+                  <td class="widget-td standings-td standings-td--stat standings-td--drop">
                     {row.goalsConceded}
                   </td>
                   <td class="widget-td standings-td standings-td--stat">{gdStr}</td>
@@ -139,9 +151,33 @@ const headers =
           </tbody>
         </table>
       </div>
+      <button type="button" class="standings-expand-toggle" aria-expanded="false">
+        {locale === 'da' ? 'Vis alle kolonner' : 'Show all columns'}
+      </button>
     )
   }
 </div>
+
+<script>
+  // Mobile hides W/D/L/F/A by default (see the media query below) so points
+  // — the most important column — is never scrolled out of view with no
+  // hint to scroll (BUG-4). This toggle is each widget's "expanded view" —
+  // only shown at that same breakpoint via CSS — for anyone who wants the
+  // full table after all.
+  document.querySelectorAll<HTMLElement>('.standings-widget').forEach((widget) => {
+    const toggle = widget.querySelector<HTMLButtonElement>('.standings-expand-toggle');
+    if (!toggle) return;
+    const isDa = widget.dataset.locale === 'da';
+    const labels = isDa
+      ? { collapsed: 'Vis alle kolonner', expanded: 'Vis færre kolonner' }
+      : { collapsed: 'Show all columns', expanded: 'Show fewer columns' };
+    toggle.addEventListener('click', () => {
+      const expanded = widget.classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? labels.expanded : labels.collapsed;
+    });
+  });
+</script>
 
 <style>
   .standings-widget {
@@ -289,5 +325,55 @@ const headers =
   .standings-row--highlight {
     background: color-mix(in srgb, var(--ab-green) 6%, transparent);
     box-shadow: inset 3px 0 0 0 var(--ab-green);
+  }
+
+  .standings-expand-toggle {
+    display: none;
+  }
+
+  /* Small screens show position, team, played, goal difference and points
+     only — W/D/L/F/A are dropped so the table fits without horizontal
+     scrolling, which otherwise hid points (the most important column) with
+     no visual hint that there was more to scroll to (see BUG-4). The toggle
+     button is each widget's "expanded view" back to the full table. */
+  @media (max-width: 640px) {
+    .standings-table {
+      min-width: 0;
+    }
+
+    .standings-col--drop,
+    .standings-th--drop,
+    .standings-td--drop {
+      display: none;
+    }
+
+    .standings-expand-toggle {
+      display: block;
+      width: 100%;
+      padding: 0.6rem;
+      border: none;
+      border-top: 1px solid color-mix(in srgb, var(--ab-green) 12%, transparent);
+      background: transparent;
+      color: var(--ab-green);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .standings-widget.is-expanded .standings-table {
+      min-width: 30rem;
+    }
+
+    .standings-widget.is-expanded .standings-col--drop {
+      display: table-column;
+    }
+
+    .standings-widget.is-expanded .standings-th--drop,
+    .standings-widget.is-expanded .standings-td--drop {
+      display: table-cell;
+    }
   }
 </style>

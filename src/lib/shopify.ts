@@ -11,6 +11,16 @@ const domain = (import.meta.env.SHOPIFY_DOMAIN as string | undefined)
 const accessToken = import.meta.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN as
   string | undefined;
 
+// The public-facing shop domain — always this, regardless of what
+// SHOPIFY_DOMAIN is set to. SHOPIFY_DOMAIN is dual-purposed (see
+// .env.example): when the Admin API's client_credentials flow is in use, it
+// has to be the store's permanent *.myshopify.com handle, not this vanity
+// domain, which made product links built from `domain` resolve to that raw
+// myshopify.com URL in production instead of shop.ab.dk (see the BUG-6 audit
+// issue). Matches the hardcoded literal already used for the same domain
+// elsewhere (src/lib/nav-config.ts, src/lib/redirects.ts).
+const PUBLIC_SHOP_DOMAIN = 'shop.ab.dk';
+
 const API_VERSION = '2024-01';
 
 // /tmp is writable on Vercel serverless; project dir is not.
@@ -209,7 +219,7 @@ export async function fetchCollectionProducts(
         : null,
       imageUrl: img?.url ?? null,
       imageAlt: img?.altText ?? node.title,
-      url: `https://${domain}/products/${node.handle}`,
+      url: `https://${PUBLIC_SHOP_DOMAIN}/products/${node.handle}`,
     };
   });
 }
