@@ -11,6 +11,12 @@ const src = (rel) => fileURLToPath(new URL(`./src/${rel}`, import.meta.url));
 export default defineConfig({
   site: 'https://ab.dk',
   output: 'server',
+  // The actual 308 redirect for a trailing-slash request happens at Vercel's
+  // edge (vercel.json's own "trailingSlash": false) before this app's
+  // function even runs — this just keeps Astro's own route matching and URL
+  // generation (e.g. Base.astro's canonicalUrl) internally consistent with
+  // that same choice (see the SEO-2 audit issue).
+  trailingSlash: 'never',
   redirects: { ...legacyRedirects, ...brokenPageRedirects },
   server: { port: 1889 },
   adapter: vercel({

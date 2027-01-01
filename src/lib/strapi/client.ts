@@ -696,6 +696,7 @@ export interface StrapiPartnerContact {
 }
 
 export interface StrapiPartner {
+  documentId: string;
   slug: string;
   name: string;
   logo: StrapiPartnerLogo;
@@ -715,7 +716,7 @@ export interface StrapiPartner {
    * than creating an independent per-locale entry — see AGENTS.md) — `slug`
    * is otherwise an unrelated per-locale uid generated from `name`, so
    * guessing the other locale's URL from this locale's slug can 404 (see the
-   * LOC-3 audit issue). Only populated by fetchPartnerBySlug.
+   * LOC-3 audit issue). Populated by fetchPartnerBySlug and fetchPartners.
    */
   localizations?: { slug: string }[];
 }
@@ -732,7 +733,7 @@ export interface StrapiPartner {
  */
 export async function fetchPartners(locale = 'da'): Promise<StrapiPartner[]> {
   return fetchCollectionType<StrapiPartner[]>('partners', {
-    populate: ['logo', 'keyContacts'],
+    populate: { logo: true, keyContacts: true, localizations: { fields: ['slug'] } },
     sort: ['sortOrder:asc'],
     status: 'published',
     locale,

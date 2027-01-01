@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["fra1"],
+  "trailingSlash": false,
   "crons": [{ "path": "/api/cron/sitemap", "schedule": "0 3 * * *" }],
   "rewrites": [
     {
