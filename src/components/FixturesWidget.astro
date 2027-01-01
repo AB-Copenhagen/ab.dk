@@ -1,6 +1,6 @@
 ---
 import { fetchABEvents, formatEventScore } from '@/lib/si/client';
-import { fmtDate, dtAttrs, DATE_TIME_SHORT_OPTS } from '@/lib/dateFormat';
+import { fmtDate, DATE_TIME_SHORT_OPTS } from '@/lib/dateFormat';
 
 interface Props {
   locale: 'da' | 'en';
@@ -56,7 +56,7 @@ function formatDate(dateStr: string) {
           <a href={matchHref} class="absolute inset-0 z-0" aria-label={matchLabel} />
 
           <!-- Date row -->
-          <p class="relative z-10 pointer-events-none text-xs mb-1" style={`color:${dateColor}`} {...dtAttrs(event.startDate, locale === 'da' ? 'da-DK' : 'en-GB', DATE_TIME_SHORT_OPTS)}>{formatDate(event.startDate)}</p>
+          <p class="relative z-10 pointer-events-none text-xs mb-1" style={`color:${dateColor}`}>{formatDate(event.startDate)}</p>
 
           <!-- Teams row -->
           <div class="relative z-10 pointer-events-none flex items-center gap-2">
@@ -94,8 +94,3 @@ function formatDate(dateStr: string) {
     })}
   </div>
 )}
-
-<script>
-  import { localizeDates } from '@/lib/dateFormat.client';
-  localizeDates();
-</script>

@@ -17,7 +17,7 @@ import { abConfig, currentSeasonLabel } from '@/lib/config/ab';
 import { fetchBilletTicketMap, findTicketUrl } from '@/lib/billet';
 import { fetchMatchTicketUrls, fetchVenuesByOpponentTeamId } from '@/lib/strapi/client';
 import { translate } from '@/lib/i18n';
-import { fmtDate, dtAttrs, AB_TIMEZONE, TIME_OPTS } from '@/lib/dateFormat';
+import { fmtDate, AB_TIMEZONE, TIME_OPTS } from '@/lib/dateFormat';
 import Img from '@/components/Img.astro';
 import matchesHeaderBg from '@/assets/images/matches-header-bg.png';
 import { setCdnCacheHeaders } from '@/lib/http-cache';
@@ -229,11 +229,11 @@ const seenDates = new Set<string>();
                 )}
               </span>
               <span class="text-xs text-white/50">
-                <span {...dtAttrs(nextMatch.startDate, dateLocale, { weekday: 'short', day: 'numeric', month: 'short' })}>
+                <span>
                   {fmtDate(nextMatch.startDate, dateLocale, { weekday: 'short', day: 'numeric', month: 'short' })}
                 </span>
                 {' · '}
-                <span {...dtAttrs(nextMatch.startDate, dateLocale, TIME_OPTS)}>{fmtDate(nextMatch.startDate, dateLocale, TIME_OPTS)}</span>
+                <span>{fmtDate(nextMatch.startDate, dateLocale, TIME_OPTS)}</span>
                 {' · '}{venue}
                 {isCupMatch(nextMatch) && (
                   <>
@@ -363,10 +363,10 @@ const seenDates = new Set<string>();
                     />
                     <!-- Datofelt -->
                     <div class="flex flex-col items-center justify-center w-11 sm:w-14 shrink-0 text-center">
-                      <span class="text-[0.6rem] font-bold uppercase tracking-[0.05em] text-[#999]" {...dtAttrs(event.startDate, dateLocale, { weekday: 'short' })}>
+                      <span class="text-[0.6rem] font-bold uppercase tracking-[0.05em] text-[#999]">
                         {fmtDate(event.startDate, dateLocale, { weekday: 'short' })}
                       </span>
-                      <span class="font-black text-[#111] leading-none" style="font-size:1.4rem;" {...dtAttrs(event.startDate, dateLocale, { day: 'numeric' })}>
+                      <span class="font-black text-[#111] leading-none" style="font-size:1.4rem;">
                         {fmtDate(event.startDate, dateLocale, { day: 'numeric' })}
                       </span>
                     </div>
@@ -382,7 +382,7 @@ const seenDates = new Set<string>();
                       ) : (
                         <span class="text-[0.65rem] font-bold uppercase tracking-[0.04em] text-[#999]">{translate(locale, 'secondDivision')}</span>
                       )}
-                      <span class="text-[0.65rem] text-[#BBB]" {...dtAttrs(event.startDate, dateLocale, TIME_OPTS)}>{fmtDate(event.startDate, dateLocale, TIME_OPTS)}</span>
+                      <span class="text-[0.65rem] text-[#BBB]">{fmtDate(event.startDate, dateLocale, TIME_OPTS)}</span>
                       <span class="text-[0.65rem] text-[#BBB] truncate">{venue}</span>
                     </div>
 
