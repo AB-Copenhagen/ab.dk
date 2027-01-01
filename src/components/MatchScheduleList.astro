@@ -1,7 +1,7 @@
 ---
 import { localePath, translate, type Locale } from '@/lib/i18n';
 import { getTeamLogoSrc, isCupMatch, cupTournamentLabel, type SIEvent } from '@/lib/si/client';
-import { fmtDate, dtAttrs, GRID_DATE_OPTS, TIME_12H_OPTS } from '@/lib/dateFormat';
+import { fmtDate, GRID_DATE_OPTS, TIME_12H_OPTS } from '@/lib/dateFormat';
 
 interface Props {
   locale: Locale;
@@ -93,7 +93,7 @@ function eventVenue(event: SIEvent): string {
             />
             <span class="widget-td font-black flex items-center gap-1.5">
               <span>
-                <span {...dtAttrs(event.startDate, dateLocale, GRID_DATE_OPTS)}>{dateStr}</span> – <span {...dtAttrs(event.startDate, 'en-US', TIME_12H_OPTS)}>{timeStr}</span>
+                <span>{dateStr}</span> – <span>{timeStr}</span>
               </span>
               {isCup && (
                 <span class="inline-flex items-center leading-none text-[0.6rem] font-black uppercase tracking-[0.06em] text-ab-green bg-ab-beige rounded-full px-1.5 py-1 shrink-0">
@@ -131,8 +131,3 @@ function eventVenue(event: SIEvent): string {
     }
   </div>
 </div>
-
-<script>
-  import { localizeDates } from '@/lib/dateFormat.client';
-  localizeDates();
-</script>

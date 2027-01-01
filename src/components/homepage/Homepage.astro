@@ -31,7 +31,6 @@ import heroPresaleImg from '@/assets/images/hero-presale.png';
 import playerFeaturedImg from '@/assets/images/player-featured.png';
 import {
   fmtDate,
-  dtAttrs,
   DATE_WEEKDAY_MONTH_DAY_OPTS,
   TIME_24H_OPTS,
 } from '@/lib/dateFormat';
@@ -571,13 +570,13 @@ const heroSlides: HeroSlide[] = [
                 {(slide.matchup.dateStr || slide.matchup.timeStr) && (
                   <p class="font-medium text-white text-[clamp(1rem,2.2vw,1.4rem)]">
                     {slide.matchup.dateStr && (
-                      <span {...dtAttrs(slide.matchup.startDate, matchDateLocale, DATE_WEEKDAY_MONTH_DAY_OPTS)}>
+                      <span>
                         {slide.matchup.dateStr}
                       </span>
                     )}
                     {slide.matchup.dateStr && slide.matchup.timeStr && ' | '}
                     {slide.matchup.timeStr && (
-                      <span {...dtAttrs(slide.matchup.startDate, matchTimeLocale, TIME_24H_OPTS)}>
+                      <span>
                         {slide.matchup.timeStr}
                       </span>
                     )}
@@ -997,11 +996,6 @@ const heroSlides: HeroSlide[] = [
   </div>
 </section>
 
-<script>
-  import { localizeDates } from '@/lib/dateFormat.client';
-  localizeDates();
-</script>
-
 <!-- ── Join Team AB ──────────────────────────────────────── -->
 <a
   id="join-team-ab"
@@ -1373,12 +1367,12 @@ const heroSlides: HeroSlide[] = [
               </div>
               <div class="flex flex-col items-center text-center text-white flex-1 min-w-0">
                 {matchDateStr && nextMatch && (
-                  <p class="text-lg font-normal tracking-[-0.02em]" {...dtAttrs(nextMatch.startDate, matchDateLocale, DATE_WEEKDAY_MONTH_DAY_OPTS)}>
+                  <p class="text-lg font-normal tracking-[-0.02em]">
                     {matchDateStr}
                   </p>
                 )}
                 {matchTimeStr && nextMatch && (
-                  <p class="text-lg font-black tracking-[-0.02em]" {...dtAttrs(nextMatch.startDate, matchTimeLocale, TIME_24H_OPTS)}>
+                  <p class="text-lg font-black tracking-[-0.02em]">
                     {matchTimeStr}
                   </p>
                 )}

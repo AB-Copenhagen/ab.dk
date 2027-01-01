@@ -2,7 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import Img from '@/components/Img.astro';
 import { TIER_LABELS } from '@/data/partners';
-import { fetchPartnerBySlug, strapiMediaUrl } from '@/lib/strapi/client';
+import { fetchCollectionType, fetchPartnerBySlug, strapiMediaUrl } from '@/lib/strapi/client';
 import { breadcrumbSchema } from '@/lib/structured-data';
 import { withImageWidth } from '@/lib/utils';
 
@@ -10,6 +10,28 @@ const { slug } = Astro.params;
 const partner = await fetchPartnerBySlug(slug ?? '', 'da');
 
 if (!partner) return Astro.rewrite('/404');
+
+let enSlug = partner.localizations?.[0]?.slug;
+
+// Most partners were entered as independent DA/EN entries rather than via
+// Strapi's "Fill in from another locale" flow (see AGENTS.md), so they have
+// no localizations link — `name` is a shared, non-localized field though, so
+// it's the best available match for those.
+if (!enSlug) {
+  const nameMatch = await fetchCollectionType<{ slug: string }[]>('partners', {
+    locale: 'en',
+    filters: { name: { $eq: partner.name } },
+    fields: ['slug'],
+    status: 'published',
+    pagination: { pageSize: 1 },
+  }).catch(() => [] as { slug: string }[]);
+  enSlug = nameMatch[0]?.slug;
+}
+
+// Falls back to the EN partners index when no counterpart is found — never a
+// guessed `/en/partners/<this-partner's-da-slug>`, which usually doesn't
+// exist on the other locale and 404s (see the LOC-3 audit issue).
+const alternateLocalePath = enSlug ? `/en/partners/${enSlug}` : '/en/partners';
 
 const tierLabel = TIER_LABELS[partner.category].da;
 const backHref = '/partnere';
@@ -36,7 +58,8 @@ const partnerStructuredData = [partnerSchema, partnerBreadcrumbs];
   title={`${partner.name} | Partnere | AB 1889`}
   description={partner.description ?? `${partner.name} er partner hos Akademisk Boldklub AB 1889.`}
   ogImage={ogCardImageUrl}
-  structuredData={partnerStructuredData}>
+  structuredData={partnerStructuredData}
+  alternateLocalePath={alternateLocalePath}>
 
   <!-- Thin header -->
   <div class="bg-ab-black border-b border-white/10 py-10 px-8 lg:px-20">

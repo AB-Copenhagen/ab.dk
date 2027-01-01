@@ -1,18 +1,28 @@
 export const AB_TIMEZONE = 'Europe/Copenhagen';
 
+// `timeZoneName: 'short'` on every kickoff-time format below renders as "CET"
+// or "CEST" (Intl resolves the correct one for the given date against
+// AB_TIMEZONE) — every kick-off time is Danish local time, labelled as such,
+// regardless of the visitor's own timezone or browser locale (see the LOC-5
+// audit issue: times used to be silently re-rendered in the visitor's own
+// timezone client-side, which disagreed between pages and was never labelled
+// either way).
 export const TIME_OPTS: Intl.DateTimeFormatOptions = {
   hour: '2-digit',
   minute: '2-digit',
+  timeZoneName: 'short',
 };
 export const TIME_24H_OPTS: Intl.DateTimeFormatOptions = {
   hour: '2-digit',
   minute: '2-digit',
   hour12: false,
+  timeZoneName: 'short',
 };
 export const TIME_12H_OPTS: Intl.DateTimeFormatOptions = {
   hour: 'numeric',
   minute: '2-digit',
   hour12: true,
+  timeZoneName: 'short',
 };
 export const GRID_DATE_OPTS: Intl.DateTimeFormatOptions = {
   weekday: 'short',
@@ -30,6 +40,7 @@ export const DATE_TIME_SHORT_OPTS: Intl.DateTimeFormatOptions = {
   month: 'short',
   hour: '2-digit',
   minute: '2-digit',
+  timeZoneName: 'short',
 };
 export const DATE_LONG_YEAR_OPTS: Intl.DateTimeFormatOptions = {
   weekday: 'long',
@@ -44,9 +55,9 @@ export const DATE_WEEKDAY_MONTH_DAY_OPTS: Intl.DateTimeFormatOptions = {
 };
 
 /**
- * SSR fallback formatting. Match kickoff times are Danish local time, so the
- * server renders in Europe/Copenhagen; dateFormat.client.ts overwrites this
- * with the visitor's own timezone once it runs in the browser.
+ * Match kickoff times are Danish local time — always rendered in
+ * Europe/Copenhagen, labelled with the zone abbreviation (see TIME_OPTS
+ * above), regardless of the visitor's own timezone.
  */
 export function fmtDate(
   iso: string,
@@ -78,17 +89,4 @@ export function formatArticleDate(iso: string, locale: 'da' | 'en'): string {
   } catch {
     return '';
   }
-}
-
-/** Spread onto an element so dateFormat.client.ts can re-render it in the visitor's local timezone. */
-export function dtAttrs(
-  iso: string,
-  locale: string,
-  options: Intl.DateTimeFormatOptions
-) {
-  return {
-    'data-dt-iso': iso,
-    'data-dt-locale': locale,
-    'data-dt-opts': JSON.stringify(options),
-  };
 }
