@@ -1,5 +1,7 @@
 ---
 // /en/blog/{slug} → /en/news/{slug} (legacy article URL, kept for old inbound links/bookmarks)
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 return Astro.redirect(`/en/news/${Astro.params.slug}`, 301);
 ---

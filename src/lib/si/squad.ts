@@ -38,6 +38,17 @@ function slugifyName(name: string): string {
     .replace(/^-|-$/g, '');
 }
 
+// The squad grid (homepage, /truppen, /en/squad — see the module doc comment)
+// only ever shows these photos as small cards, never at source resolution,
+// so request a resized variant from the proxy instead of the original
+// 240-260 KB file (see the PERF-2 audit issue). Only applies to our own
+// /api/media/ proxy (src/pages/api/media/[...key].ts, confirmed to support
+// ?w=) — an external SI CDN fallback or the separate /media/ Strapi-CDN
+// proxy are left as-is rather than guessing they behave the same way.
+function withGridWidth(url: string | null): string | null {
+  return url && url.startsWith('/api/media/') ? `${url}?w=480` : url;
+}
+
 function mergePlayer(
   p: SIPlayer,
   overrides: Map<number, StrapiPlayer>
@@ -53,7 +64,7 @@ function mergePlayer(
     o?.hidePhoto ??
     (shirtNumber != null &&
       PENDING_PHOTO_SHIRT_NUMBERS.has(Number(shirtNumber)));
-  const photo = resolvePlayerPhoto({
+  const resolvedPhoto = resolvePlayerPhoto({
     hidePhoto,
     strapiPhoto: o?.photo,
     strapiPhotoPosition: o?.photoPosition,
@@ -61,6 +72,10 @@ function mergePlayer(
     siPlayerId: p.id,
     teamId: abConfig.teamId,
   });
+  const photo = {
+    ...resolvedPhoto,
+    photoUrl: withGridWidth(resolvedPhoto.photoUrl),
+  };
 
   return { ...p, name, shirtNumber, position, hidePhoto, ...photo };
 }

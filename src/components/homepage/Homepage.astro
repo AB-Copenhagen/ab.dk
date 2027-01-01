@@ -3,7 +3,6 @@ import {
   fetchCollectionType,
   fetchHeroSlides,
   fetchMatchContent,
-  fetchStaffRoster,
   strapiMediaUrl,
 } from '@/lib/strapi/client';
 import { fetchABEvents, getTeamLogoSrc, isCupMatch, cupTournamentLabel } from '@/lib/si/client';
@@ -11,7 +10,6 @@ import { getSquadPlayers } from '@/lib/si/squad';
 import { fetchBilletTicketMap, findTicketUrl } from '@/lib/billet';
 import { abConfig, CURRENT_SEASON_START } from '@/lib/config/ab';
 import SquadCard from '@/components/SquadCard.astro';
-import StaffCard from '@/components/StaffCard.astro';
 import MatchScheduleList from '@/components/MatchScheduleList.astro';
 import MiniCalendar from '@/components/MiniCalendar.astro';
 import { translate } from '@/lib/i18n';
@@ -63,7 +61,7 @@ const seasonFrom = new Date(CURRENT_SEASON_START);
 const seasonTo = new Date(now);
 seasonTo.setMonth(seasonTo.getMonth() + 3);
 
-const [articles, events, players, staffRoster, shopifyProducts, cmsHeroSlides] =
+const [articles, events, players, shopifyProducts, cmsHeroSlides] =
   await Promise.all([
     fetchCollectionType<any[]>('articles', {
       locale,
@@ -79,7 +77,6 @@ const [articles, events, players, staffRoster, shopifyProducts, cmsHeroSlides] =
       allCompetitions: true,
     }).catch(() => [] as any[]),
     getSquadPlayers(locale),
-    fetchStaffRoster(locale),
     fetchCollectionProducts('311129374820', 3).catch(
       () => [] as Awaited<ReturnType<typeof fetchCollectionProducts>>
     ),
@@ -1197,61 +1194,27 @@ const heroSlides: HeroSlide[] = [
       src="/images/squad-banner.png"
       alt="AB 1889 Squad"
       loading="lazy"
+      width={1924}
+      height={400}
       class="w-full h-auto block"
     />
   </div>
 
-  <!-- Players -->
+  <!-- Players — a few featured, not the whole squad + coaching staff: that
+       used to mean 1,236+ DOM elements and 94 images on every homepage load
+       for a section where only one position group was ever visible at a
+       time anyway (see the PERF-6 audit issue). Full roster lives on
+       /truppen via the link below. -->
   <div class="content-container py-8 md:py-10">
-    <!-- Position filter pills -->
-    <div
-      class="flex gap-2 md:gap-3 overflow-x-auto pb-3 mb-8 scrollbar-none [-webkit-overflow-scrolling:touch]">
-      <button
-        data-filter="keeper"
-        class="squad-filter squad-filter-active shrink-0 px-5 py-2 rounded-full font-black text-sm tracking-[-0.02em]">
-        {translate(locale, 'positionGoalkeeper')}
-      </button>
-      <button
-        data-filter="defender"
-        class="squad-filter shrink-0 px-5 py-2 rounded-full font-black text-sm tracking-[-0.02em]">
-        {translate(locale, 'positionDefense')}
-      </button>
-      <button
-        data-filter="midfielder"
-        class="squad-filter shrink-0 px-5 py-2 rounded-full font-black text-sm tracking-[-0.02em]">
-        {translate(locale, 'positionMidfield')}
-      </button>
-      <button
-        data-filter="forward"
-        class="squad-filter shrink-0 px-5 py-2 rounded-full font-black text-sm tracking-[-0.02em]">
-        {translate(locale, 'positionAttack')}
-      </button>
-      <button
-        data-filter="coach"
-        class="squad-filter shrink-0 px-5 py-2 rounded-full font-black text-sm tracking-[-0.02em]">
-        {translate(locale, 'positionCoaching')}
-      </button>
-    </div>
-
-    <!-- Player grid -->
+    <!-- Player grid — featured players only; see the section comment above. -->
     {
       sortedPlayers.length > 0 ? (
-        <div
-          class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-7.5"
-          id="squad-grid">
-          {sortedPlayers.map((player) => (
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-7.5">
+          {sortedPlayers.slice(0, 8).map((player) => (
             <SquadCard
               player={player}
               locale={locale}
             />
-          ))}
-          {staffRoster.map((staff) => (
-            <div class="squad-card" data-position="coach">
-              <StaffCard
-                staff={staff}
-                locale={locale}
-              />
-            </div>
           ))}
         </div>
       ) : null
@@ -1267,40 +1230,6 @@ const heroSlides: HeroSlide[] = [
     </div>
   </div>
 </section>
-
-<script>
-  (function () {
-    const filters = document.querySelectorAll(
-      '.squad-filter'
-    ) as NodeListOf<HTMLElement>;
-    const cards = document.querySelectorAll(
-      '.squad-card'
-    ) as NodeListOf<HTMLElement>;
-
-    function setActive(btn: HTMLElement) {
-      filters.forEach((b) => b.classList.remove('squad-filter-active'));
-      btn.classList.add('squad-filter-active');
-    }
-
-    function filterCards(pos: string) {
-      cards.forEach((card) => {
-        card.style.display = card.dataset.position === pos ? '' : 'none';
-      });
-    }
-
-    // Apply default: keeper
-    const defaultFilter = 'keeper';
-    filterCards(defaultFilter);
-
-    filters.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const pos = btn.dataset.filter!;
-        setActive(btn);
-        filterCards(pos);
-      });
-    });
-  })();
-</script>
 
 <!-- ── Player + Standings ────────────────────────────────── -->
 <section

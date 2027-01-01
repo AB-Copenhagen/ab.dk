@@ -1,7 +1,9 @@
 ---
 import Base from '@/layouts/Base.astro';
 
+import { setCdnCacheHeaders } from '@/lib/http-cache';
 export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
 ---
 
 <Base locale="da" title="Privatlivspolitik | AB 1889" description="Læs hvordan Akademisk Boldklub (AB 1889) indsamler, bruger og beskytter dine persondata i overensstemmelse med GDPR.">
