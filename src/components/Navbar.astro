@@ -249,7 +249,7 @@ const accountMenuItems =
          stranded near the logo when the right side is narrower (e.g. no
          Match Stream button on the Danish nav). -->
     <nav
-      class="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12">
+      class="hidden xl:flex flex-1 items-center justify-center gap-8 xl:gap-12">
       {
         centeredNavItems.map((item) => {
           const isActive = isNavItemActive(currentPath, item, enPrefix);
@@ -298,7 +298,7 @@ const accountMenuItems =
           href={shopNavItem.href}
           target="_blank"
           rel="noreferrer"
-          class="hidden lg:flex items-center gap-1.5 font-black text-sm bg-ab-gold text-ab-black rounded-[22px] px-5 py-[10px] no-underline tracking-[-0.03em] hover:bg-ab-beige transition-colors">
+          class="hidden xl:flex items-center gap-1.5 font-black text-sm bg-ab-gold text-ab-black rounded-[22px] px-5 py-[10px] no-underline tracking-[-0.03em] hover:bg-ab-beige transition-colors">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"
@@ -333,7 +333,7 @@ const accountMenuItems =
           href={nav.liveStream.href}
           target="_blank"
           rel="noreferrer"
-          class="hidden lg:flex items-center gap-1.5 font-black text-sm bg-ab-neon text-ab-green rounded-[22px] px-5 py-[10px] no-underline tracking-[-0.03em] hover:bg-ab-beige transition-colors">
+          class="hidden xl:flex items-center gap-1.5 font-black text-sm bg-ab-neon text-ab-green rounded-[22px] px-5 py-[10px] no-underline tracking-[-0.03em] hover:bg-ab-beige transition-colors">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="M6 3l15 9-15 9V3Z"
@@ -358,7 +358,7 @@ const accountMenuItems =
       <button
         type="button"
         id="mobile-menu-open-btn"
-        class="burger flex flex-col justify-center items-center gap-[7px] lg:hidden text-white/80 hover:text-white transition-colors shrink-0"
+        class="burger flex flex-col justify-center items-center gap-[7px] xl:hidden text-white/80 hover:text-white transition-colors shrink-0"
         aria-label={nav.openMenu}
         aria-expanded="false"
         aria-controls="mobile-menu-panel">
