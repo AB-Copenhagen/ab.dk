@@ -1,0 +1,91 @@
+---
+// Dismissible, click-to-switch alternative to the automatic Accept-Language
+// redirect this replaced (see the LOC-1/LOC-2 audit issues): it never
+// redirects on its own — only a visitor's own click on the link below (or the
+// nav's language switcher) ever changes locale. `alternateLocalePath`, when
+// given, is the real translation's path (e.g. a news article's actual EN
+// slug); omit it only where the generic prefix swap is always correct
+// (non-detail pages).
+import { switchLocalePath, type Locale } from '@/lib/i18n';
+
+interface Props {
+  locale: Locale;
+  alternateLocalePath?: string;
+}
+
+const { locale, alternateLocalePath } = Astro.props;
+const otherLocale: Locale = locale === 'da' ? 'en' : 'da';
+const targetPath =
+  alternateLocalePath ?? switchLocalePath(Astro.url.pathname, otherLocale);
+const targetHref = `${targetPath}${Astro.url.search}`;
+
+const copy =
+  locale === 'da'
+    ? { message: 'This page is also available in English.', cta: 'View in English', dismiss: 'Dismiss' }
+    : { message: 'Denne side findes også på dansk.', cta: 'Se på dansk', dismiss: 'Luk' };
+---
+
+<div
+  id="locale-suggestion-banner"
+  data-target-locale={otherLocale}
+  class="hidden fixed inset-x-0 bottom-0 z-40 bg-[#004A3A] text-white border-t-[3px] border-ab-beige"
+  role="complementary"
+  aria-label={locale === 'da' ? 'Language suggestion' : 'Sprogforslag'}
+>
+  <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 text-sm">
+    <p>
+      {copy.message}
+      {' '}
+      <a
+        href={targetHref}
+        id="locale-suggestion-link"
+        class="font-semibold underline underline-offset-2 text-ab-beige hover:text-white"
+      >
+        {copy.cta}
+      </a>
+    </p>
+    <button
+      type="button"
+      id="locale-suggestion-dismiss"
+      class="shrink-0 text-white/60 hover:text-white"
+      aria-label={copy.dismiss}
+    >
+      ✕
+    </button>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'ab_locale_suggestion_dismissed';
+
+  const banner = document.getElementById('locale-suggestion-banner');
+  const dismissButton = document.getElementById('locale-suggestion-dismiss');
+
+  if (banner instanceof HTMLElement) {
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) !== '1') {
+        const targetLocale = banner.dataset.targetLocale;
+        const languages =
+          navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language ?? ''];
+        const topLanguage = (languages[0] ?? '').toLowerCase();
+        const prefersDanish = !topLanguage || topLanguage.startsWith('da');
+        const shouldSuggest = targetLocale === 'en' ? !prefersDanish : prefersDanish;
+
+        if (shouldSuggest) banner.classList.remove('hidden');
+      }
+    } catch {
+      // navigator/sessionStorage access can throw in locked-down embeds — leave it hidden.
+    }
+
+    dismissButton?.addEventListener('click', () => {
+      banner.classList.add('hidden');
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch {
+        // Best-effort — worst case the banner reappears on the next page.
+      }
+    });
+  }
+</script>

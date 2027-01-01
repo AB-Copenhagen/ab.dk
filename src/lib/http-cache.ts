@@ -8,11 +8,11 @@
  * `max-age=0` keeps browsers from holding their own copy that can't be
  * invalidated by a Strapi publish; only the CDN layer (`s-maxage`) does.
  *
- * Trade-off: cache hits are served straight from the edge, so this
- * codebase's request-time middleware (locale auto-redirect on a visitor's
- * very first-ever visit) doesn't run for them. Acceptable here — it only
- * affects that one-time redirect, never personalized content, and self-heals
- * as soon as the entry expires.
+ * Safe to serve a cache hit to any visitor regardless of locale: the locale
+ * middleware no longer branches response content on Accept-Language or a
+ * stored cookie (see the LOC-1/LOC-2 audit issues) — every URL always
+ * renders its own canonical locale, so there's no personalization for a
+ * cached response to get wrong.
  */
 export function setCdnCacheHeaders(
   headers: Headers,
