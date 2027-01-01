@@ -179,12 +179,6 @@ const articleStructuredData = [articleSchema, articleBreadcrumbs];
             style="font-size:clamp(2rem,3.5vw,3.5rem); letter-spacing:-0.04em;">
           {decodeHtml(article.title)}
         </h1>
-        {article.description && (
-          <p class="leading-relaxed mb-6 text-[#111] max-w-[440px]"
-             style="font-size:clamp(1rem,1.5vw,1.15rem);">
-            {truncate(decodeHtml(article.description), 220)}
-          </p>
-        )}
         <time class="font-bold text-sm text-[#111]">
           {formatArticleDate(article.originalPublishedAt ?? article.publishedAt, locale)}
         </time>

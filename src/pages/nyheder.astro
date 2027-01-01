@@ -59,6 +59,13 @@ const totalPages = activeCategory
     ? 1
     : 1 + Math.ceil((pagination.total - FIRST_PAGE_SIZE) / GRID_PAGE_SIZE);
 
+// A page beyond the last one returns a real 404 instead of a normal 200 with
+// an empty grid (see the BUG-8 audit issue) — pagination.total is 0 on a
+// failed Strapi fetch too, but that already collapses totalPages to 1, so
+// this only fires for a page number a visitor/crawler could not have reached
+// by paging forward from page 1.
+if (page > totalPages) return Astro.rewrite('/404');
+
 // The hero treatment is reserved for the single most recent article on the
 // unfiltered, first page — a filtered category view is always a plain grid.
 const [featured, ...rest] = !activeCategory && page === 1 ? pageArticles : [null, ...pageArticles];

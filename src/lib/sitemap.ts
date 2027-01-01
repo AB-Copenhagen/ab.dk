@@ -35,7 +35,6 @@ const STATIC_ROUTES: [string, string][] = [
   ['/locals-by-locals', '/en/locals-by-locals'],
   ['/medier', '/en/media'],
   ['/events', '/en/events'],
-  ['/products', '/en/products'],
   ['/kampdag', '/en/matchday'],
   ['/myab', '/en/myab'],
   ['/abtv/browse', '/en/abtv/browse'],
