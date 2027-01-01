@@ -4,7 +4,7 @@ import Img from '@/components/Img.astro';
 import { fetchABEvents } from '@/lib/si/client';
 import { abConfig } from '@/lib/config/ab';
 import { fetchBilletTicketMap, findTicketUrl } from '@/lib/billet';
-import { fmtDate, dtAttrs, DATE_LONG_YEAR_OPTS, TIME_OPTS } from '@/lib/dateFormat';
+import { fmtDate, DATE_LONG_YEAR_OPTS, TIME_OPTS } from '@/lib/dateFormat';
 import { setCdnCacheHeaders } from '@/lib/http-cache';
 
 export const prerender = false;
@@ -136,8 +136,8 @@ function fmtEventTime(d: string) {
                 <a href={`/kamp/${event.eventId}`} class="absolute inset-0 z-0" aria-label={`Se kamp: AB 1889 mod ${opponent}`} />
                 <div class="shrink-0 sm:w-40 relative z-10 pointer-events-none">
                   <p class="font-black text-[0.65rem] uppercase tracking-[0.1em] text-ab-neon mb-0.5">Kampdag</p>
-                  <p class="font-black text-[1rem] text-[#111] tracking-[-0.03em] leading-tight" {...dtAttrs(event.startDate, 'da-DK', DATE_LONG_YEAR_OPTS)}>{fmtEventDate(event.startDate)}</p>
-                  <p class="text-[0.85rem] text-[#888] mt-0.5" {...dtAttrs(event.startDate, 'da-DK', TIME_OPTS)}>{fmtEventTime(event.startDate)}</p>
+                  <p class="font-black text-[1rem] text-[#111] tracking-[-0.03em] leading-tight">{fmtEventDate(event.startDate)}</p>
+                  <p class="text-[0.85rem] text-[#888] mt-0.5">{fmtEventTime(event.startDate)}</p>
                 </div>
                 <div class="flex-1 min-w-0 relative z-10 pointer-events-none">
                   <p class="font-black text-[1.15rem] text-[#111] tracking-[-0.03em]">AB 1889 mod {opponent}</p>
@@ -200,9 +200,4 @@ function fmtEventTime(d: string) {
       </a>
     </div>
   </section>
-
-  <script>
-    import { localizeDates } from '@/lib/dateFormat.client';
-    localizeDates();
-  </script>
 </Base>

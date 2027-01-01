@@ -708,6 +708,16 @@ export interface StrapiPartner {
   howLong?: string;
   highlights?: string;
   keyContacts?: StrapiPartnerContact[];
+  /**
+   * Strapi's i18n localizations relation links this partner to its
+   * other-locale counterpart when one exists (only populated when an editor
+   * used Strapi's "Add locale"/"Fill in from another locale" flow rather
+   * than creating an independent per-locale entry — see AGENTS.md) — `slug`
+   * is otherwise an unrelated per-locale uid generated from `name`, so
+   * guessing the other locale's URL from this locale's slug can 404 (see the
+   * LOC-3 audit issue). Only populated by fetchPartnerBySlug.
+   */
+  localizations?: { slug: string }[];
 }
 
 /**
@@ -741,7 +751,7 @@ export async function fetchPartnerBySlug(
 ): Promise<StrapiPartner | null> {
   const results = await fetchCollectionType<StrapiPartner[]>('partners', {
     filters: { slug: { $eq: slug } },
-    populate: ['logo', 'keyContacts'],
+    populate: { logo: true, keyContacts: true, localizations: { fields: ['slug'] } },
     status: 'published',
     locale,
   }).catch(() => []);

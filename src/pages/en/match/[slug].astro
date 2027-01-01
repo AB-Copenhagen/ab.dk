@@ -20,7 +20,7 @@ import { abConfig } from '@/lib/config/ab';
 import { fetchBilletTicketMap, findTicketUrl } from '@/lib/billet';
 import { decodeHtml, withImageWidth } from '@/lib/utils';
 import { sanitizeEmbedHtml } from '@/lib/sanitize';
-import { fmtDate, dtAttrs, DATE_LONG_YEAR_OPTS, TIME_OPTS } from '@/lib/dateFormat';
+import { fmtDate, DATE_LONG_YEAR_OPTS, TIME_OPTS } from '@/lib/dateFormat';
 import { setCdnCacheHeaders } from '@/lib/http-cache';
 import {
   breadcrumbSchema,
@@ -272,7 +272,7 @@ const matchStructuredData = [matchSchema, matchBreadcrumbs, ...matchVideoSchemas
             <rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
             <path d="M5 1v3M11 1v3M2 7h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
-          <span class="font-semibold capitalize" {...dtAttrs(startDate, 'en-GB', DATE_LONG_YEAR_OPTS)}>{matchDateDay}</span>
+          <span class="font-semibold capitalize">{matchDateDay}</span>
         </div>
         <!-- Clock icon + time -->
         <div class="inline-flex items-center gap-2 text-white" style="font-size:0.8125rem">
@@ -280,7 +280,7 @@ const matchStructuredData = [matchSchema, matchBreadcrumbs, ...matchVideoSchemas
             <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
             <path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="font-semibold" {...dtAttrs(startDate, 'en-GB', TIME_OPTS)}>{matchTime}</span>
+          <span class="font-semibold">{matchTime}</span>
         </div>
         <!-- Home / Away badge -->
         <span
@@ -543,9 +543,4 @@ const matchStructuredData = [matchSchema, matchBreadcrumbs, ...matchVideoSchemas
       </div>
     </div>
   </div>
-
-  <script>
-    import { localizeDates } from '@/lib/dateFormat.client';
-    localizeDates();
-  </script>
 </Base>
