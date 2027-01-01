@@ -9,40 +9,10 @@ import {
   sessionCookieOptions,
 } from '@/lib/descope-server';
 import {
-  LOCALE_COOKIE,
-  type Locale,
-  LOCALE_COOKIE_MAX_AGE as ONE_YEAR_SECONDS,
-  isSameSiteNavigation,
-  prefersDanish,
-  switchLocalePath,
-} from '@/lib/i18n';
-import {
   htmlPageToMarkdown,
   prefersMarkdown,
 } from '@/lib/markdown-negotiation';
 import { PREVIEW_COOKIE, runWithPreview } from '@/lib/preview-context';
-
-// Crawlers must always see the canonical content at the URL they request, never
-// bounced based on Accept-Language — otherwise indexing ends up reflecting the
-// bot's language instead of the page's.
-const BOT_USER_AGENT_PATTERN =
-  /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegrambot|discordbot|slackbot|pinterestbot|ia_archiver|bingpreview/i;
-
-// Machine-readable endpoints (RSS, sitemap, robots, the PostHog ingest proxy) — these have
-// no locale cookie/redirect semantics of their own, but a browser opening one directly
-// still sends `Accept: text/html`, so they'd otherwise be caught by the
-// text/html check below and get 302'd to a locale-switched URL (e.g. bare
-// /feed → /en/feed) that has nothing to do with the visitor's actual intent.
-const NON_LOCALE_ROUTE_PATTERN =
-  /^\/(feed|en\/feed|rss\/[^/]+|sitemap\.xml|robots\.txt|(en\/)?wp-json\/.*|ingest\/.*)$/;
-
-// Article detail pages have independent, per-locale slugs (DA/EN articles are
-// mostly unrelated Strapi entries — see src/pages/nyheder/[slug].astro), so
-// the generic path-prefix swap below (/nyheder/<slug> -> /en/news/<slug>)
-// guesses a slug that usually doesn't exist on the other locale and 404s.
-// These pages resolve the real translation slug themselves and redirect via
-// resolveArticleLocaleRedirect() instead — skip them here.
-const ARTICLE_DETAIL_PATTERN = /^\/(en\/news|nyheder)\/[^/]+\/?$/;
 
 export const onRequest = defineMiddleware(async (context, next) => {
   // Prerendered pages have no live request/cookies to check — and touching
@@ -60,72 +30,15 @@ async function handleRequest(context: APIContext, next: MiddlewareNext) {
   const locale = context.url.pathname.startsWith('/en') ? 'en' : 'da';
   context.locals.locale = locale;
 
-  // First-visit language auto-detection. Scoped to actual page navigations — real
-  // browsers send `Accept: text/html…`, which feeds/sitemap/API routes don't — and
-  // skipped for crawlers (see BOT_USER_AGENT_PATTERN above) and prerendered routes
-  // (request headers aren't meaningful at build time, and static pages can't redirect).
-  const isPageRequest =
-    !context.isPrerendered &&
-    !context.url.pathname.startsWith('/api/') &&
-    !NON_LOCALE_ROUTE_PATTERN.test(context.url.pathname) &&
-    (context.request.headers.get('accept') ?? '').includes('text/html');
-  const isBot =
-    isPageRequest &&
-    BOT_USER_AGENT_PATTERN.test(
-      context.request.headers.get('user-agent') ?? ''
-    );
-
-  const isArticleDetail = ARTICLE_DETAIL_PATTERN.test(context.url.pathname);
-
-  if (isPageRequest && !isBot) {
-    const cookieLocale = context.cookies.get(LOCALE_COOKIE)?.value;
-
-    if (!cookieLocale) {
-      // First visit ever, no stored preference — auto-detect from Accept-Language.
-      if (locale === 'da' && !isArticleDetail) {
-        const acceptLanguage =
-          context.request.headers.get('accept-language') ?? '';
-        if (!prefersDanish(acceptLanguage)) {
-          context.cookies.set(LOCALE_COOKIE, 'en', {
-            path: '/',
-            maxAge: ONE_YEAR_SECONDS,
-          });
-          const targetPath = switchLocalePath(context.url.pathname, 'en');
-          return context.redirect(`${targetPath}${context.url.search}`, 302);
-        }
-      }
-    } else if (
-      cookieLocale !== locale &&
-      !isArticleDetail &&
-      !isSameSiteNavigation(context)
-    ) {
-      // Returning visitor landing fresh (bookmark, typed URL, external link) on
-      // a page whose implied locale doesn't match their stored preference —
-      // honor the stored preference instead of silently reverting it. Danish
-      // has no URL prefix, so every unprefixed page looks identical to a bare
-      // first-visit; without this, re-visiting the bare domain after choosing
-      // English would fall through to the sync below and silently overwrite
-      // the cookie back to 'da'. In-site navigations (LangSwitch, internal
-      // links) are excluded so an explicit manual switch always wins.
-      const targetPath = switchLocalePath(
-        context.url.pathname,
-        cookieLocale as Locale
-      );
-      return context.redirect(`${targetPath}${context.url.search}`, 302);
-    }
-
-    // Keeps the cookie in sync with whatever locale is actually being served — this
-    // is what makes a manual switch via LangSwitch stick, overriding whatever the
-    // stored preference previously was. Skipped when it already matches: writing
-    // Set-Cookie on every request defeats CDN caching of the s-maxage headers pages
-    // set below, even on requests where the cookie wouldn't actually change.
-    if (cookieLocale !== locale) {
-      context.cookies.set(LOCALE_COOKIE, locale, {
-        path: '/',
-        maxAge: ONE_YEAR_SECONDS,
-      });
-    }
-  }
+  // Every URL serves its own canonical locale's content, always — no redirect
+  // and no cookie-based override, based on Accept-Language or otherwise (see
+  // LocaleSuggestionBanner.astro for the dismissible, click-to-switch
+  // alternative). That gives up routing a visitor to their preferred
+  // language on their very first hit, in exchange for correctness that holds
+  // regardless of cookies, headers, or CDN cache state: Googlebot (or anyone
+  // else) always sees the canonical Danish content at a Danish URL, a cached
+  // response is safe to serve to any visitor, and the locale only changes
+  // when someone actually clicks a language link.
 
   // Descope session validation for auth-gated routes
   const GATED_PATHS = [
