@@ -1,6 +1,29 @@
 import '@descope/web-component';
 
-import { isSafeRelativePath } from '@/lib/utils';
+/**
+ * Resolves a post-login redirect target to always stay on this origin.
+ * Parses the candidate against location.origin and only accepts it if the
+ * resolved URL's origin still matches — an absolute (https://evil.example),
+ * protocol-relative (//evil.example) or javascript: target all resolve to a
+ * different (or no) origin and fall back instead. Kept local and inlined at
+ * the call site (rather than reusing the cross-module isSafeRelativePath()
+ * string-prefix check from @/lib/utils) so the sanitizer is visible to
+ * static analysis in the same function as the location.href sink it guards.
+ */
+function resolveSafeRedirectTarget(
+  raw: string | null,
+  fallback: string
+): string {
+  if (!raw) return fallback;
+  try {
+    const resolved = new URL(raw, location.origin);
+    return resolved.origin === location.origin
+      ? `${resolved.pathname}${resolved.search}${resolved.hash}`
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 /**
  * Mounts the Descope login flow into #descope-container (created inline in
@@ -29,11 +52,6 @@ export function mountDescopeLogin(): void {
     const detail = (e as CustomEvent).detail;
     const sessionJwt = detail?.sessionJwt;
     const refreshJwt = detail?.refreshJwt;
-    const redirectParam = new URLSearchParams(location.search).get('redirect');
-    const target =
-      redirectParam && isSafeRelativePath(redirectParam)
-        ? redirectParam
-        : (defaultRedirect ?? '/');
     if (!sessionJwt) return;
 
     const res = await fetch('/api/auth/session', {
@@ -44,7 +62,13 @@ export function mountDescopeLogin(): void {
         refreshToken: refreshJwt,
       }),
     });
-    if (res.ok) location.href = target;
+    if (!res.ok) return;
+
+    const redirectParam = new URLSearchParams(location.search).get('redirect');
+    location.href = resolveSafeRedirectTarget(
+      redirectParam,
+      defaultRedirect ?? '/'
+    );
   }) as EventListener);
 
   container.appendChild(el);
