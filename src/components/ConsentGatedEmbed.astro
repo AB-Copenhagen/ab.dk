@@ -1,0 +1,106 @@
+---
+import type { Locale } from '@/lib/i18n';
+
+interface Props {
+  embedHtml: string;
+  platform: 'instagram' | 'twitter' | 'youtube' | 'facebook' | 'tiktok';
+  locale?: Locale;
+}
+
+const { embedHtml, platform, locale = 'da' } = Astro.props;
+
+const PLATFORM_LABEL: Record<Props['platform'], string> = {
+  instagram: 'Instagram',
+  twitter: 'Twitter/X',
+  youtube: 'YouTube',
+  facebook: 'Facebook',
+  tiktok: 'TikTok',
+};
+
+const t = {
+  da: {
+    message: (platformLabel: string) =>
+      `Dette opslag er indlejret fra ${platformLabel} og kræver samtykke til markedsførings- og mediecookies.`,
+    enable: 'Aktiver og se opslag',
+    viewDirect: 'Se opslaget direkte',
+  },
+  en: {
+    message: (platformLabel: string) =>
+      `This post is embedded from ${platformLabel} and requires consent for marketing/media cookies.`,
+    enable: 'Enable and view post',
+    viewDirect: 'View the post directly',
+  },
+}[locale];
+
+// A plain link to the original post, shown in the pre-consent placeholder —
+// nearly every platform's embed snippet includes a visible "View this post
+// on X" anchor, which is the one thing besides the loader script that makes
+// the snippet meaningful before it's revealed.
+const fallbackHref = embedHtml.match(/href="([^"]+)"/)?.[1] ?? null;
+
+const uid = `cge-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<div class="consent-gated-embed relative" data-uid={uid} data-platform={platform}>
+  <div class="cge-placeholder flex flex-col items-center justify-center gap-3 px-6 py-10 text-center bg-[#F5F5F3] rounded-lg">
+    <p class="text-[#333] text-sm max-w-[40ch]">{t.message(PLATFORM_LABEL[platform])}</p>
+    <button
+      type="button"
+      class="cge-enable font-black text-sm px-5 py-2.5 bg-ab-green text-white tracking-[-0.01em] hover:opacity-90 transition-opacity"
+    >
+      {t.enable}
+    </button>
+    {fallbackHref && (
+      <a href={fallbackHref} target="_blank" rel="noopener noreferrer" class="text-xs text-[#6B7280] underline">
+        {t.viewDirect}
+      </a>
+    )}
+  </div>
+  <div class="cge-content hidden" set:html={embedHtml} />
+</div>
+
+<script>
+  import { onConsentChange } from '@/lib/consent-gate-client';
+
+  const LOADER_SRC: Record<string, string> = {
+    instagram: 'https://www.instagram.com/embed.js',
+    twitter: 'https://platform.twitter.com/widgets.js',
+    tiktok: 'https://www.tiktok.com/embed.js',
+  };
+
+  function ensureLoaderScript(platform: string): void {
+    const src = LOADER_SRC[platform];
+    if (!src) return; // youtube/facebook iframes render from their own src, no loader needed
+    if (document.querySelector(`script[data-embed-loader="${platform}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    script.dataset.embedLoader = platform;
+    document.body.appendChild(script);
+  }
+
+  document.querySelectorAll<HTMLElement>('.consent-gated-embed').forEach((wrapper) => {
+    const platform = wrapper.dataset.platform;
+    if (!platform) return;
+
+    const placeholder = wrapper.querySelector<HTMLElement>('.cge-placeholder');
+    const content = wrapper.querySelector<HTMLElement>('.cge-content');
+    const enableBtn = wrapper.querySelector<HTMLButtonElement>('.cge-enable');
+    if (!placeholder || !content) return;
+
+    function reveal() {
+      if (!content) return;
+      content.querySelectorAll<HTMLIFrameElement>('iframe[data-src]').forEach((iframe) => {
+        if (!iframe.src) iframe.src = iframe.dataset.src ?? '';
+      });
+      content?.classList.remove('hidden');
+      placeholder?.classList.add('hidden');
+      if (platform) ensureLoaderScript(platform);
+    }
+
+    onConsentChange('marketing', reveal);
+    enableBtn?.addEventListener('click', () => {
+      (window as unknown as { abOpenCookieSettings?: () => void }).abOpenCookieSettings?.();
+    });
+  });
+</script>

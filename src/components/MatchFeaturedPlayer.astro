@@ -13,7 +13,7 @@ const t = {
   en: { eyebrow: 'Squad spotlight' },
 }[locale];
 
-const squad = await getSquadPlayers(locale).catch(() => []);
+const squad = (await getSquadPlayers(locale).catch(() => [])).filter((p) => !p.joining);
 const player = squad.length > 0 ? squad[Math.floor(Math.random() * squad.length)] : null;
 const href =
   player?.id != null

@@ -77,11 +77,12 @@ setCdnCacheHeaders(Astro.response.headers);
           <li><strong>Google Analytics / Google Tag Manager</strong> — anonymized website usage statistics; the script loads on every visit, but only sets cookies and full tracking once you consent to statistics cookies (see sections 2.1 and 8)</li>
           <li><strong>PostHog</strong> (United States) — product analytics, once you consent to statistics cookies</li>
           <li><strong>YouTube / Google</strong> — embedded videos on ABTV (requires consent to marketing/media cookies)</li>
-          <li><strong>Strapi/Wasabi</strong> — storage of editorial content and images on the website</li>
+          <li><strong>Instagram, Twitter/X, Facebook, TikTok</strong> — embedded social posts on some match pages (requires consent to marketing/media cookies; not shown at all until you consent)</li>
+          <li><strong>Strapi/Wasabi</strong> — storage of editorial content, images, and video on the website</li>
           <li><strong>Vercel</strong> — technical operation and hosting of the website</li>
         </ul>
         <p>
-          Some images on the site (player and team photos, shop product photos) are served directly from our data providers' own hosts rather than from ab.dk — SI Sports' CloudFront CDN, and Shopify's CDN — meaning your browser contacts those hosts directly when a page with those images loads.
+          Some images and video on the site are served directly from our data providers' own hosts rather than from ab.dk, meaning your browser contacts those hosts directly when the page loads: player and team photos from SI Sports' CloudFront CDN, shop product photos from Shopify's CDN, and homepage hero videos from our media storage provider, Wasabi (technically necessary so the video can be scrubbed/seeked in your browser).
         </p>
         <p>
           Where a processor stores or processes data outside the EU/EEA, we ensure the transfer is supported by appropriate safeguards, such as the European Commission's Standard Contractual Clauses (SCCs).
@@ -193,6 +194,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>YouTube / Google</td>
                 <td>Playback of embedded videos on ABTV</td>
                 <td>Up to 8 months, set by Google</td>
+                <td>Marketing &amp; media</td>
+              </tr>
+              <tr>
+                <td>Various</td>
+                <td>Instagram, Twitter/X, Facebook, TikTok</td>
+                <td>Embedded social posts on some match pages — not loaded at all until you consent</td>
+                <td>Set by the respective platform</td>
                 <td>Marketing &amp; media</td>
               </tr>
             </tbody>

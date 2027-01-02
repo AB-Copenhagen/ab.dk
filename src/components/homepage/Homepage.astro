@@ -89,9 +89,11 @@ const positionOrder: Record<string, number> = {
   midfielder: 2,
   forward: 3,
 };
-const sortedPlayers = [...players].sort(
-  (a, b) => (positionOrder[a.position] ?? 4) - (positionOrder[b.position] ?? 4)
-);
+const sortedPlayers = [...players]
+  .filter((p) => !p.joining)
+  .sort(
+    (a, b) => (positionOrder[a.position] ?? 4) - (positionOrder[b.position] ?? 4)
+  );
 
 const upcomingEvents = events
   .filter((e: any) => new Date(e.startDate) >= now)

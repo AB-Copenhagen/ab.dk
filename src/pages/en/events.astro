@@ -136,7 +136,7 @@ function fmtEventTime(d: string) {
         <div class="flex flex-col gap-0 divide-y divide-[#F0F0F0]">
           {upcomingHome.map((event) => {
             const opponent = event.awayId === abConfig.teamId ? event.homeName : event.awayName;
-            const venue = event.properties?.venueName ?? 'Gladsaxe Stadion';
+            const venue = event.properties?.venueName ?? 'Gladsaxe Stadium';
             return (
               <div class="group relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 py-6 hover:bg-[#FAFAFA] transition-colors -mx-4 px-4">
                 <a href={`/en/match/${event.eventId}`} class="absolute inset-0 z-0" aria-label={`View match: AB 1889 vs ${opponent}`} />
@@ -199,7 +199,7 @@ function fmtEventTime(d: string) {
     <div class="max-w-7xl mx-auto px-8 lg:px-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <p class="font-black text-[0.65rem] uppercase tracking-[0.14em] text-ab-neon mb-2">Private Events</p>
-        <h2 class="font-black text-white text-[clamp(1.4rem,3vw,2.2rem)] tracking-[-0.04em] leading-tight">Host your event at Gladsaxe Stadion</h2>
+        <h2 class="font-black text-white text-[clamp(1.4rem,3vw,2.2rem)] tracking-[-0.04em] leading-tight">Host your event at Gladsaxe Stadium</h2>
         <p class="text-white/70 text-[0.95rem] mt-2 max-w-[44ch]">Our Knud Lundberg Lounge and The Mad Owl Pub are available for conferences, dinners and private events.</p>
       </div>
       <a
