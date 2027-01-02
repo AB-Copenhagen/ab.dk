@@ -223,42 +223,42 @@ setCdnCacheHeaders(Astro.response.headers);
           {
             title: 'Logo',
             assets: [
-              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-crest.svg', size: '39 KB' },
-              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-crest-white.svg', size: '21 KB' },
-              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-crest-color.png', size: '228 KB' },
-              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-crest-white.png', size: '160 KB' },
-              { variant: 'Print-ready', format: 'PDF', file: '/downloads/brand/ab-crest.pdf', size: '160 KB' },
-              { variant: 'Vector for print', format: 'EPS', file: '/downloads/brand/ab-crest.eps', size: '441 KB' },
+              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-crest.svg', size: '39 KB', preview: '/downloads/brand/ab-crest.svg' },
+              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-crest-white.svg', size: '21 KB', preview: '/downloads/brand/ab-crest-white.svg' },
+              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-crest-color.png', size: '228 KB', preview: '/downloads/brand/ab-crest.svg' },
+              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-crest-white.png', size: '160 KB', preview: '/downloads/brand/ab-crest-white.svg' },
+              { variant: 'Print-ready', format: 'PDF', file: '/downloads/brand/ab-crest.pdf', size: '160 KB', preview: '/downloads/brand/ab-crest.svg' },
+              { variant: 'Vector for print', format: 'EPS', file: '/downloads/brand/ab-crest.eps', size: '441 KB', preview: '/downloads/brand/ab-crest.svg' },
             ],
           },
           {
             title: 'Monogram',
             assets: [
-              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-monogram-color.svg', size: '4 KB' },
-              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-monogram-white.svg', size: '5 KB' },
-              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-monogram-color.png', size: '196 KB' },
-              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-monogram-white.png', size: '164 KB' },
-              { variant: 'CMYK master', format: 'AI', file: '/downloads/brand/ab-monogram.ai', size: '1.1 MB' },
+              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-monogram-color.svg', size: '4 KB', preview: '/downloads/brand/ab-monogram-color.svg' },
+              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-monogram-white.svg', size: '5 KB', preview: '/downloads/brand/ab-monogram-white.svg' },
+              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-monogram-color.png', size: '196 KB', preview: '/downloads/brand/ab-monogram-color.svg' },
+              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-monogram-white.png', size: '164 KB', preview: '/downloads/brand/ab-monogram-white.svg' },
+              { variant: 'CMYK master', format: 'AI', file: '/downloads/brand/ab-monogram.ai', size: '1.1 MB', preview: '/downloads/brand/ab-monogram-color.svg' },
             ],
           },
           {
             title: 'Logo and Monogram',
             assets: [
-              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-logo-monogram-color.svg', size: '30 KB' },
-              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-logo-monogram-white.svg', size: '51 KB' },
-              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-logo-monogram-color.png', size: '814 KB' },
-              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-logo-monogram-white.png', size: '459 KB' },
+              { variant: 'Colour', format: 'SVG', file: '/downloads/brand/ab-logo-monogram-color.svg', size: '30 KB', preview: '/downloads/brand/ab-logo-monogram-color.svg' },
+              { variant: 'White', format: 'SVG', file: '/downloads/brand/ab-logo-monogram-white.svg', size: '51 KB', preview: '/downloads/brand/ab-logo-monogram-white.svg' },
+              { variant: 'Colour', format: 'PNG', file: '/downloads/brand/ab-logo-monogram-color.png', size: '814 KB', preview: '/downloads/brand/ab-logo-monogram-color.svg' },
+              { variant: 'White', format: 'PNG', file: '/downloads/brand/ab-logo-monogram-white.png', size: '459 KB', preview: '/downloads/brand/ab-logo-monogram-white.svg' },
             ],
           },
           {
             title: 'Miscellaneous',
             assets: [
-              { variant: 'Colorway', format: 'PDF', file: '/downloads/brand/ab-colorway.pdf', size: '94 KB' },
-              { variant: 'Pattern', format: 'SVG', file: '/downloads/brand/ab-pattern.svg', size: '21 KB' },
-              { variant: 'Pattern', format: 'AI', file: '/downloads/brand/ab-pattern.ai', size: '1.2 MB' },
+              { variant: 'Colorway', format: 'PDF', file: '/downloads/brand/ab-colorway.pdf', size: '94 KB', preview: null },
+              { variant: 'Pattern', format: 'SVG', file: '/downloads/brand/ab-pattern.svg', size: '21 KB', preview: '/downloads/brand/ab-pattern.svg' },
+              { variant: 'Pattern', format: 'AI', file: '/downloads/brand/ab-pattern.ai', size: '1.2 MB', preview: '/downloads/brand/ab-pattern.svg' },
             ],
           },
-        ] as { title: string; assets: { variant: string; format: string; file: string; size: string }[] }[]).map((group, i) => (
+        ] as { title: string; assets: { variant: string; format: string; file: string; size: string; preview: string | null }[] }[]).map((group, i) => (
           <div class={i > 0 ? 'mt-10 pt-10 border-t border-gray-200' : ''}>
             <h4 class="font-black text-[1.1rem] tracking-[-0.02em] text-ab-black mb-5 uppercase">{group.title}</h4>
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -268,9 +268,20 @@ setCdnCacheHeaders(Astro.response.headers);
                   download
                   class="group flex items-center gap-4 p-5 rounded-lg border border-gray-200 bg-white hover:border-ab-green hover:bg-ab-green/5 transition-colors no-underline"
                 >
-                  <div class="shrink-0 w-11 h-11 rounded-md bg-ab-black flex items-center justify-center">
-                    <span class="font-black text-[0.6rem] text-ab-neon tracking-[0.08em] uppercase">{asset.format}</span>
-                  </div>
+                  {asset.preview ? (
+                    <div
+                      class:list={[
+                        'shrink-0 w-11 h-11 rounded-md flex items-center justify-center p-2',
+                        asset.preview.includes('-white') ? 'bg-ab-black' : 'bg-[#F2F2F0]',
+                      ]}
+                    >
+                      <img src={asset.preview} alt="" aria-hidden="true" class="max-w-full max-h-full object-contain" />
+                    </div>
+                  ) : (
+                    <div class="shrink-0 w-11 h-11 rounded-md bg-ab-black flex items-center justify-center">
+                      <span class="font-black text-[0.6rem] text-ab-neon tracking-[0.08em] uppercase">{asset.format}</span>
+                    </div>
+                  )}
                   <div class="flex-1 min-w-0">
                     <div class="font-black text-ab-black text-[0.95rem] leading-tight">{asset.variant}</div>
                     <div class="font-black text-[#999] text-[0.72rem] tracking-[0.08em] uppercase mt-0.5">{asset.format}</div>
