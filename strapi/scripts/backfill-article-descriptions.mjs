@@ -6,29 +6,44 @@
  * space ("kl. 19.00.Efter at have...") and a hard mid-word/mid-sentence
  * truncation. migrate-wp.mjs itself was already fixed for any future
  * migration run; this repairs the ~182 rows it already wrote before that
- * fix, by re-fetching each article's original WordPress source and
- * re-deriving `description` with the corrected logic.
+ * fix.
  *
- * Safety: a row is only overwritten when re-running the OLD (buggy) logic
- * against the freshly-fetched WP source reproduces exactly what's
- * currently stored in Strapi — i.e. we can positively confirm this row is
- * still the untouched migration artifact, not something an editor has
- * since hand-edited (AGENTS.md doesn't document editors doing this for
- * articles, but there's no reason to risk it). Anything else is left
- * alone and logged for manual review.
+ * Source of truth: the article's own `content` field (Strapi's Blocks
+ * format), NOT a re-fetch from the original WordPress site — that site no
+ * longer exists (or at least can't be relied on to still serve the exact
+ * content a 2+ year old migration saw). `content` was migrated separately
+ * via htmlToBlocks(), which stores one discrete block per source <p>/<h*>
+ * element rather than flattening everything into a single string — so it
+ * was never subject to the paragraph-joining bug `description` has, and is
+ * a safe, self-contained, already-in-Strapi source of the real text.
+ *
+ * This does mean a `description` that WordPress built from a genuinely
+ * separate, hand-written `excerpt.rendered` (rather than falling back to
+ * `content.rendered`, which is what migrate-wp.mjs did whenever no excerpt
+ * existed) can't be perfectly reconstructed — there's no way to recover
+ * wording that only ever lived in that now-gone excerpt field. See the
+ * "is this actually derived from `content`" check below: anything that
+ * doesn't look like a prefix of the article's own body is left alone and
+ * logged, not guessed at.
+ *
+ * Safety: a row is only overwritten when stripping all whitespace from its
+ * current `description` yields a string that is a literal prefix of the
+ * article's whitespace-stripped full body text (from `content`) — i.e. we
+ * can positively confirm the stored text really is drawn from this
+ * article's own real, already-published body, just mis-spaced and/or
+ * hard-truncated, not a distinct excerpt or something an editor has since
+ * hand-written. Anything else is left alone and logged for manual review.
  *
  * Usage:
  *   STRAPI_TOKEN=<token> node strapi/scripts/backfill-article-descriptions.mjs
  *
  * Options (env vars):
  *   STRAPI_URL    default http://127.0.0.1:1337
- *   WP_URL        default https://ab.dk
  *   LOCALE        da|en (default: both, run sequentially)
  *   DRY_RUN=1     print what would change without writing to Strapi
  */
 
 const STRAPI = process.env.STRAPI_URL ?? 'http://127.0.0.1:1337';
-const WP_BASE = process.env.WP_URL ?? 'https://ab.dk';
 const TOKEN = process.env.STRAPI_TOKEN;
 const DRY_RUN = process.env.DRY_RUN === '1';
 const LOCALES = process.env.LOCALE ? [process.env.LOCALE] : ['da', 'en'];
@@ -60,12 +75,10 @@ async function withRetry(fn, label, attempts = 5, baseDelayMs = 4000) {
   throw lastErr;
 }
 
+// Defensive only — htmlToBlocks() already decoded named entities into real
+// characters at migration time, so block text shouldn't contain raw entities,
+// but this costs nothing if one slipped through.
 function decodeEntities(str) {
-  // &amp; is decoded last, not first: decoding it first would turn a
-  // legitimately double-escaped "&amp;lt;" (i.e. literal text meant to read
-  // as "&lt;") into "&lt;", which every later rule here would then decode a
-  // second time into a literal "<" — turning safe, escaped-twice source text
-  // into a real tag character (CodeQL js/double-escaping).
   return str
     .replace(/&#8217;/g, '\u2019')
     .replace(/&#8216;/g, '\u2018')
@@ -81,45 +94,37 @@ function decodeEntities(str) {
     .replace(/&amp;/g, '&');
 }
 
-// A single regex pass over "<[^>]+>" can be incomplete: stripping one tag
-// can expose a new one (e.g. "<<script>script>" → "<script>" after one pass)
-// — CodeQL's js/incomplete-multi-character-sanitization. Looping to a fixed
-// point closes that gap without changing behavior on the real WP HTML this
-// actually runs against, which never contains adversarially nested tags.
-// `replacement` is '' for htmlToPlainBuggy (reproducing the historical bug
-// exactly — no space left behind) and ' ' for htmlToPlainFixed (the actual
-// fix for that bug).
-function stripTags(html, replacement) {
-  let prev;
-  let next = html;
-  do {
-    prev = next;
-    next = prev.replace(/<[^>]+>/g, replacement);
-  } while (next !== prev);
-  return next;
+// Strapi Blocks: an array of nodes, each either a leaf with `text` or a
+// container with `children` (paragraphs, headings, list items, links, bold/
+// italic marks, etc). Recursively collects each top-level block's own text
+// as one array entry — never concatenated across blocks here, so the caller
+// decides how blocks get joined (this is exactly the paragraph-joining bug
+// from BUG-9, deliberately kept as a caller-level decision below).
+function nodeText(node) {
+  if (typeof node?.text === 'string') return node.text;
+  if (Array.isArray(node?.children)) return node.children.map(nodeText).join('');
+  return '';
 }
 
-// The pre-fix version from migrate-wp.mjs, kept here only to recognize an
-// untouched migration artifact — never used to derive a value we write.
-function htmlToPlainBuggy(html, max = MAX_LEN) {
-  if (!html) return '';
-  const plain = decodeEntities(
-    stripTags(html.replace(/<br\s*\/?>/gi, ' '), '')
-      .replace(/\[&hellip;\]/g, '\u2026')
-      .trim()
-  );
-  return plain.length > max ? plain.slice(0, max - 1) + '\u2026' : plain;
+function blocksToParts(blocks) {
+  if (!Array.isArray(blocks)) return [];
+  return blocks.map(nodeText).map((t) => decodeEntities(t).trim()).filter(Boolean);
 }
 
-// The current, fixed version (kept in sync with migrate-wp.mjs's htmlToPlain()).
-function htmlToPlainFixed(html, max = MAX_LEN) {
-  if (!html) return '';
-  const plain = decodeEntities(
-    stripTags(html, ' ')
-      .replace(/\[&hellip;\]/g, '\u2026')
-      .replace(/\s+/g, ' ')
-      .trim()
-  );
+// Full, untruncated plain text of the article body, with a real space
+// between every block — used only to check whether a stored `description`
+// is actually drawn from this text (see module doc comment), never directly
+// written anywhere.
+function blocksToFullText(blocks) {
+  return blocksToParts(blocks).join(' ');
+}
+
+// The corrected derivation: same idea as migrate-wp.mjs's fixed
+// htmlToPlain(), but from already-clean block text instead of raw HTML —
+// there's no tag-stripping step here at all, so no HTML-sanitization class
+// of issue applies.
+function blocksToPlainFixed(blocks, max = MAX_LEN) {
+  const plain = blocksToFullText(blocks).replace(/\s+/g, ' ').trim();
   if (plain.length <= max) return plain;
   const cut = plain.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(' ');
@@ -127,36 +132,8 @@ function htmlToPlainFixed(html, max = MAX_LEN) {
   return `${trimmed}\u2026`;
 }
 
-// ── WordPress ──────────────────────────────────────────────────────────────
-
-function wpBaseFor(locale) {
-  // Danish is WPML's unprefixed default language (/wp-json/...), English (and
-  // any other secondary locale) is served under a /{locale}/ prefix — same
-  // convention as backfill-original-published-at.mjs.
-  return WP_BASE + (locale === 'da' ? '' : `/${locale}`) + '/wp-json/wp/v2';
-}
-
-async function wpGetSourceBySlug(locale, slug) {
-  const url = new URL(`${wpBaseFor(locale)}/posts`);
-  url.searchParams.set('slug', slug);
-  url.searchParams.set('_fields', 'excerpt,content');
-  const [post] = await withRetry(async () => {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`WP post ${slug} → ${res.status}`);
-    return res.json();
-  }, `WP post ${slug}`);
-  if (!post) return null;
-  return post.excerpt?.rendered ?? post.content?.rendered ?? '';
-}
-
-const OTHER_LOCALE = { da: 'en', en: 'da' };
-
-// Some articles were stamped with the *other* locale's WP slug during the
-// original migration (see backfill-original-published-at.mjs) — same fallback.
-async function wpGetSourceBySlugAnyLocale(locale, slug) {
-  const direct = await wpGetSourceBySlug(locale, slug);
-  if (direct) return direct;
-  return wpGetSourceBySlug(OTHER_LOCALE[locale], slug);
+function stripWhitespace(s) {
+  return s.replace(/\s+/g, '');
 }
 
 // ── Strapi ─────────────────────────────────────────────────────────────────
@@ -171,6 +148,7 @@ async function* strapiListArticles(locale, pageSize = 50) {
     url.searchParams.set('pagination[pageSize]', String(pageSize));
     url.searchParams.set('fields[0]', 'slug');
     url.searchParams.set('fields[1]', 'description');
+    url.searchParams.set('fields[2]', 'content');
     const json = await withRetry(async () => {
       const res = await fetch(url, { headers: authHeader });
       if (!res.ok) throw new Error(`Strapi articles page ${page} → ${res.status}`);
@@ -204,7 +182,7 @@ async function backfillLocale(locale) {
   let checked = 0,
     updated = 0,
     noDescription = 0,
-    noWpMatch = 0,
+    noContent = 0,
     notMigrationArtifact = 0,
     alreadyCorrect = 0,
     failed = 0;
@@ -224,23 +202,25 @@ async function backfillLocale(locale) {
       noDescription++;
       continue;
     }
+    if (!article.content?.length) {
+      noContent++;
+      console.warn(`  ⚠ no content blocks, left as-is: ${article.slug}`);
+      continue;
+    }
     try {
-      const wpSource = await wpGetSourceBySlugAnyLocale(locale, article.slug);
-      if (!wpSource) {
-        noWpMatch++;
-        console.warn(`  ⚠ no WP match, left as-is: ${article.slug}`);
-        continue;
-      }
+      const fullText = blocksToFullText(article.content);
+      const descNoWS = stripWhitespace(article.description.replace(/\u2026$/, ''));
+      const fullNoWS = stripWhitespace(fullText);
 
-      const expectedBuggy = htmlToPlainBuggy(wpSource);
-      if (expectedBuggy !== article.description) {
-        // Either never affected by the bug, or hand-edited since — don't
-        // touch it either way.
+      if (!fullNoWS.startsWith(descNoWS)) {
+        // Not a prefix of the article's own body — either a genuinely
+        // separate WP excerpt we can no longer recover, or hand-edited
+        // since. Don't guess; leave it for manual review either way.
         notMigrationArtifact++;
         continue;
       }
 
-      const corrected = htmlToPlainFixed(wpSource);
+      const corrected = blocksToPlainFixed(article.content);
       if (corrected === article.description) {
         alreadyCorrect++;
         continue;
@@ -260,19 +240,19 @@ async function backfillLocale(locale) {
     }
     if (checked % 25 === 0) {
       process.stdout.write(
-        `  ...${checked} checked (${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noWpMatch} unmatched, ${noDescription} no description, ${failed} failed)\n`
+        `  ...${checked} checked (${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed)\n`
       );
     }
   }
 
   console.log(
-    `  Done: ${checked} checked, ${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noWpMatch} unmatched, ${noDescription} no description, ${failed} failed.`
+    `  Done: ${checked} checked, ${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed.`
   );
 }
 
 async function main() {
   console.log(DRY_RUN ? '=== DRY RUN ===' : '=== Backfill article descriptions (BUG-9) ===');
-  console.log(`Strapi: ${STRAPI}  |  WP: ${WP_BASE}  |  Locales: ${LOCALES.join(', ')}`);
+  console.log(`Strapi: ${STRAPI}  |  Locales: ${LOCALES.join(', ')}`);
   for (const locale of LOCALES) {
     await backfillLocale(locale);
   }
