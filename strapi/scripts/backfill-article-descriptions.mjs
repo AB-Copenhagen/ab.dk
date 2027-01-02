@@ -61,8 +61,12 @@ async function withRetry(fn, label, attempts = 5, baseDelayMs = 4000) {
 }
 
 function decodeEntities(str) {
+  // &amp; is decoded last, not first: decoding it first would turn a
+  // legitimately double-escaped "&amp;lt;" (i.e. literal text meant to read
+  // as "&lt;") into "&lt;", which every later rule here would then decode a
+  // second time into a literal "<" — turning safe, escaped-twice source text
+  // into a real tag character (CodeQL js/double-escaping).
   return str
-    .replace(/&amp;/g, '&')
     .replace(/&#8217;/g, '\u2019')
     .replace(/&#8216;/g, '\u2018')
     .replace(/&#8220;/g, '\u201c')
@@ -73,7 +77,26 @@ function decodeEntities(str) {
     .replace(/&quot;/g, '"')
     .replace(/&#039;/g, "'")
     .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
+// A single regex pass over "<[^>]+>" can be incomplete: stripping one tag
+// can expose a new one (e.g. "<<script>script>" → "<script>" after one pass)
+// — CodeQL's js/incomplete-multi-character-sanitization. Looping to a fixed
+// point closes that gap without changing behavior on the real WP HTML this
+// actually runs against, which never contains adversarially nested tags.
+// `replacement` is '' for htmlToPlainBuggy (reproducing the historical bug
+// exactly — no space left behind) and ' ' for htmlToPlainFixed (the actual
+// fix for that bug).
+function stripTags(html, replacement) {
+  let prev;
+  let next = html;
+  do {
+    prev = next;
+    next = prev.replace(/<[^>]+>/g, replacement);
+  } while (next !== prev);
+  return next;
 }
 
 // The pre-fix version from migrate-wp.mjs, kept here only to recognize an
@@ -81,9 +104,7 @@ function decodeEntities(str) {
 function htmlToPlainBuggy(html, max = MAX_LEN) {
   if (!html) return '';
   const plain = decodeEntities(
-    html
-      .replace(/<br\s*\/?>/gi, ' ')
-      .replace(/<[^>]+>/g, '')
+    stripTags(html.replace(/<br\s*\/?>/gi, ' '), '')
       .replace(/\[&hellip;\]/g, '\u2026')
       .trim()
   );
@@ -94,8 +115,7 @@ function htmlToPlainBuggy(html, max = MAX_LEN) {
 function htmlToPlainFixed(html, max = MAX_LEN) {
   if (!html) return '';
   const plain = decodeEntities(
-    html
-      .replace(/<[^>]+>/g, ' ')
+    stripTags(html, ' ')
       .replace(/\[&hellip;\]/g, '\u2026')
       .replace(/\s+/g, ' ')
       .trim()
