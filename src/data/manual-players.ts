@@ -10,7 +10,8 @@ export interface ManualPlayer {
   id: number;
   name: string;
   position: PlayerPosition;
-  shirtNumber: number;
+  /** Omit for an announced signing who hasn't been assigned a number yet. */
+  shirtNumber?: number;
   /**
    * The player's real SI-assigned id, when SI already has a profile for them
    * (i.e. `/players/{siPlayerId}/profile` resolves) even though SI's team
@@ -28,6 +29,13 @@ export interface ManualPlayer {
   formerClubs?: string;
   bio?: { da: string; en: string };
   quote?: { da: string; en: string };
+  /**
+   * Set for an announced signing who hasn't actually joined the squad yet —
+   * shown with a "Joining" badge instead of the usual squad-card treatment,
+   * and excluded from squad-count structured data. Remove this field (not
+   * just flip it) once the player has actually joined.
+   */
+  status?: 'joining';
 }
 
 export const MANUAL_PLAYERS: ManualPlayer[] = [
@@ -56,6 +64,23 @@ export const MANUAL_PLAYERS: ManualPlayer[] = [
     shirtNumber: 17,
     birthDate: '2004-06-28',
   },
+  // Announced 2026-12-11, not yet joined the squad — no shirt number or
+  // birth date assigned yet. Remove `status: 'joining'` (and add a real
+  // shirt number) once they've actually joined.
+  {
+    id: -4,
+    name: 'Koen Blommestijn',
+    position: 'forward',
+    countryName: { da: 'Hollandsk', en: 'Dutch' },
+    status: 'joining',
+  },
+  {
+    id: -5,
+    name: 'Gideon Granström',
+    position: 'midfielder',
+    countryName: { da: 'Svensk', en: 'Swedish' },
+    status: 'joining',
+  },
 ];
 
 export function findManualPlayer(id: number): ManualPlayer | undefined {
@@ -68,8 +93,9 @@ export function manualPlayersAsSIPlayers(): SIPlayer[] {
     id: p.id,
     name: p.name,
     position: p.position,
-    shirtNumber: p.shirtNumber,
+    shirtNumber: p.shirtNumber ?? null,
     birthDate: p.birthDate ?? null,
     country: null,
+    joining: p.status === 'joining',
   }));
 }
