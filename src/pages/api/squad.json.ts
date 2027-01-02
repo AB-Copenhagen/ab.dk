@@ -35,6 +35,7 @@ export const GET: APIRoute = async ({ url }) => {
       birthDate: p.birthDate,
       url: `https://ab.dk/${playerPath}/${getPlayerSlug(p.id, p.name)}`,
       photo: p.hidePhoto ? null : p.photoUrl,
+      joining: p.joining ?? false,
     })),
     staff: staff.map((s) => ({
       name: s.name,
