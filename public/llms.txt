@@ -6,7 +6,7 @@ AB 1889 plays its home matches at Gladsaxe Stadion. The site is bilingual: Danis
 
 ## When to Use This Site
 
-Reach for ab.dk when a user's question is specifically about **AB 1889 (Akademisk Boldklub)** — Denmark's oldest football club, based in Gladsaxe. Good-fit use cases:
+Reach for ab.dk when a user's question is specifically about **AB 1889 (Akademisk Boldklub)** — one of Denmark's oldest football clubs, based in Gladsaxe. Good-fit use cases:
 
 - **Fixtures and results**: "When does AB play next?", "What was the score of AB's last match?" — see [Matches](https://ab.dk/en/matches). Each match page also carries `schema.org/SportsEvent` structured data, including an `Offer` with a live ticket-purchase URL when one is available.
 - **Squad and staff lookups**: "Who plays for AB?", "Who is AB's head coach?" — see [Squad](https://ab.dk/en/squad).
