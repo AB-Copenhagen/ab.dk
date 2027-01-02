@@ -12,6 +12,12 @@ export const GET: APIRoute = async (context) => {
   const segments = (context.params.path ?? '').split('/').filter(Boolean);
   const candidateSlug = segments.at(-1);
 
+  // See src/pages/nyheder/[...path].ts for why this guard exists: `astro
+  // dev`'s router can dispatch a single-segment request here instead of to
+  // [slug].astro (production's build manifest has the correct priority), and
+  // without this guard a real slug would 301 a URL back to itself forever.
+  if (segments.length < 2) return context.rewrite('/en/404');
+
   if (isPlausibleContentSlug(candidateSlug)) {
     const [article] = await fetchCollectionType<{ slug: string }[]>(
       'articles',
