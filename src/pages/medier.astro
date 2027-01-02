@@ -33,6 +33,22 @@ const contacts: Contact[] = [
   },
 ];
 
+interface FactSheetItem {
+  label: string;
+  value: string;
+}
+
+// Sammensat af fakta, der allerede er offentliggjort andre steder på ab.dk
+// (stadionsiden, brand guide) — ikke nye påstande.
+const factSheet: FactSheetItem[] = [
+  { label: 'Stiftet', value: '1889' },
+  { label: 'Fulde navn', value: 'Akademisk Boldklub (AB)' },
+  { label: 'Hjemmebane', value: 'Gladsaxe Stadion, Gladsaxevej 202, 2860 Søborg (siden 1930)' },
+  { label: 'Stadionkapacitet', value: '13.507 (7.707 siddepladser)' },
+  { label: 'Nuværende liga', value: 'Betinia Liga (2. division)' },
+  { label: 'Klubfarver', value: 'Grøn, beige, neongrøn' },
+];
+
 interface Resource {
   title: string;
   body: string;
@@ -91,6 +107,23 @@ const resources: Resource[] = [
           </div>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Fakta -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="inline-flex items-center mb-8 bg-ab-beige rounded-full py-[7px] px-[18px]">
+        <span class="font-black text-[0.75rem] text-[#111] tracking-[0.1em] uppercase">Fakta</span>
+      </div>
+      <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {factSheet.map((item) => (
+          <div class="bg-white border border-[#E5E7EB] p-6">
+            <dt class="font-black text-[0.65rem] uppercase tracking-[0.1em] text-ab-green mb-1.5">{item.label}</dt>
+            <dd class="text-[0.95rem] text-[#333] leading-snug">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
