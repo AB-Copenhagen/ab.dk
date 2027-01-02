@@ -33,6 +33,7 @@ const daToEn: Record<string, string> = {
   '/privatlivspolitik': '/privacy-policy',
   '/returpolitik': '/refund-and-returns-policy',
   '/tilgaengelighed': '/accessibility',
+  '/billetter': '/tickets',
   '/slet-profil': '/delete-profile',
 };
 
