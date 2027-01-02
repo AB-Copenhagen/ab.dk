@@ -1290,13 +1290,15 @@ const heroSlides: HeroSlide[] = [
         <div
           class="absolute inset-0 bg-linear-to-t from-black/55 to-transparent">
         </div>
-        <div class="absolute left-4 top-4 flex items-start justify-between">
-          <a
-            class="vivenu-btn btn btn-md btn-green"
-            href="https://billet.ab.dk/?useEmbed=true">
-            {translate(locale, 'buyTickets')}
-          </a>
-        </div>
+        {abHome && (
+          <div class="absolute left-4 top-4 flex items-start justify-between">
+            <a
+              class="vivenu-btn btn btn-md btn-green"
+              href="https://billet.ab.dk/?useEmbed=true">
+              {translate(locale, 'buyTickets')}
+            </a>
+          </div>
+        )}
       </div>
 
       <!-- Next match card -->
@@ -1312,6 +1314,9 @@ const heroSlides: HeroSlide[] = [
                 style="font-size:clamp(1.75rem,3vw,2.1875rem)">
                 {translate(locale, 'nextMatch')}
               </h2>
+              <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-black bg-ab-beige rounded-full px-2.5 py-1 shrink-0">
+                {abHome ? translate(locale, 'homeTeam') : translate(locale, 'awayTeam')}
+              </span>
               {nextMatchIsCup && nextMatch && (
                 <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-black bg-ab-beige rounded-full px-2.5 py-1 shrink-0">
                   {cupTournamentLabel(nextMatch, locale)}
@@ -1319,48 +1324,59 @@ const heroSlides: HeroSlide[] = [
               )}
             </div>
             <div class="flex items-center justify-between gap-4 flex-1">
-              <div class="flex flex-col items-center gap-2 shrink-0 w-[76px]">
-                <Img
-                  src="/images/ab-logo-alt.png"
-                  alt="AB"
-                  width="81"
-                  height="81"
-                  class="size-[81px] object-contain"
-                />
-                <span class="text-sm font-normal text-white text-center tracking-[-0.02em]">
-                  AB
-                </span>
-              </div>
-              <div class="flex flex-col items-center text-center text-white flex-1 min-w-0">
-                {matchDateStr && nextMatch && (
-                  <p class="text-lg font-normal tracking-[-0.02em]">
-                    {matchDateStr}
-                  </p>
-                )}
-                {matchTimeStr && nextMatch && (
-                  <p class="text-lg font-black tracking-[-0.02em]">
-                    {matchTimeStr}
-                  </p>
-                )}
-              </div>
-              <div class="flex flex-col items-center gap-2 shrink-0 w-[76px]">
-                {oppLogo ? (
-                  <img
-                    src={oppLogo}
-                    alt={opponent}
-                    width="81"
-                    height="81"
-                    class="size-[81px] object-contain"
-                  />
-                ) : (
-                  <div class="size-[81px] rounded-full flex items-center justify-center text-sm font-black bg-white/10 text-white">
-                    {opponent.slice(0, 2).toUpperCase()}
+              {(abHome
+                ? [
+                    { name: 'AB', logo: '/images/ab-logo-alt.png', isAb: true },
+                    { name: opponent, logo: oppLogo, isAb: false },
+                  ]
+                : [
+                    { name: opponent, logo: oppLogo, isAb: false },
+                    { name: 'AB', logo: '/images/ab-logo-alt.png', isAb: true },
+                  ]
+              ).map((side, i) => (
+                <>
+                  {i === 1 && (
+                    <div class="flex flex-col items-center text-center text-white flex-1 min-w-0">
+                      {matchDateStr && nextMatch && (
+                        <p class="text-lg font-normal tracking-[-0.02em]">
+                          {matchDateStr}
+                        </p>
+                      )}
+                      {matchTimeStr && nextMatch && (
+                        <p class="text-lg font-black tracking-[-0.02em]">
+                          {matchTimeStr}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  <div class="flex flex-col items-center gap-2 shrink-0 w-[76px]">
+                    {side.isAb ? (
+                      <Img
+                        src={side.logo!}
+                        alt="AB"
+                        width="81"
+                        height="81"
+                        class="size-[81px] object-contain"
+                      />
+                    ) : side.logo ? (
+                      <img
+                        src={side.logo}
+                        alt={side.name}
+                        width="81"
+                        height="81"
+                        class="size-[81px] object-contain"
+                      />
+                    ) : (
+                      <div class="size-[81px] rounded-full flex items-center justify-center text-sm font-black bg-white/10 text-white">
+                        {side.name.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                    <span class="text-sm font-normal text-center text-white tracking-[-0.02em] leading-tight">
+                      {side.name}
+                    </span>
                   </div>
-                )}
-                <span class="text-sm font-normal text-center text-white tracking-[-0.02em] leading-tight">
-                  {opponent}
-                </span>
-              </div>
+                </>
+              ))}
             </div>
           </a>
         )

@@ -39,14 +39,14 @@ interface Resource {
   cta?: { label: string; href: string };
 }
 
+// Pressekittet (historik, fakta om klubben, officielle udtalelser) er ikke
+// skrevet endnu, så det er udeladt helt i stedet for at vise et "Kommer
+// snart"-løfte (CONTENT-2) — tilføj det igen, når den tekst findes.
 const resources: Resource[] = [
   {
-    title: 'Fuldt pressekit',
-    body: 'Historik, fakta om klubben og officielle udtalelser.',
-  },
-  {
-    title: 'Billeder og assets',
-    body: 'Logoer, holdfotos og billeder fra Gladsaxe Stadion.',
+    title: 'Logoer og assets',
+    body: 'Officielle klublogoer i farve og hvid, til print og web.',
+    cta: { label: 'Download logoer →', href: '/brand#download' },
   },
   {
     title: 'Brand guide',

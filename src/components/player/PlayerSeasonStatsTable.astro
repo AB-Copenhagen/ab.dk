@@ -13,11 +13,12 @@ if (rows.length === 0) {
   return null;
 }
 
-const widgetTitle = translate(locale, 'latestResults').replace(/\n/g, ' ');
+const widgetTitle = translate(locale, 'careerStatistics');
 
 const columns = [
   { key: 'season', label: translate(locale, 'season'), align: 'left' as const },
   { key: 'team', label: translate(locale, 'team'), align: 'left' as const },
+  { key: 'appearances', label: translate(locale, 'appearances'), align: 'left' as const },
   { key: 'goals', label: translate(locale, 'goals'), align: 'left' as const },
   { key: 'assists', label: translate(locale, 'assists'), align: 'left' as const },
   { key: 'yellowCards', label: translate(locale, 'yellowCards'), align: 'left' as const },
@@ -44,6 +45,7 @@ const columns = [
           <tr class={i % 2 === 0 ? 'widget-row-even' : 'widget-row-odd'}>
             <td class="widget-td py-4 px-4 font-black whitespace-nowrap">{row.seasonName}</td>
             <td class="widget-td py-4 px-4 text-right whitespace-nowrap">{row.teamName}</td>
+            <td class="widget-td py-4 px-4 tabular-nums whitespace-nowrap">{row.appearances}</td>
             <td class="widget-td py-4 px-4 text-center tabular-nums whitespace-nowrap">{row.goals}</td>
             <td class="widget-td py-4 px-4 tabular-nums whitespace-nowrap">{row.assists}</td>
             <td class="widget-td py-4 px-4 tabular-nums whitespace-nowrap">{row.yellowCards}</td>
