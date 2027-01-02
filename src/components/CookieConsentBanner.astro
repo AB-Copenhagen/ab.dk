@@ -22,7 +22,7 @@ const t = {
     functionalTitle: 'Funktionelle',
     functionalDesc: 'Live kampstatistik og billetkøb (Vivenu, SI Sports).',
     statisticsTitle: 'Statistik',
-    statisticsDesc: 'Google Analytics (via Google Tag Manager) — anonymiseret statistik om brug af hjemmesiden.',
+    statisticsDesc: 'Google Analytics (via Google Tag Manager) — anonymiseret statistik om brug af hjemmesiden. PostHog — statistik om brug af hjemmesiden.',
     marketingTitle: 'Markedsføring & medier',
     marketingDesc: 'Indlejrede YouTube-videoer fra ABTV.',
   },
@@ -40,7 +40,7 @@ const t = {
     functionalTitle: 'Functional',
     functionalDesc: 'Live match stats and ticket purchasing (Vivenu, SI Sports).',
     statisticsTitle: 'Statistics',
-    statisticsDesc: 'Google Analytics (via Google Tag Manager) — anonymized website usage statistics.',
+    statisticsDesc: 'Google Analytics (via Google Tag Manager) — anonymized website usage statistics. PostHog — website usage statistics.',
     marketingTitle: 'Marketing & media',
     marketingDesc: 'Embedded YouTube videos on ABTV.',
   },
@@ -144,6 +144,7 @@ const privacyHref = locale === 'en' ? '/en/privacy-policy' : '/privatlivspolitik
 <script>
   import { CONSENT_COOKIE_NAME, CONSENT_MAX_AGE_DAYS, parseConsent } from '@/lib/consent';
   import type { ConsentState } from '@/lib/consent';
+  import { clearWithdrawnConsentStorage } from '@/lib/consent-gate-client';
 
   function readCookie(name: string): string | undefined {
     const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
@@ -151,11 +152,15 @@ const privacyHref = locale === 'en' ? '/en/privacy-policy' : '/privatlivspolitik
   }
 
   function writeConsent(state: Omit<ConsentState, 'ts'>) {
+    const previous = parseConsent(readCookie(CONSENT_COOKIE_NAME));
     const value: ConsentState = { ...state, necessary: true, ts: Date.now() };
     const encoded = encodeURIComponent(JSON.stringify(value));
     const maxAge = CONSENT_MAX_AGE_DAYS * 24 * 60 * 60;
     document.cookie = `${CONSENT_COOKIE_NAME}=${encoded}; path=/; max-age=${maxAge}; SameSite=Lax`;
     window.dispatchEvent(new CustomEvent('ab:consent-updated', { detail: value }));
+    // Runs after the event so opt-out/consent-denied handlers fire first; reload (if any
+    // category was withdrawn) then picks up that settled state on the next page load.
+    clearWithdrawnConsentStorage(previous, value);
   }
 
   const banner = document.getElementById('ab-cookie-consent');
