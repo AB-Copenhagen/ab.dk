@@ -131,6 +131,20 @@ export const legacyRedirects = {
   // would hit the exact same self-redirect bug as /nyheder above: `[...path]`
   // also matches zero extra segments, so it swallowed bare /partnere itself
   // and sent it to the homepage instead of rendering the partners page.)
+  //
+  // SEO-5: exact-match redirects for partner slugs unified to a name-based
+  // canonical form (previously auto-generated placeholders like `partner-3`,
+  // or mismatched between da/en for the same partner — see AGENTS.md's
+  // Partner section). These are exact entries, not wildcards, so the
+  // self-redirect bug above doesn't apply.
+  '/partnere/partner': to('/partnere/capio-privathospital'),
+  '/partnere/partner-1': to('/partnere/bryggeriet-kolster'),
+  '/partnere/partner-2': to('/partnere/the-carbon-lab'),
+  '/partnere/partner-3': to('/partnere/purple-social'),
+  '/partnere/partner-4': to('/partnere/ejendomsmaeglerfirmaet-john-frandsen'),
+  '/partnere/partner-5': to('/partnere/bagsvaerd-lakdrids'),
+  '/partnere/2talRevision': to('/partnere/2tal-revision'),
+  '/partnere/partner-6': to('/partnere/echo-you'),
   '/klubfaellesskabet/[...path]': toTemp('/'),
   '/nordicbet-liga/organisation/[...path]': toTemp('/'),
   // "Klubben" (the club) WP section — no clear 1:1 new-site destination for
@@ -215,6 +229,13 @@ export const legacyRedirects = {
   // section's note: /en/partners has its own `[slug].astro` dynamic route,
   // and a wildcard redirect here would swallow bare /en/partners itself via
   // the same self-redirect bug documented above for /nyheder.
+  //
+  // SEO-5: same partner-slug unification as the Danish section above.
+  '/en/partners/partner': to('/en/partners/nordsjaelland-sportsfysioterapi'),
+  '/en/partners/partner-1': to('/en/partners/signatur-kitchen'),
+  '/en/partners/partner-2': to('/en/partners/soundboks'),
+  '/en/partners/partner-3': to('/en/partners/frisor-c'),
+  '/en/partners/kolster-brewery': to('/en/partners/bryggeriet-kolster'),
   '/en/history-of-our-products': toTemp('/en/products'),
 };
 
