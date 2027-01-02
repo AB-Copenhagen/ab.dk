@@ -35,6 +35,7 @@ const daToEn: Record<string, string> = {
   '/tilgaengelighed': '/accessibility',
   '/billetter': '/tickets',
   '/akademiet': '/academy',
+  '/ab-i-udlandet': '/ab-abroad',
   '/slet-profil': '/delete-profile',
 };
 
