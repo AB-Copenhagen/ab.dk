@@ -292,7 +292,7 @@ export const t: Record<Locale, Record<string, string>> = {
     calendar: 'Calendar',
     calendarDayLabels: 'M,T,W,T,F,S,S',
     monthSchedule: 'Schedule',
-    seeAllEvents: 'See All Events',
+    seeAllEvents: 'See All Matches',
     prevMonth: 'Previous month',
     nextMonth: 'Next month',
     date: 'Date',
