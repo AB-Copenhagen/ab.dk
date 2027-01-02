@@ -71,11 +71,12 @@ setCdnCacheHeaders(Astro.response.headers);
           <li><strong>Google Analytics / Google Tag Manager</strong> — anonymiseret statistik om brug af hjemmesiden; scriptet indlæses ved alle besøg, men sætter kun cookies og fuld sporing, hvis du giver samtykke til statistik-cookies (se afsnit 2.1 og 8)</li>
           <li><strong>PostHog</strong> (USA) — produktanalyse, når du har givet samtykke til statistik-cookies</li>
           <li><strong>YouTube / Google</strong> — indlejrede videoer på ABTV (kræver samtykke til markedsførings- og mediecookies)</li>
-          <li><strong>Strapi/Wasabi</strong> — opbevaring af redaktionelt indhold og billeder på hjemmesiden</li>
+          <li><strong>Instagram, Twitter/X, Facebook, TikTok</strong> — indlejrede opslag fra sociale medier på udvalgte kampsider (kræver samtykke til markedsførings- og mediecookies; vises slet ikke, før du giver samtykke)</li>
+          <li><strong>Strapi/Wasabi</strong> — opbevaring af redaktionelt indhold, billeder og video på hjemmesiden</li>
           <li><strong>Vercel</strong> — teknisk drift og hosting af hjemmesiden</li>
         </ul>
         <p>
-          Nogle billeder på hjemmesiden (spiller- og holdfotos, produktbilleder fra butikken) leveres direkte fra vores dataleverandørers egne servere i stedet for fra ab.dk — SI Sports' CloudFront-CDN og Shopifys CDN — hvilket betyder, at din browser kontakter disse servere direkte, når en side med disse billeder indlæses.
+          Nogle billeder og videoer på hjemmesiden leveres direkte fra vores dataleverandørers egne servere i stedet for fra ab.dk, hvilket betyder, at din browser kontakter disse servere direkte, når siden indlæses: spiller- og holdfotos fra SI Sports' CloudFront-CDN, produktbilleder fra Shopifys CDN, og forsidens hero-videoer fra vores medielager, Wasabi (teknisk nødvendigt, så videoen kan spoles frem og tilbage i din browser).
         </p>
         <p>
           Hvor en databehandler opbevarer eller behandler data uden for EU/EØS, sikrer vi, at overførslen er understøttet af passende garantier, f.eks. EU-Kommissionens standardkontraktbestemmelser (SCC).
@@ -187,6 +188,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>YouTube / Google</td>
                 <td>Afspilning af indlejrede videoer på ABTV</td>
                 <td>Op til 8 måneder, fastsat af Google</td>
+                <td>Markedsføring &amp; medier</td>
+              </tr>
+              <tr>
+                <td>Diverse</td>
+                <td>Instagram, Twitter/X, Facebook, TikTok</td>
+                <td>Indlejrede opslag fra sociale medier på udvalgte kampsider — indlæses slet ikke, før du giver samtykke</td>
+                <td>Fastsat af den enkelte platform</td>
                 <td>Markedsføring &amp; medier</td>
               </tr>
             </tbody>
