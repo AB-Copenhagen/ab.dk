@@ -39,14 +39,14 @@ interface Resource {
   cta?: { label: string; href: string };
 }
 
+// The Press Kit (club history, key facts, official statements) isn't written
+// yet, so it's omitted entirely rather than shown as a "Coming soon" promise
+// (CONTENT-2) — add it back once that copy exists.
 const resources: Resource[] = [
   {
-    title: 'Full Press Kit',
-    body: 'Club history, key facts, and official statements.',
-  },
-  {
-    title: 'Assets',
-    body: 'Logos, squad photos, and imagery from Gladsaxe Stadion.',
+    title: 'Logos & Assets',
+    body: 'Official club logos in colour and white, for print and web.',
+    cta: { label: 'Download logos →', href: '/en/brand#download' },
   },
   {
     title: 'Brand Guide',

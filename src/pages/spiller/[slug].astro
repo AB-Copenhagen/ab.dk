@@ -245,17 +245,15 @@ const playerStructuredData = [personSchema, playerBreadcrumbs];
 
         <!-- Left: Player Bio + Quote -->
         <div>
-          <h2 class="font-black text-xl mb-4 text-[#111]">Spillerprofil</h2>
-          {cmsPlayer?.bio ? (
-            <div class="space-y-4">
-              {cmsPlayer.bio.split('\n\n').filter(Boolean).map(para => (
-                <p class="text-[#444] leading-[1.75] text-[0.9375rem]">{para}</p>
-              ))}
-            </div>
-          ) : (
-            <p class="text-[#aaa] text-[0.875rem] leading-[1.7]">
-              Spillerprofil tilføjes snart.
-            </p>
+          {cmsPlayer?.bio && (
+            <>
+              <h2 class="font-black text-xl mb-4 text-[#111]">Spillerprofil</h2>
+              <div class="space-y-4">
+                {cmsPlayer.bio.split('\n\n').filter(Boolean).map(para => (
+                  <p class="text-[#444] leading-[1.75] text-[0.9375rem]">{para}</p>
+                ))}
+              </div>
+            </>
           )}
           <PlayerInstagram instagramUrl={cmsPlayer?.instagramUrl} />
           {cmsPlayer?.quote && (
