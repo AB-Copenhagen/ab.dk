@@ -127,9 +127,7 @@ const quickLinks = [
     </style>
   )}
 
-  {DESCOPE_PROJECT_ID && (
-    <script is:inline src="https://unpkg.com/@descope/user-profile-widget@0.14.3/dist/index.js"></script>
-  )}
+  {DESCOPE_PROJECT_ID && <script>import '@descope/user-profile-widget';</script>}
 
   <script>
     document.getElementById('sidebar-logout-btn')?.addEventListener('click', async () => {

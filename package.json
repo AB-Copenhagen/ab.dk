@@ -19,6 +19,8 @@
     "@aws-sdk/client-s3": "^3.1176.0",
     "@datum-cloud/strapi-revalidate": "^0.3.0",
     "@descope/node-sdk": "^2.12.1",
+    "@descope/user-profile-widget": "0.14.3",
+    "@descope/web-component": "3.70.7",
     "@resvg/resvg-js": "^2.6.2",
     "@strapi/blocks-react-renderer": "^1.0.2",
     "@strapi/client": "^1.6.0",
