@@ -26,13 +26,28 @@
  * doesn't look like a prefix of the article's own body is left alone and
  * logged, not guessed at.
  *
- * Safety: a row is only overwritten when stripping all whitespace from its
- * current `description` yields a string that is a literal prefix of the
- * article's whitespace-stripped full body text (from `content`) — i.e. we
- * can positively confirm the stored text really is drawn from this
- * article's own real, already-published body, just mis-spaced and/or
- * hard-truncated, not a distinct excerpt or something an editor has since
- * hand-written. Anything else is left alone and logged for manual review.
+ * Safety is a two-part check, and a row is only touched when BOTH hold:
+ *
+ *  1. The stored `description` actually exhibits the bug's narrow, visible
+ *     symptom — sentence-ending punctuation (or a closing quote/paren)
+ *     directly touching the next sentence's capital letter, with zero
+ *     whitespace between ("kl. 19.00.Efter..."). Normal prose always has a
+ *     space there; this is what two paragraphs concatenated with no
+ *     separator actually looks like. An earlier version of this script
+ *     skipped this check and instead treated ANY description that was a
+ *     prefix of the article's own body as a bug artifact — but a
+ *     deliberately short, hand-written description that simply quotes the
+ *     article's own opening sentence(s) is *also* a prefix of the body, and
+ *     that version ended up needlessly lengthening hundreds of
+ *     already-correct descriptions in production before this was caught.
+ *  2. Stripping all whitespace from `description` yields a string that is a
+ *     literal prefix of the article's whitespace-stripped full body text
+ *     (from `content`) — positive confirmation the stored text really is
+ *     drawn from this article's own real, already-published body, not a
+ *     distinct excerpt or something an editor has since hand-written.
+ *
+ * Anything that doesn't satisfy both is left alone and logged for manual
+ * review, not guessed at.
  *
  * Usage:
  *   STRAPI_TOKEN=<token> node strapi/scripts/backfill-article-descriptions.mjs
@@ -136,6 +151,14 @@ function stripWhitespace(s) {
   return s.replace(/\s+/g, '');
 }
 
+// The narrow, visible symptom of BUG-9 itself — see module doc comment.
+// Deliberately doesn't match a bare lowercase letter directly followed by an
+// uppercase one (e.g. "iPhone") — normal prose always has a space there, but
+// so do a handful of real brand names, and false-firing on production data
+// once already is reason enough to stay conservative and accept missing the
+// rare true positive that doesn't end a paragraph in punctuation or a digit.
+const JOIN_BUG_RE = /[0-9.!?…”"')][A-ZÆØÅ]/;
+
 // ── Strapi ─────────────────────────────────────────────────────────────────
 
 async function* strapiListArticles(locale, pageSize = 50) {
@@ -183,6 +206,7 @@ async function backfillLocale(locale) {
     updated = 0,
     noDescription = 0,
     noContent = 0,
+    noBugSignature = 0,
     notMigrationArtifact = 0,
     alreadyCorrect = 0,
     failed = 0;
@@ -205,6 +229,12 @@ async function backfillLocale(locale) {
     if (!article.content?.length) {
       noContent++;
       console.warn(`  ⚠ no content blocks, left as-is: ${article.slug}`);
+      continue;
+    }
+    if (!JOIN_BUG_RE.test(article.description)) {
+      // Doesn't exhibit the bug's actual symptom — don't touch it just
+      // because it happens to be a prefix of the article's own content.
+      noBugSignature++;
       continue;
     }
     try {
@@ -240,13 +270,13 @@ async function backfillLocale(locale) {
     }
     if (checked % 25 === 0) {
       process.stdout.write(
-        `  ...${checked} checked (${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed)\n`
+        `  ...${checked} checked (${updated} updated, ${alreadyCorrect} already correct, ${noBugSignature} no bug signature, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed)\n`
       );
     }
   }
 
   console.log(
-    `  Done: ${checked} checked, ${updated} updated, ${alreadyCorrect} already correct, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed.`
+    `  Done: ${checked} checked, ${updated} updated, ${alreadyCorrect} already correct, ${noBugSignature} no bug signature, ${notMigrationArtifact} not a migration artifact, ${noContent} no content, ${noDescription} no description, ${failed} failed.`
   );
 }
 
