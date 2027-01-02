@@ -47,6 +47,9 @@ setCdnCacheHeaders(Astro.response.headers);
         <p>
           We use Google Analytics (via Google Tag Manager) to collect anonymized statistics about visits and site usage. The Google Tag Manager script loads on every visit, but respects your cookie choice via Google's "Consent Mode": until you consent to statistics cookies, Google only receives anonymous, cookieless signals that cannot be tied to you as a visitor, and no cookies are set on your device. Once you consent, full, cookie-based tracking is activated. Legal basis for the cookie-based tracking: Article 6(1)(a) GDPR (consent). See section 8 for details and how to manage your consent.
         </p>
+        <p>
+          We also use PostHog, a product analytics tool, once you consent to statistics cookies — it is gated behind the same "Statistics" cookie category as Google Analytics and activates together with it. PostHog's data processing takes place in the United States. Legal basis: Article 6(1)(a) GDPR (consent).
+        </p>
 
         <h3>2.2 Contact Form and Event Enquiries</h3>
         <p>
@@ -76,10 +79,14 @@ setCdnCacheHeaders(Astro.response.headers);
           <li><strong>Vivenu</strong> — ticket purchasing and booking (requires consent to functional cookies)</li>
           <li><strong>SI Sports</strong> (dash.si-ab.com) — displaying live match statistics (requires consent to functional cookies)</li>
           <li><strong>Google Analytics / Google Tag Manager</strong> — anonymized website usage statistics; the script loads on every visit, but only sets cookies and full tracking once you consent to statistics cookies (see sections 2.1 and 8)</li>
+          <li><strong>PostHog</strong> (United States) — product analytics, once you consent to statistics cookies</li>
           <li><strong>YouTube / Google</strong> — embedded videos on ABTV (requires consent to marketing/media cookies)</li>
           <li><strong>Strapi/Wasabi</strong> — storage of editorial content and images on the website</li>
           <li><strong>Vercel</strong> — technical operation and hosting of the website</li>
         </ul>
+        <p>
+          Some images on the site (player and team photos, shop product photos) are served directly from our data providers' own hosts rather than from ab.dk — SI Sports' CloudFront CDN, and Shopify's CDN — meaning your browser contacts those hosts directly when a page with those images loads.
+        </p>
         <p>
           Where a processor stores or processes data outside the EU/EEA, we ensure the transfer is supported by appropriate safeguards, such as the European Commission's Standard Contractual Clauses (SCCs).
         </p>
@@ -144,6 +151,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>Necessary</td>
               </tr>
               <tr>
+                <td>ab_popup_seen_*</td>
+                <td>ab.dk (us)</td>
+                <td>Remembers that you've already seen a specific on-site popup, so it isn't shown again right away</td>
+                <td>Varies by popup</td>
+                <td>Necessary</td>
+              </tr>
+              <tr>
                 <td>DS</td>
                 <td>Descope</td>
                 <td>MyAB account login session</td>
@@ -169,6 +183,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>Google Analytics / Google Tag Manager</td>
                 <td>Anonymized statistics about visits and site usage</td>
                 <td>Up to 2 years, set by Google</td>
+                <td>Statistics</td>
+              </tr>
+              <tr>
+                <td>ph_*_posthog</td>
+                <td>PostHog (United States)</td>
+                <td>Product analytics about visits and site usage</td>
+                <td>Set by PostHog</td>
                 <td>Statistics</td>
               </tr>
               <tr>
