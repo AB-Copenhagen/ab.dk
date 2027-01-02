@@ -19,7 +19,7 @@ const DESCOPE_PROJECT_ID = import.meta.env.DESCOPE_PROJECT_ID ?? '';
   <main class="flex min-h-screen items-center justify-center bg-neutral-100 px-4 py-24">
     <div class="w-full max-w-md rounded border border-neutral-200 bg-white p-8">
       {DESCOPE_PROJECT_ID ? (
-        <div id="descope-container"></div>
+        <div id="descope-container" data-project-id={DESCOPE_PROJECT_ID} data-locale="en-US" data-redirect="/en/account/profile"></div>
       ) : (
         <div class="border border-neutral-200 p-6 text-center text-sm text-neutral-500">
           Login requires configuration. Contact AB 1889.
@@ -29,36 +29,9 @@ const DESCOPE_PROJECT_ID = import.meta.env.DESCOPE_PROJECT_ID ?? '';
   </main>
 
   {DESCOPE_PROJECT_ID && (
-    <script is:inline type="module" define:vars={{ DESCOPE_PROJECT_ID }}>
-      import('https://unpkg.com/@descope/web-component@3/dist/index.js').then(() => {
-        const el = document.createElement('descope-wc');
-        el.setAttribute('project-id', DESCOPE_PROJECT_ID);
-        el.setAttribute('flow-id', 'si-app');
-        el.setAttribute('theme', 'light');
-        el.setAttribute('locale', 'en-US');
-        el.addEventListener('success', async (e) => {
-          const sessionJwt = e.detail?.sessionJwt;
-          const refreshJwt = e.detail?.refreshJwt;
-          const redirectParam = new URLSearchParams(location.search).get('redirect');
-          // Block absolute/protocol-relative redirect targets — only ever navigate back into this site.
-          // Keep in sync with isSafeRelativePath() in src/lib/utils.ts — this
-          // is:inline script can't import it.
-          const isSafeRelativePath = (url) => {
-            const normalized = url.replace(/\\/g, '/');
-            return normalized.startsWith('/') && !normalized.startsWith('//');
-          };
-          const target = redirectParam && isSafeRelativePath(redirectParam) ? redirectParam : '/en/account/profile';
-          if (!sessionJwt) return;
-
-          const res = await fetch('/api/auth/session', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ sessionToken: sessionJwt, refreshToken: refreshJwt }),
-          });
-          if (res.ok) location.href = target;
-        });
-        document.getElementById('descope-container')?.appendChild(el);
-      });
+    <script>
+      import { mountDescopeLogin } from '@/lib/descope-login-client';
+      mountDescopeLogin();
     </script>
   )}
 </Base>
