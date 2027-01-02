@@ -63,7 +63,7 @@ if (manualPlayer) {
     bio: manualPlayer.bio?.en,
     quote: manualPlayer.quote?.en,
   };
-  shirtNumber = cmsPlayer?.shirtNumberOverride ?? manualPlayer.shirtNumber;
+  shirtNumber = cmsPlayer?.shirtNumberOverride ?? manualPlayer.shirtNumber ?? null;
 } else {
   try {
     player = await fetchPlayerProfile(playerId, 'en');
