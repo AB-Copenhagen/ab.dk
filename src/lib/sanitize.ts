@@ -38,9 +38,8 @@ export function sanitizeArticleHtml(html: string): string {
   });
 }
 
-// Mirrors vercel.json's CSP frame-src / script-src allowlist — a social embed
-// snippet should only ever need an iframe or loader script from the platform
-// it's actually embedding.
+// Mirrors vercel.json's CSP frame-src allowlist — a social embed snippet
+// should only ever need an iframe from the platform it's actually embedding.
 const EMBED_IFRAME_HOSTNAMES = [
   'www.youtube.com',
   'www.youtube-nocookie.com',
@@ -52,39 +51,29 @@ const EMBED_IFRAME_HOSTNAMES = [
   'www.tiktok.com',
 ];
 
-const EMBED_SCRIPT_HOSTNAMES = [
-  'platform.twitter.com',
-  'www.instagram.com',
-  'connect.facebook.net',
-  'www.tiktok.com',
-];
-
 /**
  * Sanitizes CMS-authored social-embed snippets (Match Content `socialEmbeds`,
  * free-text Instagram/Twitter/YouTube/Facebook/TikTok embed codes — see
  * src/pages/kamp/[slug].astro and src/pages/en/match/[slug].astro). Any Strapi
  * editor can write this field, so it's sanitized the same as article bodies:
- * `<iframe>`/`<script>` are only kept when they point at the embed platform
- * they claim to be, everything else (including inline `<script>` with no src,
- * and `on*` handlers) is stripped.
+ * `<iframe>` is only kept when it points at the embed platform it claims to
+ * be, everything else (including `on*` handlers) is stripped.
+ *
+ * No `<script>` tag is ever allowed through, at any src (PRIV-1): platforms'
+ * own loader scripts (instagram embed.js, twitter widgets.js, etc.) are the
+ * thing that actually fires third-party requests from an otherwise-inert
+ * blockquote/div snippet, so they're loaded client-side only after marketing
+ * consent — see ConsentGatedEmbed.astro, which wraps this function's output.
+ * Likewise every `<iframe src>` is rewritten to `data-src` so it cannot start
+ * loading before that same consent gate reveals it.
  */
 export function sanitizeEmbedHtml(html: string): string {
   return sanitizeHtml(html, {
-    allowedTags: [
-      'iframe',
-      'blockquote',
-      'div',
-      'p',
-      'a',
-      'span',
-      'br',
-      'img',
-      'script',
-    ],
+    allowedTags: ['iframe', 'blockquote', 'div', 'p', 'a', 'span', 'br', 'img'],
     allowedAttributes: {
       '*': ['class', 'style', 'id', 'data-*'],
       iframe: [
-        'src',
+        'data-src',
         'width',
         'height',
         'frameborder',
@@ -95,24 +84,25 @@ export function sanitizeEmbedHtml(html: string): string {
       ],
       blockquote: ['cite'],
       a: ['href', 'target', 'rel'],
-      script: ['src', 'async', 'charset', 'crossorigin'],
       img: ['src', 'alt', 'width', 'height'],
     },
     allowedSchemes: ['https'],
     allowProtocolRelative: true,
     allowedIframeHostnames: EMBED_IFRAME_HOSTNAMES,
-    allowedScriptHostnames: EMBED_SCRIPT_HOSTNAMES,
-    // Required by sanitize-html to permit the (otherwise always-stripped)
-    // `script` tag at all — safe here because allowedScriptHostnames above
-    // still strips any script whose `src` isn't one of the embed platforms'
-    // own loader scripts, including every inline/no-src `<script>`.
-    allowVulnerableTags: true,
     transformTags: {
       a: sanitizeHtml.simpleTransform(
         'a',
         { rel: 'noopener noreferrer' },
         true
       ),
+      // sanitize-html's allowedIframeHostnames checks the `src` attribute
+      // directly, so the src→data-src rename has to happen after that check
+      // — done here via a transform rather than in allowedAttributes, which
+      // would just drop `src` with nothing checking its hostname first.
+      iframe: (tagName, attribs) => {
+        const { src, ...rest } = attribs;
+        return { tagName, attribs: { ...rest, 'data-src': src } };
+      },
     },
   });
 }
