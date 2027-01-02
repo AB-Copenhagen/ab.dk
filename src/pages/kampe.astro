@@ -331,7 +331,7 @@ const seenDates = new Set<string>();
           <section>
             <div class="flex items-baseline gap-3 mb-4 pb-2 border-b-2 border-[#111]">
               <h2 class="font-black uppercase tracking-[-0.01em] text-[#111]" style="font-size:1.05rem;">{month.label}</h2>
-              <span class="text-xs text-[#888] font-medium">{month.matches.length} {month.matches.length === 1 ? 'kamp' : 'kampe'}</span>
+              <span class="text-xs text-[#666] font-medium">{month.matches.length} {month.matches.length === 1 ? 'kamp' : 'kampe'}</span>
             </div>
             <div class="flex flex-col divide-y divide-gray-200 bg-white border border-gray-200 rounded-[4px] overflow-hidden">
               {month.matches.map((event) => {
@@ -376,14 +376,14 @@ const seenDates = new Set<string>();
                     <!-- til banen, som ellers ville konkurrere med den om pladsen. -->
                     <div class="hidden lg:flex flex-col w-[130px] shrink-0 gap-0.5">
                       {isCup ? (
-                        <span class="inline-flex w-fit items-center text-[0.6rem] font-black uppercase tracking-[0.05em] text-ab-green bg-ab-beige rounded-full px-2 py-0.5">
+                        <span class="inline-flex w-fit items-center text-[0.6rem] font-black uppercase tracking-[0.05em] text-ab-black bg-ab-beige rounded-full px-2 py-0.5">
                           {cupTournamentLabel(event, locale)}
                         </span>
                       ) : (
                         <span class="text-[0.65rem] font-bold uppercase tracking-[0.04em] text-[#999]">{translate(locale, 'secondDivision')}</span>
                       )}
-                      <span class="text-[0.65rem] text-[#BBB]">{fmtDate(event.startDate, dateLocale, TIME_OPTS)}</span>
-                      <span class="text-[0.65rem] text-[#BBB] truncate">{venue}</span>
+                      <span class="text-[0.65rem] text-[#666]">{fmtDate(event.startDate, dateLocale, TIME_OPTS)}</span>
+                      <span class="text-[0.65rem] text-[#666] truncate">{venue}</span>
                     </div>
 
                     <!-- Hold — klublogo + navn på hver side af resultatet. Blokken -->
@@ -405,7 +405,7 @@ const seenDates = new Set<string>();
                         ) : score ? (
                           <span class="font-black tabular-nums text-[#111]" style="font-size:0.9rem;">{score}</span>
                         ) : (
-                          <span class="text-[0.65rem] font-bold text-[#BBB]">VS</span>
+                          <span class="text-[0.65rem] font-bold text-[#666]">VS</span>
                         )}
                       </div>
 
