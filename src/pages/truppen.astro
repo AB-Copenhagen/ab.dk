@@ -48,13 +48,17 @@ for (const p of players) {
 }
 
 const squadStructuredData = itemListSchema('AB 1889 Truppen', [
-  ...players.map((p) => ({
-    '@type': 'Person',
-    name: p.name,
-    url: `https://ab.dk/spiller/${getPlayerSlug(p.id, p.name)}`,
-    jobTitle: POSITION_GROUPS[p.position as PositionKey],
-    memberOf: { '@type': 'SportsTeam', name: 'Akademisk Boldklub' },
-  })),
+  // Announced signings who haven't joined yet aren't real squad members —
+  // don't advertise them in structured data.
+  ...players
+    .filter((p) => !p.joining)
+    .map((p) => ({
+      '@type': 'Person',
+      name: p.name,
+      url: `https://ab.dk/spiller/${getPlayerSlug(p.id, p.name)}`,
+      jobTitle: POSITION_GROUPS[p.position as PositionKey],
+      memberOf: { '@type': 'SportsTeam', name: 'Akademisk Boldklub' },
+    })),
   ...staffRoster.map((s) => ({
     '@type': 'Person',
     name: s.name,

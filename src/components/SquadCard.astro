@@ -1,6 +1,7 @@
 ---
 import { getPersonCardSizing } from '@/lib/person-card-sizing';
 import { getPlayerSlug, slugify } from '@/data/player-cms-data';
+import { translate } from '@/lib/i18n';
 
 interface Props {
   player: {
@@ -13,6 +14,8 @@ interface Props {
     photoUrl?: string | null;
     photoFallbackUrl?: string | null;
     photoPosition?: string;
+    /** Announced signing who hasn't joined the squad yet — see ManualPlayer.status. */
+    joining?: boolean;
   };
   locale: 'da' | 'en';
   /** Omit to auto-derive from player.name */
@@ -76,6 +79,13 @@ const playerHref =
   href={playerHref}
   class="squad-card block relative group aspect-[593/503]"
   data-position={player.position}>
+  {
+    player.joining ? (
+      <span class="absolute top-2 left-2 z-20 bg-ab-neon text-[#111] font-black text-[0.6rem] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full">
+        {translate(locale, 'joiningSquad')}
+      </span>
+    ) : null
+  }
   <!-- Position-coloured background rectangle (bottom 84% of card frame) -->
   <div
     class="absolute inset-x-0 bottom-0 transition-all duration-300 group-hover:brightness-110"
