@@ -41,6 +41,9 @@ setCdnCacheHeaders(Astro.response.headers);
         <p>
           Vi bruger Google Analytics (via Google Tag Manager) til at indsamle anonymiseret statistik om besøgstal og brug af hjemmesiden. Google Tag Manager-scriptet indlæses ved hvert besøg, men respekterer dit cookie-valg via Googles "Consent Mode": før du har givet samtykke til statistik-cookies sendes der kun anonyme, cookiefri signaler, som ikke kan henføres til dig som besøgende, og der sættes ingen cookies på din enhed. Giver du samtykke, aktiveres fuld, cookie-baseret sporing. Retsgrundlag for den cookie-baserede sporing: Artikel 6, stk. 1, litra a, GDPR (samtykke). Se afsnit 8 for detaljer og hvordan du styrer dit samtykke.
         </p>
+        <p>
+          Vi bruger også PostHog, et produktanalyseværktøj, når du har givet samtykke til statistik-cookies — det er underlagt samme "Statistik"-cookiekategori som Google Analytics og aktiveres sammen med den. PostHogs databehandling finder sted i USA. Retsgrundlag: Artikel 6, stk. 1, litra a, GDPR (samtykke).
+        </p>
 
         <h3>2.2 Kontaktformular og henvendelser om arrangementer</h3>
         <p>
@@ -70,10 +73,14 @@ setCdnCacheHeaders(Astro.response.headers);
           <li><strong>Vivenu</strong> — billetkøb og -bestilling (kræver samtykke til funktionelle cookies)</li>
           <li><strong>SI Sports</strong> (dash.si-ab.com) — visning af live kampstatistik (kræver samtykke til funktionelle cookies)</li>
           <li><strong>Google Analytics / Google Tag Manager</strong> — anonymiseret statistik om brug af hjemmesiden; scriptet indlæses ved alle besøg, men sætter kun cookies og fuld sporing, hvis du giver samtykke til statistik-cookies (se afsnit 2.1 og 8)</li>
+          <li><strong>PostHog</strong> (USA) — produktanalyse, når du har givet samtykke til statistik-cookies</li>
           <li><strong>YouTube / Google</strong> — indlejrede videoer på ABTV (kræver samtykke til markedsførings- og mediecookies)</li>
           <li><strong>Strapi/Wasabi</strong> — opbevaring af redaktionelt indhold og billeder på hjemmesiden</li>
           <li><strong>Vercel</strong> — teknisk drift og hosting af hjemmesiden</li>
         </ul>
+        <p>
+          Nogle billeder på hjemmesiden (spiller- og holdfotos, produktbilleder fra butikken) leveres direkte fra vores dataleverandørers egne servere i stedet for fra ab.dk — SI Sports' CloudFront-CDN og Shopifys CDN — hvilket betyder, at din browser kontakter disse servere direkte, når en side med disse billeder indlæses.
+        </p>
         <p>
           Hvor en databehandler opbevarer eller behandler data uden for EU/EØS, sikrer vi, at overførslen er understøttet af passende garantier, f.eks. EU-Kommissionens standardkontraktbestemmelser (SCC).
         </p>
@@ -138,6 +145,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>Nødvendig</td>
               </tr>
               <tr>
+                <td>ab_popup_seen_*</td>
+                <td>ab.dk (os selv)</td>
+                <td>Husker at du allerede har set en bestemt pop-up på hjemmesiden, så den ikke vises igen med det samme</td>
+                <td>Varierer fra pop-up til pop-up</td>
+                <td>Nødvendig</td>
+              </tr>
+              <tr>
                 <td>DS</td>
                 <td>Descope</td>
                 <td>Login-session til MyAB-konto</td>
@@ -163,6 +177,13 @@ setCdnCacheHeaders(Astro.response.headers);
                 <td>Google Analytics / Google Tag Manager</td>
                 <td>Anonymiseret statistik om besøgstal og brug af hjemmesiden</td>
                 <td>Op til 2 år, fastsat af Google</td>
+                <td>Statistik</td>
+              </tr>
+              <tr>
+                <td>ph_*_posthog</td>
+                <td>PostHog (USA)</td>
+                <td>Produktanalyse om besøgstal og brug af hjemmesiden</td>
+                <td>Fastsat af PostHog</td>
                 <td>Statistik</td>
               </tr>
               <tr>
