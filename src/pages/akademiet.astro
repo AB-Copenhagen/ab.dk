@@ -1,0 +1,73 @@
+---
+import Base from '@/layouts/Base.astro';
+
+import { setCdnCacheHeaders } from '@/lib/http-cache';
+export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
+---
+
+<Base
+  locale="da"
+  title="AB Akademiet | AB 1889"
+  description="AB Akademiet tilbyder grundlæggende, konkurrencepræget ungdomsfodbold for alle aldre — med en mission om at udvikle spillere til niveauet for ABs førstehold.">
+
+  <!-- Hero -->
+  <div class="bg-ab-black py-16 px-8 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <span class="inline-block font-black text-[0.65rem] uppercase tracking-[0.14em] text-ab-neon mb-5">Ungdom</span>
+      <h1 class="font-black text-white leading-none text-[clamp(3.5rem,9vw,7rem)] tracking-[-0.04em]">AB Akademiet</h1>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="bg-white py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="inline-flex items-center mb-8 bg-ab-beige rounded-full py-[7px] px-[18px]">
+        <span class="font-black text-[0.75rem] text-[#111] tracking-[0.1em] uppercase">Ungdomsfodbold i AB</span>
+      </div>
+      <div class="max-w-3xl space-y-5 text-[#333]" style="font-size:clamp(1rem,1.6vw,1.1875rem);line-height:1.7">
+        <p>AB Akademiet tilbyder grundlæggende, konkurrencepræget ungdomsfodbold. Vi konkurrerer i den næsthøjeste division, og vores mission er at udvikle og levere unge spillere til niveauet for ABs førstehold — eller højere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- For every age group -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        For alle aldre
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666]" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>AB Akademiet samler ungdomshold i alle aldre — fra de yngste årgange og op til vores U19-hold. Undervejs har de mest talentfulde spillere mulighed for at rykke op i et mere konkurrencepræget spor, der sigter mod ABs førstehold.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to join -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        Sådan bliver dit barn en del af AB
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666]" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>Ungdomsfodbolden i AB hører under vores moderklub, AB Gladsaxe, som træner på Skovdiget 1, 2880 Bagsværd. Nye spillere er altid velkomne til at møde træneren og holdet til et par prøvetræninger, inden de melder sig ind.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="max-w-2xl bg-white border border-[#E5E7EB] p-7">
+        <h2 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] mb-3">Spørgsmål om Akademiet?</h2>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed mb-2">
+          Skriv til <a href="mailto:simon@abfodbold.dk" class="font-bold text-ab-green">Simon Andresen</a> med spørgsmål om AB Akademiet.
+        </p>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed">
+          For indmeldelse og generelle spørgsmål om AB Gladsaxe, skriv til <a href="mailto:info@abgladsaxe.dk" class="font-bold text-ab-green">info@abgladsaxe.dk</a>, eller se vores <a href="/kontakt" class="font-bold text-ab-green">kontaktoplysninger</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</Base>

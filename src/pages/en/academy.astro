@@ -1,0 +1,73 @@
+---
+import Base from '@/layouts/Base.astro';
+
+import { setCdnCacheHeaders } from '@/lib/http-cache';
+export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
+---
+
+<Base
+  locale="en"
+  title="AB Academy | AB 1889"
+  description="AB Academy offers foundational, competitive youth football for every age group — with a mission to develop players to the level of AB's Men's First Team.">
+
+  <!-- Hero -->
+  <div class="bg-ab-black py-16 px-8 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <span class="inline-block font-black text-[0.65rem] uppercase tracking-[0.14em] text-ab-neon mb-5">Youth</span>
+      <h1 class="font-black text-white leading-none text-[clamp(3.5rem,9vw,7rem)] tracking-[-0.04em]">AB Academy</h1>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="bg-white py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="inline-flex items-center mb-8 bg-ab-beige rounded-full py-[7px] px-[18px]">
+        <span class="font-black text-[0.75rem] text-[#111] tracking-[0.1em] uppercase">Youth football at AB</span>
+      </div>
+      <div class="max-w-3xl space-y-5 text-[#333]" style="font-size:clamp(1rem,1.6vw,1.1875rem);line-height:1.7">
+        <p>AB's Academy offers foundational, competitive youth football. Competing at the second highest division, our mission is to develop and supply young players for the level of AB's Men's First Team — or higher.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- For every age group -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        For every age group
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666]" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>AB Academy runs youth teams across every age group — from the youngest years through our U19 squad. Along the way, the most talented players get the opportunity to move into a more competitive track aimed at AB's Men's First Team.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to join -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        How your child can join AB
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666]" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>Youth football at AB sits under our mother club, AB Gladsaxe, who train at Skovdiget 1, 2880 Bagsværd. New players are always welcome to meet the coach and the team for a few trial sessions before signing up.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="max-w-2xl bg-white border border-[#E5E7EB] p-7">
+        <h2 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] mb-3">Questions about the Academy?</h2>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed mb-2">
+          Email <a href="mailto:simon@abfodbold.dk" class="font-bold text-ab-green">Simon Andresen</a> with questions about AB Academy.
+        </p>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed">
+          For enrollment and general questions about AB Gladsaxe, email <a href="mailto:info@abgladsaxe.dk" class="font-bold text-ab-green">info@abgladsaxe.dk</a>, or see our <a href="/en/contact" class="font-bold text-ab-green">contact details</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</Base>

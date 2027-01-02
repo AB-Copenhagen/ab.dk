@@ -34,6 +34,7 @@ const daToEn: Record<string, string> = {
   '/returpolitik': '/refund-and-returns-policy',
   '/tilgaengelighed': '/accessibility',
   '/billetter': '/tickets',
+  '/akademiet': '/academy',
   '/slet-profil': '/delete-profile',
 };
 
