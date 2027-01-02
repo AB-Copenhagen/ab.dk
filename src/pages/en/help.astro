@@ -1,0 +1,184 @@
+---
+import AppStoreBadges from '@/components/myab/AppStoreBadges.astro';
+import Base from '@/layouts/Base.astro';
+import { faqPageSchema, type FaqItem } from '@/lib/structured-data';
+import { fetchFaqEntries } from '@/lib/strapi/client';
+
+import { setCdnCacheHeaders } from '@/lib/http-cache';
+export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
+
+interface QuickLink {
+  title: string;
+  body: string;
+  cta: { label: string; href: string; external?: boolean };
+}
+
+const quickLinks: QuickLink[] = [
+  {
+    title: 'Login and account',
+    body: 'Log in or create an account to access MyAB, your tickets, and your membership.',
+    cta: { label: 'Go to account →', href: '/en/account' },
+  },
+  {
+    title: 'Tickets',
+    body: 'Buy single match tickets or season passes for home games, and see prices.',
+    cta: { label: 'See the tickets page →', href: '/en/tickets' },
+  },
+  {
+    title: 'Membership',
+    body: "Compare MyAB tiers, and see what's included with your membership.",
+    cta: { label: 'See MyAB →', href: '/en/myab' },
+  },
+  {
+    title: 'Shop',
+    body: 'Kits and fan merchandise — AB Store is our official web shop.',
+    cta: { label: 'Visit AB Store →', href: 'https://shop.ab.dk', external: true },
+  },
+];
+
+// Fallback copy, used until CMS entries are published for that category (or if
+// Strapi is unreachable) — same precedence as /en/myab's own FAQ section. The
+// "myab" fallback here deliberately mirrors en/myab.astro's FALLBACK_FAQ_ITEMS,
+// since there's no shared content type to join the two pages' CMS reads on.
+const FALLBACK_BY_CATEGORY: Record<'myab' | 'tickets' | 'merchandise', FaqItem[]> = {
+  myab: [
+    {
+      question: 'How do I create a membership?',
+      answer:
+        "Create a profile here on ab.dk or in the MyAB app, and choose the tier that suits you — Starter, Plus, or Premium. The app comes included as part of your membership, whichever tier you start with.",
+    },
+    {
+      question: 'Can I change my tier later?',
+      answer: 'Yes. You can upgrade or downgrade your membership at any time from your account — the change takes effect from your next billing period.',
+    },
+    {
+      question: 'Is there a minimum commitment?',
+      answer: 'No, there is no minimum commitment. You can cancel your membership at any time, and it continues until the end of your paid period.',
+    },
+    {
+      question: 'Does my match ticket cover cup matches?',
+      answer: "No — the Plus ticket only covers league home matches. Premium members get access to all home matches, including cup matches.",
+    },
+  ],
+  tickets: [
+    {
+      question: 'How do I get my ticket?',
+      answer: 'Gladsaxe Stadium is a mobile ticketing venue — tickets are delivered in the MyAB app or can be accessed via billet.ab.dk.',
+    },
+    {
+      question: 'Can I get a refund for my ticket?',
+      answer:
+        "Tickets generally can't be refunded, even if you're unable to attend. See our full refund and returns policy for details.",
+    },
+    {
+      question: 'What happens if a match is postponed or cancelled?',
+      answer:
+        'If a match is moved to a new date, your ticket generally remains valid. In the event of major changes or a cancellation, AB will contact affected ticket holders directly.',
+    },
+  ],
+  merchandise: [
+    {
+      question: 'Can I return my order?',
+      answer:
+        "Yes. In addition to your statutory right of withdrawal, AB offers a voluntary 30-day return policy from the date of receipt — the item must be unused and in its original packaging. See our full refund and returns policy for details.",
+    },
+    {
+      question: 'Where do I ask about my order, sizing, or delivery?',
+      answer: 'Questions about a specific order, sizing guides, or delivery are answered directly by AB Store.',
+    },
+  ],
+};
+
+const categories = [
+  { key: 'tickets' as const, heading: 'Tickets' },
+  { key: 'myab' as const, heading: 'Membership' },
+  { key: 'merchandise' as const, heading: 'Shop' },
+];
+
+const faqSections = await Promise.all(
+  categories.map(async ({ key, heading }) => {
+    const cmsFaqs = await fetchFaqEntries('en', key);
+    const items: FaqItem[] =
+      cmsFaqs.length > 0 ? cmsFaqs.map((faq) => ({ question: faq.question, answer: faq.answer })) : FALLBACK_BY_CATEGORY[key];
+    return { heading, items };
+  })
+);
+
+const allFaqItems = faqSections.flatMap((section) => section.items);
+const structuredData = [faqPageSchema(allFaqItems)];
+---
+
+<Base
+  locale="en"
+  title="Help | AB 1889"
+  description="Answers to the most common questions about login, the MyAB app, tickets, membership, and the shop."
+  structuredData={structuredData}>
+
+  <!-- Hero -->
+  <div class="bg-ab-black py-16 px-8 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <h1 class="font-black text-white leading-none text-[clamp(3.5rem,9vw,7rem)] tracking-[-0.04em]">Help</h1>
+    </div>
+  </div>
+
+  <!-- Quick links -->
+  <section class="bg-white py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+        {quickLinks.map((link) => (
+          <div class="bg-[#F2F2F0] border border-[#E5E7EB] p-7 flex flex-col">
+            <h3 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] leading-snug mb-2">{link.title}</h3>
+            <p class="text-[0.875rem] text-[#666] leading-relaxed mb-4 flex-1">{link.body}</p>
+            <a
+              href={link.cta.href}
+              target={link.cta.external ? '_blank' : undefined}
+              rel={link.cta.external ? 'noreferrer noopener' : undefined}
+              aria-label={link.cta.external ? `${link.cta.label.replace(' →', '')} (opens in a new tab)` : undefined}
+              class="text-[0.8rem] font-black text-ab-green no-underline hover:opacity-70 tracking-[-0.01em]"
+            >
+              {link.cta.label}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <div class="max-w-xl">
+        <h2 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] mb-3">Download the MyAB app</h2>
+        <AppStoreBadges locale="en" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  {faqSections.map((section) => (
+    <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+      <div class="max-w-7xl mx-auto px-8 lg:px-20">
+        <h2 class="font-black mb-8 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.25rem);letter-spacing:-0.03em">
+          {section.heading}
+        </h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {section.items.map((item) => (
+            <div class="bg-white rounded-lg border border-[#E5E7EB] p-6">
+              <h3 class="text-sm font-bold text-[#111] mb-2" style="letter-spacing:-0.01em">{item.question}</h3>
+              <p class="text-sm leading-relaxed text-[#374151]">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- Contact -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="max-w-2xl bg-[#F2F2F0] border border-[#E5E7EB] p-7">
+        <h2 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] mb-3">Didn't find your answer?</h2>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed">
+          Email <a href="mailto:info@ab.dk" class="font-bold text-ab-green">info@ab.dk</a> and we'll help you out.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</Base>
