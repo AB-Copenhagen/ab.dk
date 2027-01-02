@@ -231,7 +231,9 @@ const partners = [...supremePartners, ...pickRandom(premiumPartners, 3)].map((p)
   <!-- Neon green copyright strip -->
   <div class="bg-ab-neon flex items-center justify-center px-8 py-4">
     <p class="text-xs text-rich-black text-center tracking-[-0.01em]">
-      {`© ${year} AB Gladsaxe. All rights reserved.`}
+      {locale === 'da'
+        ? `© ${year} AB A/S (CVR 29217238). Alle rettigheder forbeholdes.`
+        : `© ${year} AB A/S (CVR 29217238). All rights reserved.`}
     </p>
   </div>
 </footer>
