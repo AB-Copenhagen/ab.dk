@@ -92,7 +92,7 @@ const partnerStructuredData = [partnerSchema, partnerBreadcrumbs];
       </div>
 
       <!-- Description paragraph -->
-      <p class:list={['text-[1.0625rem] leading-[1.8]', partner.description ? 'text-[#444]' : 'text-[#BBB] italic']}>
+      <p class:list={['text-[1.0625rem] leading-[1.8]', partner.description ? 'text-[#444]' : 'text-[#666] italic']}>
         {partner.description ?? 'Partner profile coming soon.'}
       </p>
 
@@ -110,11 +110,11 @@ const partnerStructuredData = [partnerSchema, partnerBreadcrumbs];
       <!-- Meta strip -->
       <div class="grid grid-cols-3 border border-gray-100">
         <div class="px-5 py-[18px] border-r border-gray-100">
-          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#BBB] mb-1.5">How long</p>
+          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#666] mb-1.5">How long</p>
           <p class="font-black text-[0.82rem] text-[#333] leading-snug">{partner.howLong ?? '—'}</p>
         </div>
         <div class="px-5 py-[18px] border-r border-gray-100">
-          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#BBB] mb-1.5">Key contacts</p>
+          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#666] mb-1.5">Key contacts</p>
           {partner.keyContacts && partner.keyContacts.length > 0 ? (
             <div class="flex flex-col gap-1.5">
               {partner.keyContacts.map((contact) => (
@@ -137,7 +137,7 @@ const partnerStructuredData = [partnerSchema, partnerBreadcrumbs];
           )}
         </div>
         <div class="px-5 py-[18px]">
-          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#BBB] mb-1.5">Highlights</p>
+          <p class="font-black text-[0.58rem] uppercase tracking-[0.12em] text-[#666] mb-1.5">Highlights</p>
           <p class="font-black text-[0.82rem] text-[#333] leading-snug">{partner.highlights ?? '—'}</p>
         </div>
       </div>
