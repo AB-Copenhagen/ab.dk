@@ -317,6 +317,12 @@ export interface SIPlayer {
   shirtNumber: number | null;
   birthDate: string | null;
   country?: { id: number; name: string } | null;
+  /**
+   * True only for a manually-added announced signing who hasn't joined the
+   * squad yet (see `ManualPlayer.status` in manual-players.ts) — never set
+   * by the SI API itself.
+   */
+  joining?: boolean;
 }
 
 /** Fetch all registered AB players for the current team. */
