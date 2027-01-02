@@ -118,16 +118,21 @@ const da: NavConfig = {
       ],
     },
     {
+      label: 'Fællesskab',
+      href: '/faellesskab',
+      children: [
+        { label: 'Arrangementer', href: '/events' },
+        { label: 'Locals by Locals', href: '/locals-by-locals' },
+        { label: 'AB i udlandet', href: '/ab-i-udlandet' },
+      ],
+    },
+    { label: 'Partnere', href: '/partnere' },
+    {
       label: 'Klub',
       href: '/om/historik',
       children: [
         { label: 'Historik', href: '/om/historik' },
         { label: 'Ledelse', href: '/om/ledelse' },
-        { label: 'Fællesskab', href: '/faellesskab' },
-        { label: 'Arrangementer', href: '/events' },
-        { label: 'Locals by Locals', href: '/locals-by-locals' },
-        { label: 'Partnere', href: '/partnere' },
-        { label: 'AB i udlandet', href: '/ab-i-udlandet' },
         { label: 'Medier & Presse', href: '/medier' },
         { label: 'Kontakt', href: '/kontakt' },
       ],
@@ -189,16 +194,21 @@ const en: NavConfig = {
       ],
     },
     {
+      label: 'Community',
+      href: '/community',
+      children: [
+        { label: 'Events', href: '/events' },
+        { label: 'Locals by Locals', href: '/locals-by-locals' },
+        { label: 'AB Abroad', href: '/ab-abroad' },
+      ],
+    },
+    { label: 'Partners', href: '/partners' },
+    {
       label: 'Club',
       href: '/about/history',
       children: [
         { label: 'History', href: '/about/history' },
         { label: 'Leadership', href: '/about/leadership' },
-        { label: 'Community', href: '/community' },
-        { label: 'Events', href: '/events' },
-        { label: 'Locals by Locals', href: '/locals-by-locals' },
-        { label: 'Partners', href: '/partners' },
-        { label: 'AB Abroad', href: '/ab-abroad' },
         { label: 'Media & Press', href: '/media' },
         { label: 'Contact', href: '/contact' },
       ],
