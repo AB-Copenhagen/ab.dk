@@ -19,6 +19,11 @@ dist
 .astro
 .output
 
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
 # Strapi
 strapi-export*.tar.gz
 strapi/package-lock.json

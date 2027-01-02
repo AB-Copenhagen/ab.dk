@@ -33,3 +33,50 @@ jobs:
 
       - name: Check formatting
         run: npm run format:check
+
+  a11y:
+    name: Accessibility (axe)
+    runs-on: ubuntu-latest
+    # First pass over a site with no prior automated a11y coverage — findings
+    # need team triage before this can gate merges (see A11Y-11 / #396).
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run accessibility checks
+        run: npm run test:a11y
+        env:
+          # Same external services the team's local dev setup points at (see
+          # .env.example) — the dev server the tests run against needs them to
+          # render real content rather than every page's empty/fallback state.
+          # Non-secret IDs/URLs are inlined directly; SI_ACCESS_TOKEN and the
+          # Strapi vars must be added as repo secrets for full coverage — pages
+          # still render without them (every live fetch here is already
+          # wrapped in a graceful fallback), just with sparser content.
+          SI_API_BASE_URL: https://ss2.tjekscores.dk
+          SI_ACCESS_TOKEN: ${{ secrets.SI_ACCESS_TOKEN }}
+          SI_TEAM_LOGO_BASE_URL: https://dxugi372p6nmc.cloudfront.net/spdk/current/64x64
+          AB_TEAM_ID: '9805'
+          AB_TOURNAMENT_ID: '85'
+          AB_SEASON_ID: '36245'
+          STRAPI_URL: ${{ secrets.STRAPI_URL }}
+          STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-a11y-report
+          path: playwright-report/
+          retention-days: 14
