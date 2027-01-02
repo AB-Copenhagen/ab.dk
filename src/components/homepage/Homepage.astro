@@ -227,6 +227,8 @@ const FALLBACK_HERO_SLIDES: HeroSlide[] = [
   {
     type: 'video',
     video: locale === 'da' ? '/videos/hero-merch-da.mp4' : '/videos/hero-merch-en.mp4',
+    headline: translate(locale, 'heroShopHeadline'),
+    subtitle: translate(locale, 'heroShopSubtitle'),
     ctaLabel: translate(locale, 'heroShopNow'),
     ctaUrl: 'https://shop.ab.dk',
     ctaVariant: 'btn-beige',
@@ -234,6 +236,8 @@ const FALLBACK_HERO_SLIDES: HeroSlide[] = [
   {
     type: 'video',
     video: locale === 'da' ? '/videos/hero-tickets-da.mp4' : '/videos/hero-tickets-en.mp4',
+    headline: translate(locale, 'heroMatchesHeadline'),
+    subtitle: translate(locale, 'heroMatchesSubtitle'),
     ctaLabel: translate(locale, 'buyTickets'),
     ctaUrl: 'https://billet.ab.dk/',
     ctaVariant: 'btn-beige',
@@ -412,6 +416,7 @@ const heroSlides: HeroSlide[] = [
 </style>
 
 <!-- ── Hero Slider ───────────────────────────────────────── -->
+<h1 class="sr-only">Akademisk Boldklub</h1>
 <section
   id="hero-slider"
   class="relative w-full overflow-hidden h-[60svh] min-h-[560px] max-h-[960px] cursor-grab active:cursor-grabbing select-none touch-pan-y">
@@ -428,6 +433,7 @@ const heroSlides: HeroSlide[] = [
               playsinline
               preload={i === 0 ? 'auto' : 'none'}
               draggable="false"
+              aria-hidden="true"
               class="hero-video w-full h-full max-w-[1680px] mx-auto object-cover object-center pointer-events-none"
             />
           ) : slide.type === 'matchup' ? (
@@ -474,6 +480,16 @@ const heroSlides: HeroSlide[] = [
           )}
           {slide.type === 'video' ? (
             <div class="absolute inset-0 z-10 flex flex-col items-center justify-end pb-28 px-6 text-center">
+              {slide.headline && (
+                <p class="font-black text-white leading-none text-[clamp(2.5rem,7vw,6rem)] tracking-[-0.04em] text-balance text-center mb-4">
+                  {slide.headline}
+                </p>
+              )}
+              {slide.subtitle && (
+                <p class="font-medium text-white mb-5 text-[clamp(1.2rem,2.2vw,1.6rem)]">
+                  {slide.subtitle}
+                </p>
+              )}
               {slide.ctaLabel && slide.ctaUrl && (
                 <a
                   href={slide.ctaUrl}
@@ -495,9 +511,9 @@ const heroSlides: HeroSlide[] = [
                 <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.14em] text-[clamp(0.75rem,1.4vw,0.95rem)] text-ab-black bg-ab-gold rounded-full px-4 py-2">
                   {slide.presale.label}
                 </span>
-                <h1 class="font-black text-white leading-[0.95] text-[clamp(2.75rem,8vw,7rem)] tracking-[-0.04em] text-balance text-center max-w-[16ch]">
+                <p class="font-black text-white leading-[0.95] text-[clamp(2.75rem,8vw,7rem)] tracking-[-0.04em] text-balance text-center max-w-[16ch]">
                   {slide.presale.headline}
-                </h1>
+                </p>
                 <p class="flex items-center justify-center gap-3 md:gap-4 font-black text-white uppercase tracking-[0.06em] text-[clamp(1.1rem,2.6vw,2rem)]">
                   <span>AB</span>
                   <span class="text-white/50 text-[0.6em] tracking-[0.12em]">VS</span>
@@ -524,9 +540,9 @@ const heroSlides: HeroSlide[] = [
               <div class="grain-overlay absolute inset-0" />
               <div class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 md:gap-8 px-6 pb-20 text-center">
                 <div>
-                  <h1 class="font-black text-white uppercase tracking-[0.14em] text-[clamp(0.8rem,1.6vw,1rem)]">
+                  <p class="font-black text-white uppercase tracking-[0.14em] text-[clamp(0.8rem,1.6vw,1rem)]">
                     {translate(locale, 'nextHomeMatch')}
-                  </h1>
+                  </p>
                   <div class="flex items-center justify-center gap-4 mt-3">
                     <span class="font-black text-white leading-none text-[clamp(2rem,5.5vw,4rem)] tracking-[-0.03em]">
                       AB
@@ -539,7 +555,7 @@ const heroSlides: HeroSlide[] = [
                     </span>
                   </div>
                   {slide.matchup.isCup && slide.matchup.cupLabel && (
-                    <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-green bg-ab-beige rounded-full px-2.5 py-1 mt-3">
+                    <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-black bg-ab-beige rounded-full px-2.5 py-1 mt-3">
                       {slide.matchup.cupLabel}
                     </span>
                   )}
@@ -599,9 +615,9 @@ const heroSlides: HeroSlide[] = [
                   slide.ctaPosition === 'bottom' ? 'justify-end pb-28' : 'justify-center'
                 }`}>
                 {slide.headline && (
-                  <h1 class="font-black text-white leading-none text-[clamp(4rem,11vw,10rem)] tracking-[-0.04em] text-balance text-center">
+                  <p class="font-black text-white leading-none text-[clamp(4rem,11vw,10rem)] tracking-[-0.04em] text-balance text-center">
                     {slide.headline}
-                  </h1>
+                  </p>
                 )}
                 {slide.subtitle && (
                   <p class="font-medium text-white mt-8 mb-5 text-[clamp(1.7rem,2.8vw,2rem)]">
@@ -634,13 +650,13 @@ const heroSlides: HeroSlide[] = [
       {
         heroSlides.map((_, i) => (
           <button
-            class="hero-dot relative overflow-hidden"
-            style={`height:4px; border-radius:2px; border:none; padding:0; cursor:pointer; transition:width 0.3s ease; background:rgba(255,255,255,0.35); ${i === 0 ? 'width:48px;' : 'width:16px;'}`}
+            class="hero-dot relative"
+            style={`height:4px; border-radius:2px; border:none; padding:10px 4px; background-clip:content-box; background-color:rgba(255,255,255,0.35); cursor:pointer; transition:width 0.3s ease; ${i === 0 ? 'width:48px;' : 'width:16px;'}`}
             data-dot={i}
             aria-label={`Slide ${i + 1}`}>
             <div
               class="hero-dot-fill"
-              style={`position:absolute; inset:0; background:#fff; transform-origin:left; transform:scaleX(0); ${i === 0 ? `animation:dot-fill ${5000}ms linear forwards;` : ''}`}
+              style={`position:absolute; top:10px; bottom:10px; left:4px; right:4px; background:#fff; transform-origin:left; transform:scaleX(0); ${i === 0 ? `animation:dot-fill ${5000}ms linear forwards;` : ''}`}
             />
           </button>
         ))
@@ -716,8 +732,19 @@ const heroSlides: HeroSlide[] = [
   // Track layout: [lastClone] [s0] [s1] … [sN] [firstClone]
   // trackIndex 0 = lastClone, 1..total = real slides, total+1 = firstClone
   const realSlides = Array.from(track.children) as HTMLElement[];
-  track.prepend(realSlides[total - 1].cloneNode(true));
-  track.append(realSlides[0].cloneNode(true));
+  // inert removes the clone's heading/CTA from the tab order and assistive-
+  // tech tree entirely; aria-hidden is a backstop for the rare browser
+  // without inert support yet — together they stop "Next home match" (and
+  // its button) from appearing twice to anyone not just looking at pixels
+  // (see the A11Y-7 audit issue).
+  const lastClone = realSlides[total - 1].cloneNode(true) as HTMLElement;
+  const firstClone = realSlides[0].cloneNode(true) as HTMLElement;
+  for (const clone of [lastClone, firstClone]) {
+    clone.setAttribute('inert', '');
+    clone.setAttribute('aria-hidden', 'true');
+  }
+  track.prepend(lastClone);
+  track.append(firstClone);
 
   let current       = 0;      // logical slide index (0..total-1)
   let trackIndex     = 1;      // position in expanded track
@@ -864,6 +891,16 @@ const heroSlides: HeroSlide[] = [
 
   pauseBtn.addEventListener('click', () => setPaused(!paused));
 
+  // A visitor with reduced motion enabled gets the carousel already paused
+  // on load — no autoplay/auto-advance at all, not just a slower one (see
+  // the A11Y-5 audit issue). setPaused(true) before the slides below
+  // activate means activateVideo()'s play() and scheduleAdvance()'s timer
+  // both see paused=true and skip themselves; flipping the pause button
+  // still starts it normally.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setPaused(true);
+  }
+
   // Start at real slide 0
   snap(1, false);
   activateVideo(1);
@@ -924,7 +961,7 @@ const heroSlides: HeroSlide[] = [
 <!-- ── About ──────────────────────────────────────────────── -->
 <section id="about" class="bg-white border-t border-gray-100">
   <div class="content-container py-3 md:py-4">
-    <p class="max-w-4xl mx-auto text-center text-[0.8rem] leading-snug text-[#888]">
+    <p class="max-w-4xl mx-auto text-center text-[0.8rem] leading-snug text-[#666]">
       <span class="font-black text-[#111]">{translate(locale, 'homeAboutHeading')}.</span>{' '}
       {translate(locale, 'homeAboutBody')}
     </p>
@@ -1276,7 +1313,7 @@ const heroSlides: HeroSlide[] = [
                 {translate(locale, 'nextMatch')}
               </h2>
               {nextMatchIsCup && nextMatch && (
-                <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-green bg-ab-beige rounded-full px-2.5 py-1 shrink-0">
+                <span class="inline-flex items-center leading-none font-black uppercase tracking-[0.06em] text-[0.65rem] text-ab-black bg-ab-beige rounded-full px-2.5 py-1 shrink-0">
                   {cupTournamentLabel(nextMatch, locale)}
                 </span>
               )}

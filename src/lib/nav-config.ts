@@ -70,6 +70,7 @@ export interface NavConfig {
   logout: string;
   openMenu: string;
   closeMenu: string;
+  mainNav: string;
 }
 
 const da: NavConfig = {
@@ -113,6 +114,7 @@ const da: NavConfig = {
   logout: 'Log ud',
   openMenu: 'Åbn menu',
   closeMenu: 'Luk menu',
+  mainNav: 'Hovedmenu',
 };
 
 const en: NavConfig = {
@@ -157,6 +159,7 @@ const en: NavConfig = {
   logout: 'Logout',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
+  mainNav: 'Main navigation',
 };
 
 const configs: Record<string, NavConfig> = { da, en };
