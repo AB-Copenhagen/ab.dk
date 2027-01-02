@@ -319,6 +319,17 @@ function buildNextHomeSlide(): HeroSlide | null {
 }
 const nextHomeSlide = buildNextHomeSlide();
 
+// Buy Tickets button next to the next-match card below — abHome being true
+// means `nextMatch` (the earliest upcoming fixture overall) already IS the
+// earliest upcoming home fixture, i.e. the same match `nextHomeContent`/
+// `nextHomeBilletMap` were fetched for above, so the same resolution order
+// applies: the match's own ticket override, then billet.ab.dk's per-fixture
+// page (fuzzy-matched by opponent), then the generic ticket shop.
+const nextMatchTicketUrl =
+  abHome && opponent
+    ? (nextHomeContent?.ticketUrl ?? findTicketUrl(nextHomeBilletMap, opponent) ?? 'https://billet.ab.dk/?useEmbed=true')
+    : 'https://billet.ab.dk/?useEmbed=true';
+
 const configuredHeroSlides: HeroSlide[] =
   cmsHeroSlides.length > 0
     ? cmsHeroSlides
@@ -1296,7 +1307,7 @@ const heroSlides: HeroSlide[] = [
           <div class="absolute left-4 top-4 flex items-start justify-between">
             <a
               class="vivenu-btn btn btn-md btn-green"
-              href="https://billet.ab.dk/?useEmbed=true">
+              href={nextMatchTicketUrl}>
               {translate(locale, 'buyTickets')}
             </a>
           </div>
