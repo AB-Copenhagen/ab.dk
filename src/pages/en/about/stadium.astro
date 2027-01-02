@@ -162,7 +162,9 @@ const facilities = [
             {
               icon: '🚇',
               title: 'Metro / S-Train',
-              desc: 'Take the S-train to Buddinge St. (5 min walk), or bus 200S from Lyngby/Glostrup.',
+              desc: 'Both the 4A bus and 166 bus offer easy access to the stadium.',
+              linkUrl: 'https://maps.app.goo.gl/UH1hBaGNUEUGUff57',
+              linkLabel: 'Get up-to-date directions in Google Maps →',
             },
             {
               icon: '🚗',
@@ -174,13 +176,22 @@ const facilities = [
               title: 'By bike',
               desc: 'Cycle paths along Gladsaxevej. Secure bike parking at all entrances.',
             },
-          ].map(({ icon, title, desc }) => (
+          ].map(({ icon, title, desc, linkUrl, linkLabel }) => (
             <div class="bg-white p-6 border border-[#E5E7EB]">
               <span class="text-[2rem]">{icon}</span>
               <h3 class="font-black mt-3 mb-2 text-[1.1rem] tracking-[-0.03em] text-[#111]">
                 {title}
               </h3>
               <p class="text-sm leading-relaxed text-[#555]">{desc}</p>
+              {linkUrl && (
+                <a
+                  href={linkUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  class="mt-2 inline-block text-sm font-black text-ab-green hover:underline">
+                  {linkLabel}
+                </a>
+              )}
             </div>
           ))
         }
