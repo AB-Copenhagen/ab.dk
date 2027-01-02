@@ -1,0 +1,200 @@
+---
+import Base from '@/layouts/Base.astro';
+import Img from '@/components/Img.astro';
+import { setCdnCacheHeaders } from '@/lib/http-cache';
+
+export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
+
+const MATCH_TICKET_PRICES = [
+  { type: 'Almen adgang', price: 'DKK 110 + gebyrer' },
+  { type: 'Nedsat (Studerende / Pensionister / Under 17 år)', price: 'DKK 60 + gebyrer' },
+  { type: 'Billetter ved kassen (tillæg)', price: '+ DKK 40' },
+];
+
+const SEASON_PASS_PRICES = [
+  { type: 'Sæsonkort — Almen', price: 'DKK 1.600 + gebyrer' },
+  { type: 'Sæsonkort — Nedsat', price: 'DKK 800 + gebyrer' },
+];
+
+const MEMBER_TIERS = [
+  {
+    name: 'Starter',
+    price: 'Gratis',
+    pitch: 'Følg AB tæt med nyheder, kampresultater og MyAB-appen.',
+  },
+  {
+    name: 'Plus',
+    price: '118 kr./md.',
+    pitch: 'Billet til alle hjemmekampe inkluderet, samt eksklusive videoer og reserveret plads i Club Seats.',
+  },
+  {
+    name: 'Premium',
+    price: '188 kr./md.',
+    pitch: 'Billet til hjemme- og pokalkampe, mad og drikke inkluderet til hver kamp, samt Premium fast-track.',
+  },
+];
+---
+
+<Base
+  locale="da"
+  title="Billetter | AB 1889"
+  description="Sådan køber du billetter til AB 1889 — enkeltbilletter, sæsonkort, MyAB-medlemskab og pokalkampe og særlige oplevelser.">
+
+  <!-- Hero -->
+  <div class="relative overflow-hidden h-[clamp(280px,34vw,400px)]">
+    <Img
+      src="/images/matchday-guide-bg.jpg"
+      alt="AB-fans på Gladsaxe Stadion på kampdag"
+      loading="eager"
+      class="absolute inset-0 w-full h-full object-cover object-center brightness-[0.6] saturate-[0.9]"
+    />
+    <div class="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.15)_45%,rgba(0,0,0,0.3)_100%)]"></div>
+    <div class="relative h-full flex flex-col justify-end px-8 lg:px-16 pb-10 max-w-7xl mx-auto w-full">
+      <span class="inline-block font-black text-[0.65rem] uppercase tracking-[0.14em] text-ab-neon mb-3">Kom til kamp</span>
+      <h1 class="font-black text-white text-[clamp(2.5rem,7vw,5.5rem)] tracking-[-0.04em] leading-[0.95]">Billetter</h1>
+    </div>
+  </div>
+
+  <section class="bg-white py-[clamp(32px,5vw,56px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+
+      <!-- Intro -->
+      <div class="mb-14 max-w-[62ch]">
+        <p class="text-[1.05rem] leading-[1.75] text-[#444]">
+          Der er flere måder at opleve AB på Gladsaxe Stadion — en enkelt
+          hjemmekamp, et sæsonkort, et MyAB-medlemskab eller en af vores
+          pokalkampe og særlige fællesskabsoplevelser. Her er et overblik, så
+          du kan finde den løsning, der passer dig bedst.
+        </p>
+      </div>
+
+      <!-- Enkeltbilletter -->
+      <div class="mb-14 pb-14 border-b border-neutral-200">
+        <h2 class="font-black text-[clamp(1.4rem,2.8vw,2rem)] tracking-[-0.03em] text-[#111] mb-3">
+          Enkeltbilletter til hjemmekampe
+        </h2>
+        <p class="text-[0.95rem] leading-[1.75] text-[#666] max-w-[64ch] mb-6">
+          Den enkleste måde at se AB spille — køb billet til en enkelt
+          hjemmekamp ad gangen.
+        </p>
+        <div class="mb-6 overflow-x-auto">
+          <table class="w-full border-collapse text-base">
+            <thead>
+              <tr class="bg-ab-green text-white">
+                <th class="px-4 py-2.5 text-left font-black">Type</th>
+                <th class="px-4 py-2.5 text-right font-black">Pris</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MATCH_TICKET_PRICES.map((row) => (
+                <tr class="border-b border-neutral-200 even:bg-ab-green/[0.03]">
+                  <td class="px-4 py-3 text-neutral-700">{row.type}</td>
+                  <td class="px-4 py-3 text-right font-black tabular-nums text-ab-green">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="mb-5 flex flex-wrap gap-3">
+          <a
+            class="vivenu-btn rounded bg-ab-neon px-5 py-2.5 text-sm font-black tracking-tight text-ab-green"
+            href="https://billet.ab.dk/?useEmbed=true">
+            Køb billetter
+          </a>
+        </div>
+        <p class="text-sm leading-[1.75] text-neutral-600">
+          Gladsaxe Stadion er et mobilbilletsted — billetter leveres i MyAB-appen eller kan tilgås via billet.ab.dk. Se hele <a href="/kampdag#billetter" class="font-bold text-ab-green">kampdagsguiden</a> for parkering, indgange, mad og drikke og ordensregler.
+        </p>
+      </div>
+
+      <!-- Sæsonkort -->
+      <div class="mb-14 pb-14 border-b border-neutral-200">
+        <h2 class="font-black text-[clamp(1.4rem,2.8vw,2rem)] tracking-[-0.03em] text-[#111] mb-3">
+          Sæsonkort
+        </h2>
+        <p class="text-[0.95rem] leading-[1.75] text-[#666] max-w-[64ch] mb-6">
+          Følg hele sæsonen på stadion — dit faste sæde til alle
+          hjemmekampe, til en lavere pris end enkeltbilletter.
+        </p>
+        <div class="mb-6 overflow-x-auto">
+          <table class="w-full border-collapse text-base">
+            <thead>
+              <tr class="bg-ab-green text-white">
+                <th class="px-4 py-2.5 text-left font-black">Type</th>
+                <th class="px-4 py-2.5 text-right font-black">Pris</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SEASON_PASS_PRICES.map((row) => (
+                <tr class="border-b border-neutral-200 even:bg-ab-green/[0.03]">
+                  <td class="px-4 py-3 text-neutral-700">{row.type}</td>
+                  <td class="px-4 py-3 text-right font-black tabular-nums text-ab-green">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <a
+          class="vivenu-btn rounded bg-ab-beige px-5 py-2.5 text-sm font-black tracking-tight text-ab-black"
+          href="https://billet.ab.dk/event/seasonal-ticket-pass-26-27-copy-u8hk6v?useEmbed=true">
+          Køb sæsonkort
+        </a>
+      </div>
+
+      <!-- MyAB-medlemskab -->
+      <div class="mb-14 pb-14 border-b border-neutral-200">
+        <h2 class="font-black text-[clamp(1.4rem,2.8vw,2rem)] tracking-[-0.03em] text-[#111] mb-3">
+          MyAB-medlemskab
+        </h2>
+        <p class="text-[0.95rem] leading-[1.75] text-[#666] max-w-[64ch] mb-7">
+          Vil du have det bedste ud af hver sæson? Med et MyAB-medlemskab
+          følger kampbilletten automatisk med prisen hver måned, sammen med
+          eksklusivt indhold og medlemsfordele.
+        </p>
+        <div class="mb-7 grid gap-5 md:grid-cols-3">
+          {MEMBER_TIERS.map((tier) => (
+            <div class="rounded border border-neutral-200 p-6">
+              <p class="mb-1 font-black text-ab-green">{tier.name}</p>
+              <p class="mb-3 font-black text-2xl text-[#111]">{tier.price}</p>
+              <p class="text-sm leading-relaxed text-neutral-600">{tier.pitch}</p>
+            </div>
+          ))}
+        </div>
+        <a href="/myab" class="btn btn-md btn-dark">Se alle fordele og bliv medlem</a>
+      </div>
+
+      <!-- Pokalkampe og særlige oplevelser -->
+      <div class="mb-14 pb-14 border-b border-neutral-200">
+        <h2 class="font-black text-[clamp(1.4rem,2.8vw,2rem)] tracking-[-0.03em] text-[#111] mb-3">
+          Pokalkampe og særlige oplevelser
+        </h2>
+        <p class="text-[0.95rem] leading-[1.75] text-[#666] max-w-[64ch] mb-4">
+          <strong>Pokalkampe:</strong> Premium-medlemmer har billet til AB's
+          pokalkampe på Gladsaxe Stadion inkluderet i medlemskabet. Andre kan
+          købe billet samme sted som til ligakampe, så snart den enkelte kamp
+          er sat til salg.
+        </p>
+        <p class="text-[0.95rem] leading-[1.75] text-[#666] max-w-[64ch] mb-6">
+          <strong>Særlige oplevelser:</strong> Ud over kampene holder AB
+          løbende sociale arrangementer på og omkring stadion — blandt andet
+          pubaftener i The Mad Owl Pub, boldfest for de yngste medlemmer og
+          fælles community days. Disse annonceres i MyAB-appen og i vores
+          begivenhedskalender, og billetter/tilmelding varierer fra
+          arrangement til arrangement.
+        </p>
+        <a href="/events" class="font-bold text-ab-green">Se kommende arrangementer →</a>
+      </div>
+
+      <!-- Kontakt -->
+      <div class="rounded bg-ab-green/5 p-6">
+        <p class="mb-1 text-base font-black text-ab-green">Spørgsmål om billetter?</p>
+        <p class="text-body leading-[1.75] text-neutral-600">
+          Skriv til <a href="mailto:info@ab.dk" class="font-bold text-ab-green">info@ab.dk</a>,
+          eller besøg Gæsteservicevinduet ved Indgang B på kampdage.
+        </p>
+      </div>
+
+    </div>
+  </section>
+</Base>

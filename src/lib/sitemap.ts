@@ -42,6 +42,7 @@ const STATIC_ROUTES: [string, string][] = [
   ['/privatlivspolitik', '/en/privacy-policy'],
   ['/returpolitik', '/en/refund-and-returns-policy'],
   ['/tilgaengelighed', '/en/accessibility'],
+  ['/billetter', '/en/tickets'],
 ];
 
 // Strapi collections with no cross-locale relation model yet — a DA and EN
