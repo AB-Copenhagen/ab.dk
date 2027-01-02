@@ -1,0 +1,97 @@
+---
+import Img from '@/components/Img.astro';
+import Base from '@/layouts/Base.astro';
+
+import { setCdnCacheHeaders } from '@/lib/http-cache';
+export const prerender = false;
+setCdnCacheHeaders(Astro.response.headers);
+---
+
+<Base
+  locale="da"
+  title="AB i udlandet | AB 1889"
+  description="Watch parties verden over, livestream via MyAB, og kampprogram i dansk tid — sådan følger du AB, uanset hvor i verden du er.">
+
+  <!-- Hero -->
+  <div class="bg-ab-black py-16 px-8 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <span class="inline-block font-black text-[0.65rem] uppercase tracking-[0.14em] text-ab-neon mb-5">For fans i udlandet</span>
+      <h1 class="font-black text-white leading-none text-[clamp(3.5rem,9vw,7rem)] tracking-[-0.04em]">AB i udlandet</h1>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section class="bg-white py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="max-w-3xl space-y-5 text-[#333]" style="font-size:clamp(1rem,1.6vw,1.1875rem);line-height:1.7">
+        <p>Mange AB-fans følger klubben fra udlandet. Her er et samlet overblik over, hvordan du holder dig opdateret — fra watch parties til kampprogram og livestream.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Watch parties -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="font-black mb-4 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+            Watch parties verden over
+          </h2>
+          <p class="text-[0.95rem] text-[#666] leading-relaxed mb-4">AB afholder jævnligt arrangementer hen over året og holder watch parties verden over, fra London til New York City, Washington D.C., Los Alamos og mange flere.</p>
+          <p class="text-[0.95rem] text-[#666] leading-relaxed mb-6">Tjek vores kalender for at se, hvad der er på programmet, og find en watch party i nærheden af dig.</p>
+          <a href="/events" class="btn btn-md btn-dark">Se arrangementer →</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <Img src="/images/watch-party-2.jpg" alt="AB-fans samlet til watch party" class="w-full h-full object-cover aspect-[4/3]" loading="lazy" />
+          <Img src="/images/watch-party-1.jpg" alt="AB-fans til en lokal watch party" class="w-full h-full object-cover aspect-[4/3]" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kickoff times + streaming -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        Kampprogram og livestream
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666] mb-7" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>Alle afspark på <a href="/kampe" class="font-bold text-ab-green">kampprogrammet</a> vises i dansk tid (CET/CEST) — husk at omregne til din egen tidszone. Livestream og highlights er en del af MyAB-appen, som følger med dit <a href="/myab" class="font-bold text-ab-green">MyAB-medlemskab</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section class="bg-[#F2F2F0] border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <h2 class="font-black mb-6 text-[#111]" style="font-size:clamp(1.5rem,3.5vw,2.5rem);letter-spacing:-0.03em">
+        Fanartikler og fragt til udlandet
+      </h2>
+      <div class="max-w-3xl space-y-5 text-[#666] mb-7" style="font-size:clamp(0.95rem,1.4vw,1.0625rem);line-height:1.7">
+        <p>AB Store er vores officielle webshop med trøjer og fanartikler. Spørgsmål om fragt til udlandet og leveringstider besvares direkte af shoppen.</p>
+      </div>
+      <a
+        href="https://shop.ab.dk"
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label="Besøg AB Store (åbner i nyt vindue)"
+        class="btn btn-md btn-dark"
+      >
+        Besøg AB Store →
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-white border-t border-[#E5E7EB] py-[clamp(48px,7vw,80px)]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-20">
+      <div class="max-w-2xl bg-[#F2F2F0] border border-[#E5E7EB] p-7">
+        <h2 class="font-black text-[1.05rem] text-[#111] tracking-[-0.02em] mb-3">Andre spørgsmål?</h2>
+        <p class="text-[0.875rem] text-[#666] leading-relaxed">
+          Skriv til <a href="mailto:info@ab.dk" class="font-bold text-ab-green">info@ab.dk</a>, så hjælper vi dig videre.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</Base>
