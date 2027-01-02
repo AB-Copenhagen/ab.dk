@@ -327,7 +327,7 @@ export const t: Record<Locale, Record<string, string>> = {
     insideTheClub: 'Inside the club',
     homeAboutHeading: 'Akademisk Boldklub',
     homeAboutBody:
-      "Founded in 1889, AB is one of Denmark's oldest football clubs. The first team plays its home matches at Gladsaxe Stadion, just north of Copenhagen. What began as a student club has grown, over more than 135 years, into a community of players, volunteers, partners, and fans.",
+      "Founded in 1889, AB is one of Denmark's oldest football clubs. The first team plays its home matches at Gladsaxe Stadium, just north of Copenhagen. What began as a student club has grown, over more than 135 years, into a community of players, volunteers, partners, and fans.",
     pauseSlideshow: 'Pause slideshow',
     playSlideshow: 'Play slideshow',
     previousSlide: 'Previous slide',
