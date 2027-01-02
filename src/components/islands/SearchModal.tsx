@@ -155,7 +155,7 @@ export default function SearchModal({ locale }: Props) {
             height="18"
             viewBox="0 0 18 18"
             fill="none"
-            className="shrink-0 text-[#888]"
+            className="shrink-0 text-[#666]"
           >
             <circle
               cx="8"
@@ -196,7 +196,7 @@ export default function SearchModal({ locale }: Props) {
           )}
           <button
             onClick={closeModal}
-            className="bg-none border border-[#E5E7EB] rounded-[6px] py-[2px] px-[8px] text-[0.7rem] text-[#888] cursor-pointer shrink-0"
+            className="bg-none border border-[#E5E7EB] rounded-[6px] py-[2px] px-[8px] text-[0.7rem] text-[#666] cursor-pointer shrink-0"
           >
             ESC
           </button>
@@ -244,7 +244,7 @@ export default function SearchModal({ locale }: Props) {
                       {r.title}
                     </p>
                     {r.excerpt && (
-                      <p className="text-[0.75rem] text-[#888] mt-[2px] mb-0 whitespace-nowrap overflow-hidden text-ellipsis">
+                      <p className="text-[0.75rem] text-[#666] mt-[2px] mb-0 whitespace-nowrap overflow-hidden text-ellipsis">
                         {r.excerpt}
                       </p>
                     )}
@@ -257,7 +257,7 @@ export default function SearchModal({ locale }: Props) {
 
         {/* Empty state */}
         {query.length >= 2 && !loading && results.length === 0 && (
-          <p className="text-center p-[24px] text-[#888] text-[0.875rem] m-0">
+          <p className="text-center p-[24px] text-[#666] text-[0.875rem] m-0">
             {locale === 'da'
               ? `Ingen resultater for "${query}"`
               : `No results for "${query}"`}

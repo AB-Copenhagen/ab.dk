@@ -6,7 +6,7 @@ import LocaleSuggestionBanner from '@/components/LocaleSuggestionBanner.astro';
 import Popup from '@/components/Popup.astro';
 import '@/styles/global.css';
 import { isSearchIndexingBlocked } from '@/lib/config/seo';
-import { switchLocalePath } from '@/lib/i18n';
+import { switchLocalePath, translate } from '@/lib/i18n';
 import type { Locale } from '@/lib/i18n';
 import { CONSENT_COOKIE_NAME, parseConsent, hasConsent } from '@/lib/consent';
 import { fetchActivePopups } from '@/lib/strapi/client';
@@ -206,8 +206,14 @@ const popups = await fetchActivePopups(locale);
     />
   </head>
   <body class="min-h-screen bg-white text-[#111]">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[999] focus:rounded focus:bg-ab-green focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+    >
+      {translate(locale, 'skipToContent')}
+    </a>
     <Navbar locale={locale} alternateLocalePath={alternateLocalePath} />
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
@@ -302,6 +308,44 @@ const popups = await fetchActivePopups(locale);
             ad_personalization: 'denied',
           })
       );
+    </script>
+
+    <script>
+      // Sitewide, rather than a per-link fix — ~55 target="_blank" links are
+      // spread across 31+ files, with more added by islands/popups after
+      // load, so a MutationObserver catches those too (see the A11Y-10 audit
+      // issue: "a sitewide audit... is needed rather than a single file fix").
+      (function () {
+        const isDa = document.documentElement.lang === 'da';
+        const suffix = isDa ? ' (åbner i nyt vindue)' : ' (opens in new window)';
+
+        function annotate(link: HTMLAnchorElement) {
+          if (link.dataset.newTabAnnotated) return;
+          link.dataset.newTabAnnotated = '1';
+          const span = document.createElement('span');
+          span.className = 'sr-only';
+          span.textContent = suffix;
+          link.appendChild(span);
+        }
+
+        function scan(root: ParentNode) {
+          root
+            .querySelectorAll<HTMLAnchorElement>('a[target="_blank"]')
+            .forEach(annotate);
+        }
+
+        scan(document);
+
+        new MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            mutation.addedNodes.forEach((node) => {
+              if (!(node instanceof HTMLElement)) return;
+              if (node.matches('a[target="_blank"]')) annotate(node as HTMLAnchorElement);
+              scan(node);
+            });
+          }
+        }).observe(document.body, { childList: true, subtree: true });
+      })();
     </script>
   </body>
 </html>

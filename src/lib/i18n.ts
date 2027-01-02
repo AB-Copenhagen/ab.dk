@@ -32,6 +32,7 @@ const daToEn: Record<string, string> = {
   '/events': '/events',
   '/privatlivspolitik': '/privacy-policy',
   '/returpolitik': '/refund-and-returns-policy',
+  '/tilgaengelighed': '/accessibility',
   '/slet-profil': '/delete-profile',
 };
 
@@ -218,6 +219,7 @@ export const t: Record<Locale, Record<string, string>> = {
     notFoundSitemap: 'Sitemap',
     notFoundLlms: 'Sideoversigt for AI-agenter (llms.txt)',
     popupClose: 'Luk',
+    skipToContent: 'Spring til indhold',
   },
   en: {
     home: 'Home',
@@ -367,6 +369,7 @@ export const t: Record<Locale, Record<string, string>> = {
     notFoundSitemap: 'Sitemap',
     notFoundLlms: 'AI-agent page index (llms.txt)',
     popupClose: 'Close',
+    skipToContent: 'Skip to content',
   },
 };
 
