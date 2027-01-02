@@ -24,6 +24,17 @@ export const GET: APIRoute = async (context) => {
   const segments = (context.params.path ?? '').split('/').filter(Boolean);
   const candidateSlug = segments.at(-1);
 
+  // Belt-and-braces against the exact self-redirect this route exists to
+  // avoid: `astro dev`'s Vite-based router doesn't always honor the same
+  // route-priority ordering as the production build's manifest (confirmed by
+  // inspecting dist/server/entry.mjs's routes array, where [slug].astro
+  // correctly precedes this route) — under `astro dev` a single-segment
+  // request can land here instead of /nyheder/[slug].astro, and a real
+  // article slug would then 301 a URL back to itself, forever. Production is
+  // unaffected, but this guard makes correctness explicit rather than
+  // implicit in route-manifest ordering the dev server doesn't reliably match.
+  if (segments.length < 2) return context.rewrite('/404');
+
   if (isPlausibleContentSlug(candidateSlug)) {
     const [article] = await fetchCollectionType<{ slug: string }[]>(
       'articles',

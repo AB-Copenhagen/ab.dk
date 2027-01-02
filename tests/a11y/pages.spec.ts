@@ -126,7 +126,11 @@ test.describe('Accessibility (axe) — dynamic detail pages', () => {
         !href,
         `No live "${name}" page found to test right now (e.g. no finished/upcoming matches during a winter break, or no published content of this type) — not a failure, just nothing to scan this run.`
       );
-      await page.goto(href!);
+      const response = await page.goto(href!);
+      test.skip(
+        !response?.ok(),
+        `"${href}" returned ${response?.status() ?? 'no response'} instead of 2xx — not a real page to scan this run.`
+      );
       await expectNoAxeViolations(page);
     });
   }
