@@ -26,6 +26,36 @@ const headers =
     ? ['#', 'Hold', 'K', 'V', 'U', 'T', 'F', 'M', 'Mål', 'Pt']
     : ['Pos', 'Team', 'P', 'W', 'D', 'L', 'F', 'A', 'GD', 'Pts'];
 
+// Full names for the abbreviated headers above, read out by screen readers
+// via <abbr title> instead of just the one/two-letter label (see the
+// A11Y-10 audit issue). "Hold"/"Team" (index 1) isn't itself an abbreviation.
+const headerTitles =
+  locale === 'da'
+    ? [
+        'Position',
+        '',
+        'Kampe',
+        'Vundet',
+        'Uafgjort',
+        'Tabt',
+        'Mål for',
+        'Mål imod',
+        'Målforskel',
+        'Point',
+      ]
+    : [
+        'Position',
+        '',
+        'Played',
+        'Won',
+        'Drawn',
+        'Lost',
+        'Goals for',
+        'Goals against',
+        'Goal difference',
+        'Points',
+      ];
+
 ---
 
 <div class="standings-widget" data-locale={locale}>
@@ -59,6 +89,9 @@ const headers =
     ) : (
       <div class="standings-table-wrap">
         <table class="standings-table">
+          <caption class="sr-only">
+            {locale === 'da' ? '1. Division — stillingen' : '1st Division — standings'}
+          </caption>
           <colgroup>
             <col class="standings-col standings-col--pos" />
             <col class="standings-col standings-col--team" />
@@ -79,6 +112,7 @@ const headers =
             <tr class="standings-col-head">
               {headers.map((h, i) => (
                 <th
+                  scope="col"
                   class:list={[
                     'widget-th standings-th',
                     i === 0 && 'standings-th--pos',
@@ -87,7 +121,7 @@ const headers =
                     i >= 3 && i <= 7 && 'standings-th--drop',
                   ]}
                 >
-                  {h}
+                  {headerTitles[i] ? <abbr title={headerTitles[i]}>{h}</abbr> : h}
                 </th>
               ))}
             </tr>
@@ -198,7 +232,7 @@ const headers =
     padding: 1.5rem 1rem;
     text-align: center;
     font-size: 0.875rem;
-    color: #888;
+    color: #666;
   }
 
   .standings-table-wrap {
