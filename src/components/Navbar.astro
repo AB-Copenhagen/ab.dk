@@ -54,11 +54,14 @@ const accountMenuItems =
   <!-- Utility bar: 45px, black -->
   <div
     class="nav-utility hidden md:flex items-center bg-[#0A0A09]">
-    <!-- Neon ABTV block -->
+    <!-- Neon MyAB block — the header's main membership CTA (previously linked
+         to ABTV; ABTV content itself is gated behind MyAB tiers anyway, see
+         AGENTS.md's "Managing ABTV videos", so promoting membership here is
+         the more useful default action). -->
     <a
-      href={enPrefix + '/abtv'}
+      href={myabHref}
       class="flex items-center justify-center shrink-0 h-full font-black bg-ab-neon w-[171px] text-ab-green no-underline text-[15px] tracking-[-0.04em] hover:bg-ab-beige hover:text-ab-black transition-colors">
-      ABTV
+      MyAB
     </a>
     <!-- Utility links -->
     <div class="flex items-center gap-8 px-8 flex-1">
@@ -222,8 +225,7 @@ const accountMenuItems =
     <!-- Desktop nav links: true flex sibling (not viewport-absolute), so it
          centers within the actual space left between the logo and the
          right-side buttons — never collides with them, and doesn't look
-         stranded near the logo when the right side is narrower (e.g. no
-         Match Stream button on the Danish nav). -->
+         stranded near the logo when the right side is narrower than expected. -->
     <nav
       aria-label={nav.mainNav}
       class="hidden xl:flex flex-1 items-center justify-center gap-8 xl:gap-12">
@@ -268,7 +270,7 @@ const accountMenuItems =
       }
     </nav>
 
-    <!-- Right: Shop + Stream + Mobile -->
+    <!-- Right: Shop + Mobile -->
     <div class="flex items-center gap-3 ml-auto min-w-0 shrink-0">
       {shopNavItem && (
         <a
@@ -294,33 +296,6 @@ const accountMenuItems =
             ></path>
           </svg>
           {shopNavItem.label}
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path
-              d="M3 9L9 3M9 3H4M9 3V8"
-              stroke="currentColor"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </a>
-      )}
-      {nav.liveStream && (
-        <a
-          href={nav.liveStream.href}
-          target="_blank"
-          rel="noreferrer"
-          class="hidden xl:flex items-center gap-1.5 font-black text-sm bg-ab-neon text-ab-green rounded-[22px] px-5 py-[10px] no-underline tracking-[-0.03em] hover:bg-ab-beige hover:text-ab-black transition-colors">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M6 3l15 9-15 9V3Z"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-          {nav.liveStream.label}
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path
               d="M3 9L9 3M9 3H4M9 3V8"
